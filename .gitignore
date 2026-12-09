@@ -1,0 +1,64 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native (CNG: se regeneran con `npx expo prebuild`)
+apps/mobile/ios/
+apps/mobile/android/
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro
+.metro-health-check*
+
+# Tests / cobertura
+coverage/
+.vitest/
+
+# Firebase
+firebase-debug*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+storage-debug.log
+functions/lib/
+.runtimeconfig.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Entorno (los secretos nunca van al repositorio; ver .env.example)
+.env
+.env.*
+!.env.example
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# typescript
+*.tsbuildinfo
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Documentos de referencia locales en PDF (no se versionan; ver docs/DECISIONS.md ADR-0009)
+docs/*.pdf
+
+# Vídeo del tour guiado: el MP4 (55 MB) no se versiona; en el repositorio va demo.webp
+/demo.mp4

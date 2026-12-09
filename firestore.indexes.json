@@ -1,0 +1,596 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "equipos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "es_activo",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "nombre",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "partidos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "partidos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "convocatorias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_evento",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "convocatorias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugadores_uids",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_evento",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "convocatorias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugadores_uids",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_evento",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugador_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "salud",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugador_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "personas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "roles",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "divisiones",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "categoria_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "miembros",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "roles",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "partidos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "agenda",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "temporada_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "partidos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_inicio",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "convocatorias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugadores_externos_uids",
+          "arrayConfig": "CONTAINS"
+        },
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha_evento",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "salud",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "revisada",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "salud",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "revisada",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "evento_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "jugador_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "bienestar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "equipo_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "jugador_uid",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "eliminado_en",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "fecha",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "convocatorias",
+      "fieldPath": "fecha_evento",
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "fieldPath": "fecha_inicio",
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "entrenamientos",
+      "fieldPath": "fecha_fin",
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "partidos",
+      "fieldPath": "fecha_inicio",
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "documentos_medicos",
+      "fieldPath": "caduca_en",
+      "indexes": [
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "DESCENDING",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "arrayConfig": "CONTAINS",
+          "queryScope": "COLLECTION"
+        },
+        {
+          "order": "ASCENDING",
+          "queryScope": "COLLECTION_GROUP"
+        }
+      ]
+    }
+  ]
+}

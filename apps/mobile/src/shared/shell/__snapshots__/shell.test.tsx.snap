@@ -1,0 +1,4508 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Gestión de ayudante 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="screen-gestion"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Gestión
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+        >
+          <View
+            testID="list-gestion-sections"
+          >
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-fichaEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Ficha del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-estadisticasEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Estadísticas del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Gestión de coordinador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="screen-gestion"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Gestión
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+        >
+          <View
+            testID="list-gestion-sections"
+          >
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-club"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Club e identidad
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-temporadas"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Temporadas
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-categorias"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Categorías
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-divisiones"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Divisiones
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-equipos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Equipos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-personas"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Personas
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-sistemasJuego"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Sistemas de juego
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-recursos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Recursos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-solicitudes"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Solicitudes de acceso
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-auditoria"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Auditoría
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-estadisticasClub"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Estadísticas del club
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-documentosMedicos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Documentos médicos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Gestión de entrenador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="screen-gestion"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Gestión
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+        >
+          <View
+            testID="list-gestion-sections"
+          >
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-equipoActivo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Equipo activo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-entrenamientos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Entrenamientos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-partidos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Partidos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-fichaEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Ficha del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-estadisticasEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Estadísticas del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-saludEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Salud del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-documentosEquipo"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Documentos del equipo
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Gestión de familiar 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="screen-gestion"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Gestión
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+        >
+          <View
+            testID="list-gestion-sections"
+          >
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-convocatoriasTutelado"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Convocatorias
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-estadisticasTutelado"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Estadísticas
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-saludTutelado"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Salud
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-documentosTutelado"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Documentos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Gestión de jugador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="screen-gestion"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Gestión
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+        >
+          <View
+            testID="list-gestion-sections"
+          >
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-misConvocatorias"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Mis convocatorias
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-misEstadisticas"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Mis estadísticas
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-miSalud"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Mi salud
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "alignItems": "center",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "minHeight": 48,
+                  },
+                  {
+                    "borderBottomColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="gestion-misDocumentos"
+            >
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 16,
+                      "lineHeight": 24,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    {
+                      "flex": 1,
+                    },
+                  ]
+                }
+              >
+                Mis documentos
+              </Text>
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="chevron-forward"
+                importantForAccessibility="no-hide-descendants"
+                size={18}
+              />
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Inicio de ayudante 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="panel-ayudante"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Panel del ayudante
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-eventosHoy"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Eventos de hoy
+          </Text>
+          <View
+            style={
+              {
+                "gap": 8,
+              }
+            }
+            testID="inicio-eventos-hoy"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": 24,
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="today-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={40}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 20,
+                      "lineHeight": 28,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    {
+                      "textAlign": "center",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                Hoy no hay eventos.
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Ver calendario"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "backgroundColor": "transparent",
+                    "borderColor": "transparent",
+                    "minHeight": 44,
+                    "opacity": 1,
+                  },
+                  {
+                    "paddingHorizontal": 8,
+                  },
+                ]
+              }
+              testID="btn-ver-calendario-hoy"
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "justifyContent": "center",
+                  }
+                }
+              >
+                <Icon
+                  accessible={false}
+                  color="#1D4ED8"
+                  iconName="calendar-outline"
+                  importantForAccessibility="no-hide-descendants"
+                  size={20}
+                />
+                <Text
+                  allowFontScaling={true}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Inter_600SemiBold",
+                        "fontSize": 14,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#111827",
+                      },
+                      undefined,
+                      [
+                        {
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#1D4ED8",
+                        },
+                      ],
+                    ]
+                  }
+                >
+                  Ver calendario
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-partidoEnCurso"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Partido en curso
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="partido-en-curso-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="football-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No hay ningún partido en curso.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Inicio de coordinador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="panel-coordinador"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Panel del club
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-kpisClub"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Indicadores del club
+          </Text>
+          <View
+            style={
+              {
+                "flexDirection": "row",
+                "flexWrap": "wrap",
+                "gap": 8,
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Equipos activos: 0"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-equipos"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="shirt-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-equipos-value"
+              >
+                0
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Equipos activos
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Divisiones en curso: 0"
+              accessible={true}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-divisiones"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="trophy-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-divisiones-value"
+              >
+                0
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Divisiones en curso
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Jugadores activos: 0"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-jugadores"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="people-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-jugadores-value"
+              >
+                0
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Jugadores activos
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Asistencia (30 días): —"
+              accessible={true}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-asistencia"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="checkmark-done-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-asistencia-value"
+              >
+                —
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Asistencia (30 días)
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Lesiones activas: 0"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-lesiones"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="medkit-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-lesiones-value"
+              >
+                0
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Lesiones activas
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Solicitudes pendientes: 0"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "flexBasis": "47%",
+                    "flexGrow": 1,
+                    "gap": 4,
+                    "minHeight": 100,
+                    "padding": 16,
+                  },
+                  {
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#D1D5DB",
+                  },
+                ]
+              }
+              testID="kpi-solicitudes"
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="mail-unread-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={22}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_700Bold",
+                      "fontSize": 24,
+                      "lineHeight": 32,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+                testID="kpi-solicitudes-value"
+              >
+                0
+              </Text>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#4B5563",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Solicitudes pendientes
+              </Text>
+            </View>
+          </View>
+          <Text
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_400Regular",
+                  "fontSize": 12,
+                  "lineHeight": 16,
+                },
+                {
+                  "color": "#4B5563",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            No hay temporada activa: créala o actívala en Gestión › Temporadas.
+          </Text>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-accesosRapidos"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Accesos rápidos
+          </Text>
+          <View
+            accessibilityLabel="Administrar equipos"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }
+            accessible={true}
+            onPress={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 12,
+                  "borderWidth": 1,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#D1D5DB",
+                  "minHeight": 44,
+                  "opacity": 1,
+                },
+                false,
+              ]
+            }
+            testID="btn-acceso-equipos"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "justifyContent": "center",
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="people-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={20}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 14,
+                      "lineHeight": 20,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    [
+                      {
+                        "fontSize": 16,
+                      },
+                      {
+                        "color": "#1D4ED8",
+                      },
+                    ],
+                  ]
+                }
+              >
+                Administrar equipos
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Calendario global"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }
+            accessible={true}
+            onPress={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 12,
+                  "borderWidth": 1,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#D1D5DB",
+                  "minHeight": 44,
+                  "opacity": 1,
+                },
+                false,
+              ]
+            }
+            testID="btn-acceso-calendario"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "justifyContent": "center",
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="calendar-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={20}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 14,
+                      "lineHeight": 20,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    [
+                      {
+                        "fontSize": 16,
+                      },
+                      {
+                        "color": "#1D4ED8",
+                      },
+                    ],
+                  ]
+                }
+              >
+                Calendario global
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Personas"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }
+            accessible={true}
+            onPress={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 12,
+                  "borderWidth": 1,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#D1D5DB",
+                  "minHeight": 44,
+                  "opacity": 1,
+                },
+                false,
+              ]
+            }
+            testID="btn-acceso-personas"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "justifyContent": "center",
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="person-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={20}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 14,
+                      "lineHeight": 20,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    [
+                      {
+                        "fontSize": 16,
+                      },
+                      {
+                        "color": "#1D4ED8",
+                      },
+                    ],
+                  ]
+                }
+              >
+                Personas
+              </Text>
+            </View>
+          </View>
+          <View
+            accessibilityLabel="Solicitudes"
+            accessibilityRole="button"
+            accessibilityState={
+              {
+                "busy": false,
+                "disabled": false,
+              }
+            }
+            accessible={true}
+            onPress={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              [
+                {
+                  "borderRadius": 12,
+                  "borderWidth": 1,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 16,
+                },
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#D1D5DB",
+                  "minHeight": 44,
+                  "opacity": 1,
+                },
+                false,
+              ]
+            }
+            testID="btn-acceso-solicitudes"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "flexDirection": "row",
+                  "gap": 8,
+                  "justifyContent": "center",
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#1D4ED8"
+                iconName="mail-unread-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={20}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 14,
+                      "lineHeight": 20,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    [
+                      {
+                        "fontSize": 16,
+                      },
+                      {
+                        "color": "#1D4ED8",
+                      },
+                    ],
+                  ]
+                }
+              >
+                Solicitudes
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-identidadClub"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Identidad del club
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "space-around",
+              }
+            }
+          >
+            <View
+              accessibilityLabel="Escudo de "
+              accessibilityRole="image"
+              accessible={true}
+              testID="escudo-club"
+            >
+              <Svg
+                height={115.19999999999999}
+                viewBox="0 0 100 120"
+                width={96}
+              >
+                <Path
+                  d="M50 4 L92 18 L88 62 Q82 92 50 116 Q18 92 12 62 L8 18 Z"
+                  fill="#0B2A4A"
+                  stroke="#D1D5DB"
+                  strokeWidth={3}
+                />
+                <Path
+                  d="M50 4 L50 116 Q18 92 12 62 L8 18 Z"
+                  fill="#FFFFFF"
+                  opacity={0.35}
+                />
+                <Rect
+                  fill="#0B2A4A"
+                  height={22}
+                  opacity={0.9}
+                  width={84}
+                  x={8}
+                  y={44}
+                />
+                <Text
+                  fill="#FFFFFF"
+                  fontSize={20}
+                  fontWeight="bold"
+                  svgText={true}
+                  textAnchor="middle"
+                  x={50}
+                  y={61}
+                />
+              </Svg>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "gap": 4,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Equipación principal"
+                accessibilityRole="image"
+                accessible={true}
+                testID="kit-principal"
+              >
+                <Svg
+                  height={108}
+                  viewBox="0 0 100 150"
+                  width={72}
+                >
+                  <G>
+                    <Path
+                      d="M30 8 L42 4 Q50 12 58 4 L70 8 L94 26 L82 42 L74 36 L74 70 L26 70 L26 36 L18 42 L6 26 Z"
+                      fill="#0B2A4A"
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                    />
+                    <Path
+                      d="M26 74 L74 74 L78 108 L54 108 L50 92 L46 108 L22 108 Z"
+                      fill="#FFFFFF"
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                    />
+                    <Rect
+                      fill="#0B2A4A"
+                      height={34}
+                      rx={3}
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                      width={16}
+                      x={28}
+                      y={112}
+                    />
+                    <Rect
+                      fill="#0B2A4A"
+                      height={34}
+                      rx={3}
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                      width={16}
+                      x={56}
+                      y={112}
+                    />
+                  </G>
+                </Svg>
+              </View>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Equipación principal
+              </Text>
+            </View>
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "gap": 4,
+                }
+              }
+            >
+              <View
+                accessibilityLabel="Equipación secundaria"
+                accessibilityRole="image"
+                accessible={true}
+                testID="kit-secundaria"
+              >
+                <Svg
+                  height={108}
+                  viewBox="0 0 100 150"
+                  width={72}
+                >
+                  <G>
+                    <Path
+                      d="M30 8 L42 4 Q50 12 58 4 L70 8 L94 26 L82 42 L74 36 L74 70 L26 70 L26 36 L18 42 L6 26 Z"
+                      fill="#FFFFFF"
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                    />
+                    <Path
+                      d="M26 74 L74 74 L78 108 L54 108 L50 92 L46 108 L22 108 Z"
+                      fill="#0B2A4A"
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                    />
+                    <Rect
+                      fill="#FFFFFF"
+                      height={34}
+                      rx={3}
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                      width={16}
+                      x={28}
+                      y={112}
+                    />
+                    <Rect
+                      fill="#FFFFFF"
+                      height={34}
+                      rx={3}
+                      stroke="#D1D5DB"
+                      strokeWidth={2}
+                      width={16}
+                      x={56}
+                      y={112}
+                    />
+                  </G>
+                </Svg>
+              </View>
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_400Regular",
+                      "fontSize": 12,
+                      "lineHeight": 16,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    undefined,
+                    undefined,
+                  ]
+                }
+              >
+                Equipación secundaria
+              </Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Inicio de entrenador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="panel-entrenador"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Panel del entrenador
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-proximosEventos"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Próximos eventos
+          </Text>
+          <View
+            style={
+              {
+                "gap": 8,
+              }
+            }
+            testID="inicio-eventos-proximos"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": 24,
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="calendar-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={40}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 20,
+                      "lineHeight": 28,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    {
+                      "textAlign": "center",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                No hay eventos próximos.
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Ver calendario"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "backgroundColor": "transparent",
+                    "borderColor": "transparent",
+                    "minHeight": 44,
+                    "opacity": 1,
+                  },
+                  {
+                    "paddingHorizontal": 8,
+                  },
+                ]
+              }
+              testID="btn-ver-calendario-proximos"
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "justifyContent": "center",
+                  }
+                }
+              >
+                <Icon
+                  accessible={false}
+                  color="#1D4ED8"
+                  iconName="calendar-outline"
+                  importantForAccessibility="no-hide-descendants"
+                  size={20}
+                />
+                <Text
+                  allowFontScaling={true}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Inter_600SemiBold",
+                        "fontSize": 14,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#111827",
+                      },
+                      undefined,
+                      [
+                        {
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#1D4ED8",
+                        },
+                      ],
+                    ]
+                  }
+                >
+                  Ver calendario
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-convocatoriasRespuesta"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Convocatorias y respuestas
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="respuestas-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="people-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No hay convocatorias abiertas.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-alertasBienestarSalud"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Alertas de bienestar y salud
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="medkit-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Aún no hay información que mostrar.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-partidoEnCurso"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Partido en curso
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="partido-en-curso-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="football-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No hay ningún partido en curso.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Inicio de familiar 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="panel-familiar"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Panel familiar
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-tarjetasTutelados"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Tus jugadores
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="people-circle-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              Aún no hay información que mostrar.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;
+
+exports[`paneles por rol (RF-011: cada rol ve solo sus menús) > Inicio de jugador 1`] = `
+<View
+  style={
+    [
+      {
+        "flex": 1,
+      },
+      {
+        "backgroundColor": "#F5F7FA",
+      },
+    ]
+  }
+  testID="panel-jugador"
+>
+  <View
+    behavior="padding"
+    style={
+      {
+        "flex": 1,
+      }
+    }
+  >
+    <RCTScrollView
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={
+          {
+            "flexGrow": 1,
+            "gap": 16,
+            "padding": 24,
+          }
+        }
+      >
+        <Text
+          accessibilityRole="header"
+          allowFontScaling={true}
+          style={
+            [
+              {
+                "fontFamily": "Inter_700Bold",
+                "fontSize": 24,
+                "lineHeight": 32,
+              },
+              {
+                "color": "#111827",
+              },
+              undefined,
+              undefined,
+            ]
+          }
+        >
+          Mi panel
+        </Text>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-proximoEvento"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Próximo evento
+          </Text>
+          <View
+            style={
+              {
+                "gap": 8,
+              }
+            }
+            testID="inicio-eventos-siguiente"
+          >
+            <View
+              style={
+                {
+                  "alignItems": "center",
+                  "gap": 8,
+                  "padding": 24,
+                }
+              }
+            >
+              <Icon
+                accessible={false}
+                color="#4B5563"
+                iconName="calendar-outline"
+                importantForAccessibility="no-hide-descendants"
+                size={40}
+              />
+              <Text
+                allowFontScaling={true}
+                style={
+                  [
+                    {
+                      "fontFamily": "Inter_600SemiBold",
+                      "fontSize": 20,
+                      "lineHeight": 28,
+                    },
+                    {
+                      "color": "#111827",
+                    },
+                    {
+                      "textAlign": "center",
+                    },
+                    undefined,
+                  ]
+                }
+              >
+                No hay eventos próximos.
+              </Text>
+            </View>
+            <View
+              accessibilityLabel="Ver calendario"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "disabled": false,
+                }
+              }
+              accessible={true}
+              onPress={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                [
+                  {
+                    "borderRadius": 12,
+                    "borderWidth": 1,
+                    "justifyContent": "center",
+                    "paddingHorizontal": 16,
+                  },
+                  {
+                    "backgroundColor": "transparent",
+                    "borderColor": "transparent",
+                    "minHeight": 44,
+                    "opacity": 1,
+                  },
+                  {
+                    "paddingHorizontal": 8,
+                  },
+                ]
+              }
+              testID="btn-ver-calendario-siguiente"
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "gap": 8,
+                    "justifyContent": "center",
+                  }
+                }
+              >
+                <Icon
+                  accessible={false}
+                  color="#1D4ED8"
+                  iconName="calendar-outline"
+                  importantForAccessibility="no-hide-descendants"
+                  size={20}
+                />
+                <Text
+                  allowFontScaling={true}
+                  style={
+                    [
+                      {
+                        "fontFamily": "Inter_600SemiBold",
+                        "fontSize": 14,
+                        "lineHeight": 20,
+                      },
+                      {
+                        "color": "#111827",
+                      },
+                      undefined,
+                      [
+                        {
+                          "fontSize": 16,
+                        },
+                        {
+                          "color": "#1D4ED8",
+                        },
+                      ],
+                    ]
+                  }
+                >
+                  Ver calendario
+                </Text>
+              </View>
+            </View>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-convocatoriasPendientes"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Convocatorias pendientes
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="pendientes-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="mail-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No hay convocatorias abiertas.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-formulariosPendientes"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Formularios de bienestar pendientes
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="pendientes-bienestar-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="clipboard-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No tienes formularios pendientes.
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            [
+              {
+                "borderRadius": 12,
+                "borderWidth": 1,
+                "gap": 8,
+                "padding": 16,
+              },
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#D1D5DB",
+              },
+            ]
+          }
+          testID="block-partidoEnCurso"
+        >
+          <Text
+            accessibilityRole="header"
+            allowFontScaling={true}
+            style={
+              [
+                {
+                  "fontFamily": "Inter_600SemiBold",
+                  "fontSize": 20,
+                  "lineHeight": 28,
+                },
+                {
+                  "color": "#111827",
+                },
+                undefined,
+                undefined,
+              ]
+            }
+          >
+            Partido en curso
+          </Text>
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "gap": 8,
+                "padding": 24,
+              }
+            }
+            testID="partido-en-curso-vacio"
+          >
+            <Icon
+              accessible={false}
+              color="#4B5563"
+              iconName="football-outline"
+              importantForAccessibility="no-hide-descendants"
+              size={40}
+            />
+            <Text
+              allowFontScaling={true}
+              style={
+                [
+                  {
+                    "fontFamily": "Inter_600SemiBold",
+                    "fontSize": 20,
+                    "lineHeight": 28,
+                  },
+                  {
+                    "color": "#111827",
+                  },
+                  {
+                    "textAlign": "center",
+                  },
+                  undefined,
+                ]
+              }
+            >
+              No hay ningún partido en curso.
+            </Text>
+          </View>
+        </View>
+      </View>
+    </RCTScrollView>
+  </View>
+</View>
+`;

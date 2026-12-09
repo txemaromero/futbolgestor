@@ -1,0 +1,41 @@
+{
+  "name": "futbolgestor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "futbolgestor — gestión de clubes de fútbol amateur (Expo + Firebase). Raíz: configuración de Firebase, reglas, scripts y tests de reglas.",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix apps/mobile install && npm --prefix functions install",
+    "ci:all": "npm ci && npm --prefix apps/mobile ci && npm --prefix functions ci",
+    "test": "npm --prefix apps/mobile test",
+    "test:mobile": "npm --prefix apps/mobile test",
+    "test:rules": "firebase emulators:exec --project demo-futbolgestor --only firestore,storage \"vitest run tests/rules\"",
+    "test:functions": "firebase emulators:exec --project demo-futbolgestor --only firestore,storage \"npm --prefix functions test\"",
+    "typecheck": "tsc --noEmit && npm --prefix apps/mobile run typecheck && npm --prefix functions run typecheck",
+    "lint": "eslint . && npm --prefix apps/mobile run lint && npm --prefix functions run lint",
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .prettierignore.local",
+    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .prettierignore.local",
+    "emulators": "npm --prefix functions run build && firebase emulators:start --project demo-futbolgestor",
+    "emulators:demo": "npm --prefix functions run build && firebase emulators:start --project demo-futbolgestor --import=./emulator-data --export-on-exit",
+    "demo:export": "firebase emulators:exec --project demo-futbolgestor --only auth,firestore,storage --export-on-exit=./emulator-data \"npx tsx scripts/seed-demo-club.ts --emulator && npx tsx scripts/backfill-demo-activity.ts --emulator\"",
+    "mobile": "npm --prefix apps/mobile start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.37.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

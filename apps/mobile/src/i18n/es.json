@@ -1,0 +1,2228 @@
+{
+  "app": {
+    "name": "futbolgestor",
+    "tagline": "Gestión integral de tu club de fútbol"
+  },
+  "common": {
+    "continue": "Continuar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "back": "Volver",
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "optional": "(opcional)",
+    "comingSoon": "Disponible próximamente",
+    "signOut": "Cerrar sesión",
+    "selected": "Seleccionado"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio.",
+    "emailInvalid": "Introduce un email válido.",
+    "emailMismatch": "Los emails no coinciden.",
+    "passwordWeak": "La contraseña no cumple los requisitos.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "passwordSameAsCurrent": "La nueva contraseña debe ser distinta de la actual.",
+    "tooLong": "El texto es demasiado largo.",
+    "phoneInvalid": "Introduce un teléfono válido.",
+    "codeInvalid": "El código tiene 8 letras o números.",
+    "phraseMismatch": "La frase no coincide.",
+    "acceptRequired": "Debes aceptar para continuar."
+  },
+  "auth": {
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "passwordRules": {
+      "title": "La contraseña debe tener:",
+      "minLength": "Al menos {count} caracteres",
+      "uppercase": "Una letra mayúscula",
+      "digit": "Un número"
+    },
+    "login": {
+      "title": "Inicia sesión",
+      "subtitle": "Accede a la actividad de tu club.",
+      "email": "Email",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "signingIn": "Entrando…",
+      "forgot": "¿Has olvidado la contraseña?",
+      "noAccount": "¿No tienes cuenta?",
+      "register": "Regístrate"
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Te enviaremos un email para verificarla.",
+      "email": "Email",
+      "emailRepeat": "Repite el email",
+      "password": "Contraseña",
+      "passwordRepeat": "Repite la contraseña",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "login": "Inicia sesión"
+    },
+    "forgot": {
+      "title": "Recuperar contraseña",
+      "subtitle": "Indica tu email y te enviaremos un enlace para crear una nueva contraseña.",
+      "email": "Email",
+      "submit": "Enviar enlace",
+      "sent": "Si existe una cuenta con ese email, recibirás un enlace para restablecer la contraseña.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "verify": {
+      "title": "Verifica tu email",
+      "body": "Te hemos enviado un enlace de verificación a {email}. Ábrelo y vuelve aquí.",
+      "resend": "Reenviar email",
+      "resent": "Te hemos reenviado el email de verificación.",
+      "resendWait": "Podrás reenviarlo en {seconds} s",
+      "check": "Ya lo he verificado",
+      "notYet": "Tu email todavía no aparece como verificado. Revisa también la carpeta de spam.",
+      "useAnother": "Usar otra cuenta"
+    },
+    "errors": {
+      "invalidCredential": "Credenciales inválidas. Verifica tu email y contraseña.",
+      "invalidEmail": "El email no es válido.",
+      "emailInUse": "Ya existe una cuenta con ese email.",
+      "weakPassword": "La contraseña es demasiado débil.",
+      "tooManyRequests": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "network": "No hay conexión. Comprueba tu red e inténtalo de nuevo.",
+      "userDisabled": "Esta cuenta está deshabilitada. Contacta con tu club.",
+      "offlineFirstLogin": "Necesitas conexión a internet para iniciar sesión por primera vez.",
+      "requiresRecentLogin": "Por seguridad, vuelve a introducir tu contraseña.",
+      "wrongPassword": "La contraseña actual no es correcta.",
+      "unknown": "No se ha podido completar la operación. Inténtalo de nuevo."
+    }
+  },
+  "onboarding": {
+    "title": "Únete a tu club",
+    "subtitle": "Crea un club nuevo o únete al tuyo con el código de invitación.",
+    "create": "Crear un club",
+    "createHint": "Serás el coordinador o la coordinadora del club.",
+    "join": "Unirme con un código",
+    "joinHint": "Pide el código de 8 caracteres a tu club.",
+    "yourData": "Tus datos",
+    "nombre": "Nombre",
+    "apellidos": "Apellidos",
+    "createClub": {
+      "title": "Crear club",
+      "clubData": "Datos del club",
+      "clubNombre": "Nombre del club",
+      "clubNombreCorto": "Nombre corto",
+      "submit": "Crear club",
+      "success": "Club creado. ¡Bienvenido!"
+    },
+    "joinClub": {
+      "title": "Unirme a un club",
+      "code": "Código de invitación",
+      "lookup": "Buscar club",
+      "found": "Club encontrado: {club}",
+      "notFound": "No hay ningún club con ese código.",
+      "submit": "Enviar solicitud",
+      "sent": "Solicitud enviada. El club la revisará en breve."
+    }
+  },
+  "locked": {
+    "pendingTitle": "Solicitud pendiente",
+    "pendingBody": "Tu solicitud para unirte a {club} está pendiente de aprobación. Te avisaremos cuando el coordinador la revise.",
+    "rejectedTitle": "Solicitud rechazada",
+    "rejectedBody": "{club} ha rechazado tu solicitud. Puedes probar con otro código de invitación.",
+    "blockedTitle": "Perfil bloqueado",
+    "blockedBody": "Tu acceso a {club} está bloqueado. Contacta con la coordinación del club.",
+    "refresh": "Comprobar de nuevo",
+    "cancelRequest": "Cancelar solicitud",
+    "tryAnother": "Probar con otro código",
+    "yourClub": "tu club"
+  },
+  "profileCompletion": {
+    "title": "Completa tu perfil",
+    "subtitle": "Solo falta un paso para empezar.",
+    "telefono": "Teléfono",
+    "accept": "He leído y acepto la política de privacidad y los términos de uso.",
+    "privacy": "Política de privacidad",
+    "terms": "Términos de uso",
+    "submit": "Empezar"
+  },
+  "profile": {
+    "title": "Perfil",
+    "photo": "Foto de perfil",
+    "changePhoto": "Cambiar foto",
+    "camera": "Hacer foto",
+    "gallery": "Elegir de la galería",
+    "photoUpdated": "Foto actualizada.",
+    "permissionDenied": "Necesitamos permiso para acceder a la {source}. Actívalo en los ajustes del dispositivo.",
+    "sourceCamera": "cámara",
+    "sourceGallery": "galería",
+    "personal": "Datos personales",
+    "email": "Email",
+    "nombre": "Nombre",
+    "apellidos": "Apellidos",
+    "telefono": "Teléfono",
+    "saved": "Cambios guardados.",
+    "preferences": "Preferencias",
+    "language": "Idioma",
+    "languageAuto": "Idioma del dispositivo",
+    "theme": "Tema",
+    "themeSystem": "Según el sistema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "notifications": "Notificaciones",
+    "notif": {
+      "convocatorias": "Convocatorias",
+      "cambios_evento": "Cambios en eventos",
+      "respuestas": "Respuestas a convocatorias",
+      "salud": "Salud y lesiones",
+      "recordatorios": "Recordatorios",
+      "partidos": "Partidos que sigues"
+    },
+    "security": "Seguridad",
+    "changePassword": "Cambiar contraseña",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "newPasswordRepeat": "Repite la nueva contraseña",
+    "passwordChanged": "Contraseña actualizada.",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteTitle": "Eliminar tu cuenta",
+    "deleteBody": "Se borrarán tu cuenta y tu vínculo con tus clubes. Esta acción no se puede deshacer.",
+    "deletePhrase": "ELIMINAR MI CUENTA",
+    "deletePhraseLabel": "Escribe «{phrase}» para confirmar",
+    "deletePassword": "Tu contraseña",
+    "deleteBlocked": "Eres el único coordinador de {clubs}. Nombra a otra persona coordinadora antes de eliminar tu cuenta.",
+    "deleteConfirm": "Eliminar definitivamente"
+  },
+  "shell": {
+    "greeting": "Hola, {nombre}",
+    "season": "Temporada activa {nombre}",
+    "noSeason": "Sin temporada activa",
+    "activeRole": "Rol activo",
+    "changeRole": "Cambiar rol",
+    "activeClub": "Club",
+    "changeClub": "Cambiar club",
+    "tabs": {
+      "inicio": "Inicio",
+      "calendario": "Calendario",
+      "gestion": "Gestión",
+      "perfil": "Perfil"
+    }
+  },
+  "panels": {
+    "title": {
+      "coordinador": "Panel del club",
+      "entrenador": "Panel del entrenador",
+      "ayudante": "Panel del ayudante",
+      "jugador": "Mi panel",
+      "familiar": "Panel familiar"
+    },
+    "blocks": {
+      "kpisClub": "Indicadores del club",
+      "accesosRapidos": "Accesos rápidos",
+      "identidadClub": "Identidad del club",
+      "proximosEventos": "Próximos eventos",
+      "convocatoriasRespuesta": "Convocatorias y respuestas",
+      "alertasBienestarSalud": "Alertas de bienestar y salud",
+      "partidoEnCurso": "Partido en curso",
+      "eventosHoy": "Eventos de hoy",
+      "proximoEvento": "Próximo evento",
+      "convocatoriasPendientes": "Convocatorias pendientes",
+      "formulariosPendientes": "Formularios de bienestar pendientes",
+      "tarjetasTutelados": "Tus jugadores"
+    },
+    "blockEmpty": "Aún no hay información que mostrar."
+  },
+  "gestion": {
+    "title": "Gestión",
+    "sections": {
+      "club": "Club e identidad",
+      "temporadas": "Temporadas",
+      "categorias": "Categorías",
+      "divisiones": "Divisiones",
+      "equipos": "Equipos",
+      "personas": "Personas",
+      "sistemasJuego": "Sistemas de juego",
+      "recursos": "Recursos",
+      "solicitudes": "Solicitudes de acceso",
+      "auditoria": "Auditoría",
+      "estadisticasClub": "Estadísticas del club",
+      "documentosMedicos": "Documentos médicos",
+      "equipoActivo": "Equipo activo",
+      "entrenamientos": "Entrenamientos",
+      "partidos": "Partidos",
+      "fichaEquipo": "Ficha del equipo",
+      "estadisticasEquipo": "Estadísticas del equipo",
+      "saludEquipo": "Salud del equipo",
+      "documentosEquipo": "Documentos del equipo",
+      "misConvocatorias": "Mis convocatorias",
+      "misEstadisticas": "Mis estadísticas",
+      "miSalud": "Mi salud",
+      "misDocumentos": "Mis documentos",
+      "convocatoriasTutelado": "Convocatorias",
+      "estadisticasTutelado": "Estadísticas",
+      "saludTutelado": "Salud",
+      "documentosTutelado": "Documentos"
+    }
+  },
+  "calendar": {
+    "title": "Calendario",
+    "empty": "El calendario de tus equipos aparecerá aquí."
+  },
+  "notifications": {
+    "unread": {
+      "one": "Tienes {count} notificación nueva",
+      "other": "Tienes {count} notificaciones nuevas"
+    },
+    "dismiss": "Cerrar aviso",
+    "asignado": {
+      "one": "Te han asignado a un equipo nuevo.",
+      "other": "Te han asignado a {count} equipos nuevos."
+    },
+    "desasignado": {
+      "one": "Ya no formas parte de uno de tus equipos.",
+      "other": "Ya no formas parte de {count} de tus equipos."
+    },
+    "cambioUltimaHora": "Cambio de última hora: {titulo}, {fecha}.",
+    "eventoCancelado": "Evento cancelado: {titulo}, {fecha}.",
+    "serieCancelada": "{titulo}: {count} sesiones canceladas desde el {fecha}.",
+    "convocatoriaNueva": "Nueva convocatoria: {titulo}, {fecha}.",
+    "convocatoriaEditada": "Convocatoria actualizada: {titulo}, {fecha}.",
+    "convocatoriaCancelada": "Convocatoria cancelada: {titulo}, {fecha}.",
+    "lesionPendiente": {
+      "one": "Hay {count} lesión o molestia nueva sin revisar.",
+      "other": "Hay {count} lesiones o molestias nuevas sin revisar."
+    }
+  },
+  "errors": {
+    "permissionDenied": "No tienes permiso para realizar esta acción.",
+    "unauthenticated": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+    "roleRequired": "Tu rol actual no permite esta acción.",
+    "notFound": "No se ha encontrado la información solicitada.",
+    "alreadyExists": "Ya existe un registro con esos datos.",
+    "conflict": "Conflicto detectado. Recarga los datos e inténtalo de nuevo.",
+    "network": "No hay conexión. Comprueba tu red e inténtalo de nuevo.",
+    "invalidData": "Hay datos no válidos. Revisa el formulario.",
+    "quota": "Se ha superado el límite de uso. Inténtalo más tarde.",
+    "config": "La app no está bien configurada. Contacta con el soporte del club.",
+    "unknown": "Ha ocurrido un error inesperado. Inténtalo de nuevo."
+  },
+  "languages": {
+    "es": "Español",
+    "en": "Inglés"
+  },
+  "roles": {
+    "coordinador": "Coordinador/a",
+    "entrenador": "Entrenador/a",
+    "ayudante": "Ayudante",
+    "jugador": "Jugador/a",
+    "familiar": "Familiar"
+  },
+  "coordinador": {
+    "guardado": "Cambios guardados.",
+    "eliminado": "Eliminado.",
+    "eliminar": "Eliminar",
+    "eliminarConfirmar": "Se ocultará de las listas (borrado lógico). ¿Continuar?",
+    "editar": "Editar",
+    "nombre": "Nombre",
+    "buscar": "Buscar",
+    "limpiar": "Borrar búsqueda",
+    "sinResultados": "No hay resultados.",
+    "elegir": "Elegir…",
+    "elegirFecha": "Elegir fecha",
+    "ninguna": "Ninguna",
+    "ninguno": "Ninguno",
+    "activo": "Activo",
+    "inactivo": "Inactivo",
+    "inactiva": "Inactiva",
+    "categoria": "Categoría",
+    "division": "División",
+    "equipo": "Equipo",
+    "modalidad": "Modalidad",
+    "sinCategoria": "Sin categoría",
+    "recargar": "Recargar los datos",
+    "fotoDenegada": "Necesitamos permiso para acceder a tus fotos. Actívalo en los ajustes del dispositivo.",
+    "errors": {
+      "numero": "Introduce un número válido."
+    },
+    "dashboard": {
+      "kpis": {
+        "equipos": "Equipos activos",
+        "divisiones": "Divisiones en curso",
+        "jugadores": "Jugadores activos",
+        "asistencia": "Asistencia (30 días)",
+        "lesiones": "Lesiones activas",
+        "solicitudes": "Solicitudes pendientes"
+      },
+      "accesos": {
+        "equipos": "Administrar equipos",
+        "calendario": "Calendario global",
+        "personas": "Personas",
+        "solicitudes": "Solicitudes",
+        "salud": "Salud del club"
+      },
+      "sinTemporada": "No hay temporada activa: créala o actívala en Gestión › Temporadas."
+    },
+    "club": {
+      "identidad": "Escudo",
+      "datos": "Datos del club",
+      "configuracion": "Configuración deportiva",
+      "zonaHoraria": "Zona horaria",
+      "zonaHorariaAyuda": "La de las fechas de los avisos push. En la app, cada uno ve la hora de su móvil.",
+      "zonas": {
+        "peninsula": "Península, Baleares, Ceuta y Melilla",
+        "canarias": "Canarias"
+      },
+      "campos": {
+        "nombre": "Nombre del club",
+        "nombre_corto": "Nombre corto",
+        "nif": "NIF",
+        "email": "Email de contacto",
+        "telefono": "Teléfono",
+        "direccion": "Dirección",
+        "max_jugadores_equipo": "Máximo de jugadores por equipo",
+        "amarillas_para_sancion": "Amarillas para una sanción",
+        "partidos_sancion_roja": "Partidos de sanción por roja",
+        "horas_cierre_convocatoria": "Horas de cierre de las convocatorias"
+      },
+      "principal": "Equipación principal",
+      "secundaria": "Equipación secundaria",
+      "prendas": {
+        "camiseta": "Camiseta",
+        "pantalon": "Pantalón",
+        "medias": "Medias"
+      },
+      "hex": "color hexadecimal",
+      "escudoDe": "Escudo de {club}",
+      "cambiarEscudo": "Subir escudo",
+      "escudoGuardado": "Escudo actualizado.",
+      "codigo": "Código de invitación",
+      "codigoAyuda": "Compártelo con las familias y el staff para que soliciten el acceso.",
+      "regenerar": "Regenerar código",
+      "regenerarConfirmar": "El código actual dejará de funcionar. Las solicitudes ya enviadas se mantienen.",
+      "codigoRegenerado": "Nuevo código: {codigo}",
+      "errors": {
+        "color": "Revisa los colores: usa el formato #RRGGBB."
+      }
+    },
+    "temporadas": {
+      "nueva": "Nueva temporada",
+      "editar": "Editar temporada",
+      "vacio": "Aún no hay temporadas.",
+      "nombre": "Nombre",
+      "nombreAyuda": "Formato AAAA/AA, por ejemplo 2025/26.",
+      "inicio": "Fecha de inicio",
+      "fin": "Fecha de fin",
+      "activa": "Activa",
+      "estadoCerrada": "Cerrada",
+      "activar": "Activar temporada",
+      "activarConfirmar": "La temporada {nombre} pasará a ser la activa y la anterior dejará de serlo. Los permisos del staff, los jugadores y las familias se recalculan con sus equipos.",
+      "activada": "Temporada {nombre} activada.",
+      "cerrar": "Cerrar temporada",
+      "cerrarConfirmar": "La temporada {nombre} quedará en solo lectura: no se podrán editar sus equipos ni sus divisiones.",
+      "cerrada": "Temporada {nombre} cerrada.",
+      "seleccionada": "Temporada",
+      "soloLectura": "Temporada cerrada: solo lectura.",
+      "noActiva": "Estás preparando una temporada que aún no es la activa.",
+      "errors": {
+        "nombre": "Usa el formato AAAA/AA con años consecutivos (2025/26).",
+        "duplicada": "Ya existe esa temporada.",
+        "fechas": "La fecha de fin debe ser posterior a la de inicio.",
+        "cerrada": "Una temporada cerrada no se puede activar."
+      }
+    },
+    "copia": {
+      "titulo": "Copiar estructura a nueva temporada",
+      "ayuda": "Duplica las divisiones y los equipos (con su staff, sin jugadores). Repetirlo no crea duplicados.",
+      "origen": "Desde",
+      "destino": "Hacia",
+      "incluirStaff": "Copiar también el staff",
+      "copiar": "Copiar estructura",
+      "misma": "Elige dos temporadas distintas.",
+      "destinoCerrado": "La temporada de destino está cerrada.",
+      "hecha": "Copiados {equipos} equipos y {divisiones} divisiones."
+    },
+    "categorias": {
+      "nueva": "Nueva categoría",
+      "editar": "Editar categoría",
+      "buscar": "Buscar categoría",
+      "vacio": "No hay categorías.",
+      "edadMin": "Edad mínima",
+      "edadMax": "Edad máxima",
+      "edadAyuda": "Por año natural: año de inicio de la temporada menos año de nacimiento.",
+      "edades": "{min}–{max} años",
+      "nacidos": "nacidos {desde}–{hasta}",
+      "genero": "Género",
+      "orden": "Orden",
+      "errors": {
+        "edad": "Edad entre 3 y 99.",
+        "rango": "La edad máxima no puede ser menor que la mínima.",
+        "enUso": "Hay equipos en esta categoría: no se puede eliminar."
+      }
+    },
+    "generos": {
+      "masculino": "Masculino",
+      "femenino": "Femenino",
+      "mixto": "Mixto"
+    },
+    "modalidades": {
+      "F11": "Fútbol 11",
+      "F8": "Fútbol 8",
+      "F7": "Fútbol 7",
+      "FS": "Fútbol sala"
+    },
+    "divisiones": {
+      "nueva": "Nueva división",
+      "editar": "Editar división",
+      "vacio": "No hay divisiones en esta temporada.",
+      "nivel": "Nivel",
+      "nivelAyuda": "1 = máxima categoría de la competición.",
+      "nivelN": "Nivel {nivel}",
+      "enCurso": "En curso"
+    },
+    "equipos": {
+      "nuevo": "Nuevo equipo",
+      "editar": "Editar equipo",
+      "vacio": "No hay equipos en esta temporada.",
+      "resumen": "{jugadores} jugadores · {staff} staff",
+      "sistema": "Sistema de juego por defecto",
+      "sistemaN": "Sistema por defecto: {sistema}",
+      "maxJugadores": "Máximo de jugadores",
+      "maxAyuda": "Vacío = el límite del club.",
+      "plantilla": "Plantilla",
+      "plantillaN": "Plantilla ({n}/{max})",
+      "staff": "Staff",
+      "errors": {
+        "maxMenorQuePlantilla": "El máximo no puede ser menor que la plantilla actual."
+      }
+    },
+    "asignacion": {
+      "delEquipo": "Jugadores del equipo ({n}/{max})",
+      "disponibles": "Disponibles",
+      "buscar": "Buscar jugador",
+      "posicion": "Posición",
+      "equipoAnterior": "Equipo anterior",
+      "plantillaVacia": "La plantilla está vacía.",
+      "sinDisponibles": "No hay jugadores disponibles con estos filtros.",
+      "anadir": "Añadir",
+      "quitar": "Quitar",
+      "deshacer": "Deshacer",
+      "pendiente": "Pendiente de guardar",
+      "pendienteQuitar": "Se quitará al guardar",
+      "excepcion": "Fuera de edad",
+      "excepcionGenero": "Otro género",
+      "edad": "{edad} años",
+      "sinFecha": "Sin fecha de nacimiento",
+      "pendientes": "Cambios pendientes: +{anadidos} / −{quitados}",
+      "guardar": "Guardar cambios",
+      "descartar": "Descartar cambios",
+      "confirmar": "Vas a asignar {anadidos} y quitar {quitados}. ¿Confirmar?",
+      "guardada": "Plantilla guardada: +{anadidos} / −{quitados}.",
+      "avisoEdadTitulo": "Edad fuera de la categoría",
+      "avisoEdad": "{nombre} tiene {edad} años deportivos y la categoría es de {min} a {max}.",
+      "avisoSinFecha": "{nombre} no tiene fecha de nacimiento: no se puede comprobar su edad.",
+      "avisoGeneroTitulo": "Otro género que la categoría",
+      "avisoCategoriaTitulo": "Fuera de la categoría",
+      "avisoGenero": "{nombre} es de género {genero} y la categoría, de género {categoria}.",
+      "asignarIgualmente": "Asignar de todos modos",
+      "noSePuede": "No se puede añadir",
+      "errores": {
+        "duplicado": "Ese jugador ya está en la plantilla.",
+        "limite": "La plantilla ha llegado al máximo de {max} jugadores. Quita jugadores antes de añadir.",
+        "otro_equipo": "Ese jugador ya está en otro equipo de la temporada."
+      }
+    },
+    "grupos": {
+      "POR": "Porteros",
+      "DEF": "Defensas",
+      "CEN": "Centrocampistas",
+      "DEL": "Delanteros"
+    },
+    "staff": {
+      "entrenadores": "Entrenadores",
+      "ayudantes": "Ayudantes",
+      "principal": "Entrenador principal",
+      "hacerPrincipal": "Principal",
+      "sinCandidatos": "No hay personas con este rol.",
+      "confirmar": "Se guardará el staff del equipo y se actualizarán sus permisos.",
+      "guardado": "Staff guardado.",
+      "solapamientos": "Aviso: eventos solapados con otros equipos",
+      "solape": "{nombre} · {equipo} · {fecha}",
+      "errores": {
+        "demasiados_entrenadores": "Máximo 10 entrenadores por equipo.",
+        "demasiados_ayudantes": "Máximo 10 ayudantes por equipo."
+      }
+    },
+    "personas": {
+      "nueva": "Nueva persona",
+      "buscar": "Buscar por nombre, email o dorsal",
+      "mostrando": "{n} de {total}",
+      "rol": "Rol",
+      "roles": "Roles",
+      "estado": "Estado",
+      "estados": {
+        "activo": "Activa",
+        "inactivo": "Inactiva",
+        "baja": "Baja",
+        "bloqueado": "Bloqueada"
+      },
+      "foto": "Foto",
+      "conCuenta": "Tiene cuenta en la app",
+      "sinCuenta": "Sin cuenta: se vinculará al aprobar su solicitud",
+      "datosBasicos": "Datos básicos",
+      "email": "Email",
+      "deportivos": "Datos deportivos",
+      "dorsal": "Dorsal",
+      "posicion": "Posición habitual",
+      "pie": "Pie dominante",
+      "pies": {
+        "derecho": "Derecho",
+        "izquierdo": "Izquierdo",
+        "ambos": "Ambos"
+      },
+      "privados": "Datos privados",
+      "privadosAyuda": "Solo los ven el coordinador, su staff, la propia persona y su familia.",
+      "fechaNacimiento": "Fecha de nacimiento",
+      "genero": "Género (opcional)",
+      "generoAyuda": "Para proponer su categoría y avisar si se asigna a un equipo de otro género.",
+      "direccion": "Dirección",
+      "contactoNombre": "Contacto de emergencia",
+      "contactoTelefono": "Teléfono de emergencia",
+      "alergias": "Alergias y observaciones",
+      "consentimiento": "Confirmo que tengo el consentimiento del tutor legal",
+      "familiares": "Familiares",
+      "tutelados": "Jugadores a su cargo",
+      "sinVinculos": "Sin vínculos.",
+      "vincular": "Vincular",
+      "desvincular": "Desvincular",
+      "vinculado": "Vínculo guardado.",
+      "desvinculado": "Vínculo eliminado.",
+      "bloquear": "Bloquear",
+      "desbloquear": "Desbloquear",
+      "bloquearConfirmar": "{nombre} dejará de acceder al club hasta que lo desbloquees.",
+      "desbloquearConfirmar": "{nombre} volverá a acceder al club.",
+      "bloqueada": "Persona bloqueada.",
+      "desbloqueada": "Persona desbloqueada.",
+      "errors": {
+        "roles": "Elige al menos un rol.",
+        "dorsal": "Dorsal entre 0 y 99.",
+        "fechaNacimiento": "Los jugadores necesitan fecha de nacimiento.",
+        "fechaFutura": "La fecha no puede ser futura.",
+        "consentimiento": "Un menor necesita el consentimiento de su tutor.",
+        "vinculoMismo": "Una persona no puede vincularse consigo misma.",
+        "vinculoRoles": "El vínculo es entre una persona con rol familiar y otra con rol jugador.",
+        "vinculoMaximo": "Se ha alcanzado el máximo de 20 vínculos."
+      }
+    },
+    "sistemas": {
+      "nuevo": "Nuevo sistema",
+      "vacio": "No hay sistemas de juego.",
+      "sembrar": "Añadir los predefinidos",
+      "sembrados": "Sistemas predefinidos añadidos: {count}.",
+      "predefinido": "Predefinido",
+      "jugadores": "{n} jugadores",
+      "nombreAyuda": "Por ejemplo 1-4-3-3 (los números deben sumar los jugadores en campo).",
+      "ayudaEditor": "Toca un puesto para elegirlo y toca el campo para moverlo, o usa las flechas.",
+      "campo": "Campo con las posiciones del sistema",
+      "puesto": "Puesto",
+      "izquierda": "Izquierda",
+      "derecha": "Derecha",
+      "adelante": "Adelante",
+      "atras": "Atrás",
+      "errors": {
+        "dibujo": "Los números del dibujo deben sumar los jugadores de la modalidad.",
+        "numero": "El número de posiciones no coincide con la modalidad.",
+        "portero": "Debe haber exactamente un portero.",
+        "coordenadas": "Hay posiciones fuera del campo."
+      }
+    },
+    "recursos": {
+      "nuevo": "Nuevo recurso",
+      "editar": "Editar recurso",
+      "vacio": "No hay recursos.",
+      "tipo": "Tipo",
+      "tipos": {
+        "campo": "Campo",
+        "vestuario": "Vestuario",
+        "arbitro": "Árbitro",
+        "material": "Material",
+        "otro": "Otro"
+      },
+      "ubicacion": "Ubicación",
+      "notas": "Notas",
+      "disponibilidad": "Disponibilidad",
+      "recurso": "Recurso",
+      "anterior": "Semana anterior",
+      "siguiente": "Semana siguiente",
+      "libre": "Libre",
+      "ocupadoPct": "{pct} % ocupado",
+      "evento": {
+        "entrenamiento": "Entrenamiento",
+        "partido": "Partido"
+      },
+      "conflictos": {
+        "one": "{count} doble reserva esta semana",
+        "other": "{count} dobles reservas esta semana"
+      }
+    },
+    "solicitudes": {
+      "vacio": "No hay solicitudes pendientes.",
+      "coincide": "Coincide con una persona",
+      "aprobar": "Aprobar",
+      "rechazar": "Rechazar",
+      "aprobarTitulo": "Aprobar a {email}",
+      "asociar": "Asociar a",
+      "existente": "Persona existente",
+      "nueva": "Persona nueva",
+      "persona": "Persona",
+      "eligePersona": "Elige la persona a la que asociar la cuenta.",
+      "faltanDatos": "Completa el nombre y los apellidos.",
+      "aprobada": "Acceso aprobado para {email}.",
+      "rechazarConfirmar": "{email} no podrá acceder al club con esta solicitud.",
+      "rechazadaOk": "Solicitud de {email} rechazada."
+    },
+    "auditoria": {
+      "buscar": "Buscar por persona o detalle",
+      "accion": "Acción",
+      "periodo": "Periodo",
+      "periodos": {
+        "hoy": "Hoy",
+        "7d": "7 días",
+        "30d": "30 días"
+      },
+      "vacio": "No hay cambios registrados.",
+      "pendiente": "Pendiente de sincronizar",
+      "acciones": {
+        "alta_club": "Alta del club",
+        "aprobacion_solicitud": "Solicitud aprobada",
+        "rechazo_solicitud": "Solicitud rechazada",
+        "asignacion_jugadores": "Asignación de jugadores",
+        "asignacion_staff": "Asignación de staff",
+        "excepcion_edad": "Excepción de edad",
+        "excepcion_genero": "Excepción de género",
+        "cambio_roles": "Cambio de roles",
+        "bloqueo_persona": "Bloqueo o desbloqueo",
+        "vinculo_familiar": "Vínculo familiar",
+        "cierre_acta": "Cierre de acta",
+        "correccion_acta": "Corrección de acta",
+        "acceso_documento": "Acceso a documento médico",
+        "descarga_documento": "Descarga de documento médico",
+        "cambio_ultima_hora": "Cambio de última hora",
+        "cancelacion_evento": "Cancelación de evento",
+        "otro": "Otros cambios"
+      }
+    },
+    "posiciones": {
+      "portero": "Portero",
+      "lateral_derecho": "Lateral derecho",
+      "lateral_izquierdo": "Lateral izquierdo",
+      "defensa_central": "Defensa central",
+      "carrilero_derecho": "Carrilero derecho",
+      "carrilero_izquierdo": "Carrilero izquierdo",
+      "mediocentro_defensivo": "Mediocentro defensivo",
+      "mediocentro": "Mediocentro",
+      "interior_derecho": "Interior derecho",
+      "interior_izquierdo": "Interior izquierdo",
+      "mediapunta": "Mediapunta",
+      "extremo_derecho": "Extremo derecho",
+      "extremo_izquierdo": "Extremo izquierdo",
+      "segundo_delantero": "Segundo delantero",
+      "delantero_centro": "Delantero centro"
+    },
+    "posicionesCortas": {
+      "portero": "POR",
+      "lateral_derecho": "LD",
+      "lateral_izquierdo": "LI",
+      "defensa_central": "DFC",
+      "carrilero_derecho": "CAD",
+      "carrilero_izquierdo": "CAI",
+      "mediocentro_defensivo": "MCD",
+      "mediocentro": "MC",
+      "interior_derecho": "ID",
+      "interior_izquierdo": "II",
+      "mediapunta": "MP",
+      "extremo_derecho": "ED",
+      "extremo_izquierdo": "EI",
+      "segundo_delantero": "SD",
+      "delantero_centro": "DC"
+    }
+  },
+  "eventos": {
+    "tipos": {
+      "entrenamiento": "Entrenamiento",
+      "partido": "Partido"
+    },
+    "estados": {
+      "programado": "Programado",
+      "en_curso": "En curso",
+      "descanso": "Descanso",
+      "entre_partes": "Entre partes",
+      "finalizado": "Finalizado",
+      "cancelado": "Cancelado"
+    },
+    "competiciones": {
+      "liga": "Liga",
+      "copa": "Copa",
+      "amistoso": "Amistoso",
+      "torneo": "Torneo"
+    },
+    "condiciones": {
+      "local": "Local",
+      "visitante": "Visitante"
+    },
+    "diasSemana": {
+      "0": "Lun",
+      "1": "Mar",
+      "2": "Mié",
+      "3": "Jue",
+      "4": "Vie",
+      "5": "Sáb",
+      "6": "Dom"
+    },
+    "enCurso": "En curso",
+    "cambioUltimaHora": "Cambio de última hora",
+    "contraRival": "vs {rival}",
+    "horario": "{inicio} – {fin}",
+    "sinTitulo": "Entrenamiento",
+    "calendario": {
+      "vista": "Vista",
+      "semana": "Semana",
+      "mes": "Mes",
+      "hoy": "Hoy",
+      "historial": "Historial",
+      "nuevoEntrenamiento": "Nuevo entrenamiento",
+      "nuevoPartido": "Nuevo partido",
+      "sinEventos": "No hay eventos este día.",
+      "sinEquipos": "Todavía no tienes equipos asignados.",
+      "filtroEquipo": "Equipo",
+      "filtroCategoria": "Categoría",
+      "filtroTipo": "Tipo",
+      "todos": "Todos",
+      "eventosDia": "Eventos del {fecha}",
+      "leyenda": "Puntos: entrenamientos en azul y partidos en verde.",
+      "diaSeleccionado": "Día seleccionado: {fecha}"
+    },
+    "detalle": {
+      "fecha": "Fecha",
+      "horario": "Horario",
+      "lugar": "Lugar",
+      "recursos": "Recursos",
+      "sinRecursos": "Sin recursos asignados",
+      "equipo": "Equipo",
+      "concentracion": "Concentración",
+      "competicion": "Competición",
+      "jornada": "Jornada",
+      "partes": "Partes",
+      "partesValor": "{partes} × {minutos} min",
+      "descripcion": "Descripción",
+      "objetivos": "Objetivos",
+      "motivoCancelacion": "Motivo de la cancelación",
+      "serie": "Serie semanal",
+      "serieValor": {
+        "one": "Queda {count} entrenamiento programado desde este",
+        "other": "Quedan {count} entrenamientos programados desde este"
+      },
+      "resultado": "Resultado",
+      "sistema": "Sistema de juego",
+      "editar": "Editar",
+      "cancelar": "Cancelar evento",
+      "cancelarCuerpo": "Se avisará al staff, a los convocados y a sus familias. No se puede deshacer.",
+      "motivo": "Motivo",
+      "volver": "Volver",
+      "cancelado": "Evento cancelado.",
+      "canceladosSerie": {
+        "one": "Entrenamiento cancelado.",
+        "other": "{count} entrenamientos cancelados."
+      },
+      "noEncontrado": "Este evento no existe o no tienes acceso.",
+      "soloLectura": "Solo se pueden editar o cancelar los eventos programados.",
+      "cambioUltimaHoraEn": "Cambio de última hora el {fecha}",
+      "convocatoria": "Convocatoria",
+      "asistencia": "Asistencia",
+      "bienestar": "Bienestar"
+    },
+    "serie": {
+      "aplicarA": "Aplicar los cambios a",
+      "cancelarQue": "¿Qué entrenamientos se cancelan?",
+      "este": "Solo este entrenamiento",
+      "siguientes": "Este y los siguientes de la serie ({count})",
+      "ayuda": "A los demás solo se lleva lo que cambies aquí. Si cambias el día, todos se mueven los mismos días."
+    },
+    "form": {
+      "entrenamientoNuevo": "Nuevo entrenamiento",
+      "entrenamientoEditar": "Editar entrenamiento",
+      "partidoNuevo": "Nuevo partido",
+      "partidoEditar": "Editar partido",
+      "equipo": "Equipo",
+      "elegirEquipo": "Elige un equipo",
+      "dia": "Día",
+      "elegirDia": "Elige un día",
+      "horaInicio": "Hora de inicio",
+      "horaFin": "Hora de fin",
+      "hora": "Hora del partido",
+      "lugar": "Lugar",
+      "recursos": "Recursos",
+      "titulo": "Título (opcional)",
+      "descripcion": "Descripción (opcional)",
+      "objetivos": "Objetivos (opcional)",
+      "repetir": "Repetir cada semana",
+      "diasRepeticion": "Días de la semana",
+      "repetirHasta": "Hasta",
+      "seCrearan": {
+        "one": "Se creará {count} entrenamiento.",
+        "other": "Se crearán {count} entrenamientos."
+      },
+      "rival": "Rival",
+      "condicion": "Condición",
+      "concentracion": "Concentración (opcional)",
+      "sinConcentracion": "Sin concentración",
+      "quitarConcentracion": "Quitar concentración",
+      "competicion": "Competición",
+      "jornada": "Jornada (opcional)",
+      "partes": "Partes",
+      "minutosPorParte": "Minutos por parte",
+      "duracionPrevista": "Duración prevista: {minutos} min (incluye 30 min de margen)",
+      "sistema": "Sistema de juego (opcional)",
+      "sinSistema": "Sin sistema",
+      "creados": {
+        "one": "Entrenamiento creado.",
+        "other": "{count} entrenamientos creados."
+      },
+      "partidoCreado": "Partido creado.",
+      "guardado": "Cambios guardados.",
+      "guardadoUltimaHora": "Cambios guardados. Se avisa a staff, convocados y familias.",
+      "guardadosSerie": {
+        "one": "Cambios guardados.",
+        "other": "Cambios guardados en {count} entrenamientos."
+      },
+      "guardadosSerieUltimaHora": {
+        "one": "Cambios guardados. Se avisa a staff, convocados y familias.",
+        "other": "Cambios guardados en {count} entrenamientos. Se avisa a staff, convocados y familias de los que tenían la convocatoria publicada."
+      },
+      "sinTemporada": "No hay temporada activa: créala antes de programar eventos.",
+      "sinEquipos": "No tienes equipos en los que programar eventos.",
+      "comprobando": "Comprobando conflictos…"
+    },
+    "conflictos": {
+      "titulo": "Conflictos detectados",
+      "cuerpo": {
+        "one": "Hay {count} conflicto. ¿Quieres guardar de todos modos?",
+        "other": "Hay {count} conflictos. ¿Quieres guardar de todos modos?"
+      },
+      "guardarIgualmente": "Guardar de todos modos",
+      "revisar": "Revisar",
+      "conEvento": "{tipo} de {equipo} · {fecha}",
+      "recursos": "Recursos: {nombres}",
+      "staff": "Staff: {nombres}",
+      "jugadores": {
+        "one": "{count} jugador convocado a la vez",
+        "other": "{count} jugadores convocados a la vez"
+      },
+      "lesionados": "Con lesión activa: {nombres}",
+      "sancionados": "Con sanción pendiente: {nombres}",
+      "indicador": {
+        "one": "{count} conflicto pendiente de revisar",
+        "other": "{count} conflictos pendientes de revisar"
+      },
+      "noVerificable": "No se han podido comprobar los conflictos."
+    },
+    "historial": {
+      "temporada": "Temporada",
+      "todas": "Todas",
+      "desde": "Desde",
+      "hasta": "Hasta",
+      "vacio": "No hay eventos pasados con estos filtros.",
+      "alcance": "Eventos pasados de la temporada actual y de las 2 anteriores.",
+      "quitarFechas": "Quitar fechas",
+      "cargarMas": "Cargar eventos anteriores",
+      "cargandoMas": "Cargando eventos anteriores…",
+      "cargadosDesde": "Se ven los eventos desde el {fecha}.",
+      "fin": "No hay eventos más antiguos con estos filtros."
+    },
+    "lista": {
+      "ocultarPasados": "Ocultar pasados",
+      "vacio": "No hay eventos.",
+      "sinEquipo": "Elige primero el equipo activo."
+    },
+    "equipoActivo": {
+      "titulo": "Equipo activo",
+      "actual": "Equipo activo: {equipo}",
+      "sinEquipos": "No tienes equipos asignados.",
+      "elegido": "Ahora trabajas con {equipo}."
+    },
+    "inicio": {
+      "vacio": "No hay eventos próximos.",
+      "vacioHoy": "Hoy no hay eventos.",
+      "verCalendario": "Ver calendario",
+      "tutelado": "Próximo evento de {nombre}",
+      "sinEventoTutelado": "{nombre} no tiene eventos próximos."
+    },
+    "errores": {
+      "fueraTemporada": "La fecha está fuera de la temporada.",
+      "serieFueraTemporada": "Algún entrenamiento de la serie quedaría fuera de la temporada.",
+      "finAntesInicio": "La hora de fin debe ser posterior a la de inicio.",
+      "duracion": "Un entrenamiento dura como máximo 8 horas.",
+      "diasRepeticion": "Elige al menos un día.",
+      "hastaAntesInicio": "Debe ser posterior al primer entrenamiento.",
+      "demasiadasRepeticiones": "Como máximo 120 entrenamientos por serie.",
+      "jornada": "La jornada va de 0 a 100.",
+      "partes": "Entre 1 y 4 partes.",
+      "minutosPorParte": "Entre 1 y 60 minutos por parte.",
+      "concentracionDespues": "La concentración debe ser antes del partido.",
+      "concentracionLejos": "Como máximo 6 horas antes del partido."
+    }
+  },
+  "convocatorias": {
+    "titulo": "Convocatoria",
+    "estados": {
+      "borrador": "Borrador",
+      "publicada": "Publicada",
+      "cerrada": "Cerrada",
+      "cancelada": "Cancelada"
+    },
+    "seccion": {
+      "sinConvocatoria": "Este evento aún no tiene convocatoria.",
+      "crear": "Crear convocatoria",
+      "verRespuestas": "Ver respuestas",
+      "editar": "Editar convocatoria",
+      "resumen": "{respondidos} de {total} han respondido ({porcentaje})",
+      "borrador": "Borrador sin publicar: los jugadores aún no la ven."
+    },
+    "form": {
+      "tituloNuevo": "Nueva convocatoria",
+      "tituloEditar": "Editar convocatoria",
+      "jugadoresEquipo": "Jugadores del equipo",
+      "externos": "Jugadores de otros equipos",
+      "anadirExternos": "Añadir de otros equipos",
+      "quitarExterno": "Quitar a {nombre}",
+      "seleccionados": {
+        "one": "{count} convocado",
+        "other": "{count} convocados"
+      },
+      "mensaje": "Mensaje (opcional)",
+      "cierre": "Cierre de respuestas",
+      "cierreHora": "Hora de cierre",
+      "guardarBorrador": "Guardar borrador",
+      "publicar": "Publicar",
+      "guardarCambios": "Guardar cambios",
+      "dorsal": "Dorsal {numero}",
+      "todos": "Marcar todos",
+      "ninguno": "Desmarcar todos",
+      "sinMarcar": "Sin marcar por lesión o sanción: {nombres}. Márcalos si quieres convocarlos.",
+      "noEditable": "Esta convocatoria ya está cerrada o cancelada.",
+      "soloProgramados": "Solo se convocan eventos programados.",
+      "sinPermiso": "Solo el entrenador del equipo o el coordinador convocan.",
+      "comprobando": "Comprobando conflictos…"
+    },
+    "indicadores": {
+      "lesion": "Lesión",
+      "sancion": {
+        "one": "Sanción: {count} partido",
+        "other": "Sanción: {count} partidos"
+      },
+      "ausenteAnterior": "Faltó al anterior",
+      "leyenda": "Indicadores: lesión activa, sanción vigente y si rechazó o justificó en el evento anterior."
+    },
+    "pocos": {
+      "titulo": "Pocos jugadores",
+      "cuerpo": "Has convocado a {convocados} y la modalidad necesita {necesarios} en el campo.",
+      "continuar": "Continuar de todos modos"
+    },
+    "mensajes": {
+      "publicada": {
+        "one": "Convocatoria publicada: se avisa a {count} jugador.",
+        "other": "Convocatoria publicada: se avisa a {count} jugadores."
+      },
+      "actualizada": "Convocatoria actualizada.",
+      "borrador": "Borrador guardado.",
+      "cancelada": "Convocatoria cancelada.",
+      "cerrada": "Respuestas cerradas."
+    },
+    "panel": {
+      "confirmados": "Confirmados · {count}",
+      "rechazados": "No pueden · {count}",
+      "pendientes": "Pendientes · {count}",
+      "porcentaje": "{porcentaje} han respondido",
+      "recordar": "Recordar a pendientes",
+      "recordatorio": "Recordatorio: confirma tu asistencia a «{titulo}» ({fecha}). Pendientes: {nombres}.",
+      "compartirRecordatorio": "Compartir recordatorio",
+      "recordatorioEnviado": {
+        "one": "Recordatorio enviado al jugador pendiente.",
+        "other": "Recordatorio enviado a los {count} jugadores pendientes."
+      },
+      "recordatorioParcial": {
+        "one": "Recordatorio enviado a {count} de {total} pendientes. El resto no tiene la app: comparte el recordatorio.",
+        "other": "Recordatorio enviado a {count} de {total} pendientes. El resto no tiene la app: comparte el recordatorio."
+      },
+      "recordatorioSinApp": "Ningún pendiente tiene la app: comparte el recordatorio.",
+      "cerrarRespuestas": "Cerrar respuestas",
+      "cerrarCuerpo": "Los pendientes quedarán sin respuesta.",
+      "cancelar": "Cancelar convocatoria",
+      "cancelarCuerpo": "Los convocados dejarán de poder responder.",
+      "volver": "Volver",
+      "notificacionFallida": {
+        "one": "Convocatoria creada. No se pudo notificar a {count} jugador: {nombres}.",
+        "other": "Convocatoria creada. No se pudo notificar a {count} jugadores: {nombres}."
+      },
+      "sinRespuesta": "Sin respuesta",
+      "cerradaAviso": "Respuestas cerradas: los pendientes quedan sin respuesta.",
+      "vacio": "Nadie en esta lista.",
+      "sinConvocatoria": "Este evento no tiene convocatoria."
+    },
+    "respuesta": {
+      "confirmar": "Confirmar",
+      "noPuedo": "No puedo",
+      "confirmada": "Asistencia confirmada",
+      "rechazada": "Respuesta enviada: no puede asistir.",
+      "yaRespondiste": "Ya respondiste el {fecha}",
+      "cambiar": "Cambiar respuesta",
+      "estado": {
+        "pendiente": "Pendiente de respuesta",
+        "confirmada": "Va",
+        "rechazada": "No va"
+      },
+      "motivoTitulo": "¿Por qué no puedes ir?",
+      "motivo": "Motivo (opcional)",
+      "comentario": "Comentario (opcional)",
+      "enviar": "Enviar",
+      "cerrada": "Las respuestas están cerradas.",
+      "cancelada": "La convocatoria se ha cancelado.",
+      "lesionAviso": "Avisaremos al cuerpo técnico de la lesión.",
+      "mensajeEntrenador": "Mensaje del entrenador",
+      "cierre": "Responde antes del {fecha}",
+      "de": "{nombre}"
+    },
+    "mis": {
+      "titulo": "Mis convocatorias",
+      "tituloFamiliar": "Convocatorias de tus jugadores",
+      "vacio": "No hay convocatorias próximas."
+    },
+    "inicio": {
+      "vacio": "No hay convocatorias abiertas.",
+      "respuestas": "{respondidos} de {total} respuestas"
+    },
+    "errores": {
+      "sinJugadores": "Convoca al menos a un jugador.",
+      "cierreDespues": "El cierre debe ser antes del inicio del evento.",
+      "cierrePasado": "El cierre ya ha pasado: elige una fecha futura."
+    }
+  },
+  "asistencia": {
+    "titulo": "Pasar lista",
+    "tituloPartido": "Validar asistencia",
+    "estados": {
+      "presente": "Presente",
+      "ausente": "Ausente",
+      "justificado": "Justificado"
+    },
+    "motivos": {
+      "lesion": "Lesión",
+      "enfermedad": "Enfermedad",
+      "permiso": "Permiso",
+      "estudios": "Estudios",
+      "sin_justificar": "Sin justificar",
+      "otro": "Otro"
+    },
+    "motivoTitulo": "Motivo",
+    "sinMotivo": "Sin motivo",
+    "modo": {
+      "lista": "Lista",
+      "uno": "Uno a uno"
+    },
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "posicion": "{actual} de {total}",
+    "registrado": "Registrado el {fecha} por {nombre}",
+    "validada": "Asistencia validada",
+    "pendienteValidar": "El partido no puede empezar hasta validar la asistencia.",
+    "validar": "Validar asistencia",
+    "pasarLista": "Pasar lista",
+    "editar": "Editar el registro",
+    "guardar": "Guardar asistencia",
+    "tocarAlterna": "Toca para alternar entre presente y ausente",
+    "presentes": {
+      "one": "{count} presente",
+      "other": "{count} presentes"
+    },
+    "ausentes": {
+      "one": "{count} ausente",
+      "other": "{count} ausentes"
+    },
+    "porLesion": "({count} por lesión)",
+    "justificados": {
+      "one": "{count} justificado",
+      "other": "{count} justificados"
+    },
+    "guardada": "Asistencia guardada: {resumen}.",
+    "lesionesAvisadas": {
+      "one": "Se avisa al staff de {count} lesión.",
+      "other": "Se avisa al staff de {count} lesiones."
+    },
+    "nadie": {
+      "titulo": "¿El entrenamiento fue cancelado?",
+      "cuerpo": "No hay nadie marcado como presente.",
+      "cancelar": "Cancelar entrenamiento",
+      "volver": "Volver a la lista"
+    },
+    "sinJugadores": "No hay jugadores en la lista.",
+    "sinPermiso": "Solo el staff del equipo pasa lista.",
+    "noDisponible": "No se puede registrar la asistencia de un evento cancelado o con el acta cerrada.",
+    "tuya": "Asistencia de {nombre}: {estado}"
+  },
+  "bienestar": {
+    "titulo": "Bienestar",
+    "fases": {
+      "pre": "Bienestar previo",
+      "post": "Bienestar posterior"
+    },
+    "form": {
+      "calidad_sueno": "Calidad del sueño",
+      "horas_sueno": "Horas de sueño (opcional)",
+      "estres": "Estrés",
+      "fatiga": "Fatiga",
+      "dolor_muscular": "Dolor muscular",
+      "molestias": "Molestias (opcional)",
+      "anadirMolestia": "Añadir molestia",
+      "zona": "Zona",
+      "intensidad": "Intensidad",
+      "quitarMolestia": "Quitar molestia",
+      "faseMenstrual": "Fase del ciclo menstrual (opcional)",
+      "faseMenstrualAyuda": "Solo la ve el cuerpo técnico de tu equipo.",
+      "rpe": "Esfuerzo percibido (RPE)",
+      "duracion": "Duración real (minutos)",
+      "recuperacion": "Recuperación percibida (opcional)",
+      "comentario": "Comentario (opcional)",
+      "enviar": "Enviar",
+      "guardado": "Formulario enviado.",
+      "editado": "Cambios guardados.",
+      "para": "Para {nombre}",
+      "valor": "{valor} de 10",
+      "sinValor": "Sin elegir"
+    },
+    "extremos": {
+      "optimo": "Óptimo",
+      "preocupante": "Preocupante",
+      "reposo": "Reposo",
+      "maximo": "Máximo",
+      "nada": "Nada recuperado",
+      "total": "Totalmente recuperado"
+    },
+    "rpe": {
+      "0": "Reposo",
+      "1": "Muy, muy suave",
+      "2": "Suave",
+      "3": "Moderado",
+      "4": "Algo duro",
+      "5": "Duro",
+      "6": "Duro",
+      "7": "Muy duro",
+      "8": "Muy duro",
+      "9": "Casi máximo",
+      "10": "Máximo"
+    },
+    "fasesMenstruales": {
+      "menstrual": "Menstrual",
+      "folicular": "Folicular",
+      "ovulatoria": "Ovulatoria",
+      "lutea": "Lútea",
+      "prefiero_no_decir": "Prefiero no decirlo"
+    },
+    "estados": {
+      "pronto": "Se abre el {fecha}",
+      "abierto": "Pendiente",
+      "editable": "Enviado · se puede editar 24 h",
+      "enviado": "Enviado",
+      "cerrado": "No se rellenó",
+      "cancelado": "Evento cancelado"
+    },
+    "seccion": {
+      "rellenar": "Rellenar",
+      "editar": "Editar",
+      "ver": "Ver resumen de bienestar",
+      "resumenStaff": "{pre} de {total} previos · {post} de {total} posteriores",
+      "desdeRespuesta": "Rellenar el bienestar previo"
+    },
+    "resumen": {
+      "titulo": "Resumen de bienestar",
+      "medias": "Medias del equipo",
+      "hooper": "Índice Hooper",
+      "rpe": "RPE",
+      "srpe": "Carga (sRPE)",
+      "duracion": "Duración (min)",
+      "recuperacion": "Recuperación",
+      "horas": "Horas de sueño",
+      "respondidos": "{pre} de {total} previos · {post} de {total} posteriores",
+      "jugadores": "Jugadores",
+      "sinPre": "Sin previo",
+      "sinPost": "Sin posterior",
+      "semaforo": {
+        "bueno": "Bien",
+        "moderado": "Moderado",
+        "alto": "Alto"
+      },
+      "riesgo": {
+        "bajo": "Riesgo bajo",
+        "moderado": "Riesgo moderado",
+        "alto": "Riesgo alto"
+      },
+      "alertasTitulo": "Alertas",
+      "sinAlertas": "Sin alertas.",
+      "alertas": {
+        "carga_baja": "Carga semanal baja: riesgo de desentrenamiento",
+        "riesgo_lesion": "Riesgo de lesión: conviene hacer seguimiento",
+        "hooper_alto": "Índice Hooper alto",
+        "asistencia_baja": "Asistencia baja en los últimos 30 días",
+        "formularios_pendientes": "Formularios de bienestar pendientes",
+        "molestias_repetidas": "Molestias repetidas en la misma zona"
+      },
+      "molestiasRepetidas": "Molestias repetidas: {zonas} en {dias} días",
+      "molestia": "{zona} ({intensidad}/10)",
+      "ciclo": "Ciclo: {fase}",
+      "acwr": "ACWR {valor}",
+      "sinAcwr": "ACWR: sin datos suficientes",
+      "fueraRango": "Fuera de rango",
+      "sinPermiso": "Solo el staff del equipo ve el resumen de bienestar."
+    },
+    "inicio": {
+      "vacio": "No tienes formularios pendientes.",
+      "pendiente": "{fase} · {titulo}"
+    },
+    "perfil": {
+      "faseMenstrual": "Registrar la fase del ciclo menstrual en el bienestar",
+      "faseMenstrualAyuda": "En equipos mixtos es opcional. Solo la ve el cuerpo técnico de tu equipo.",
+      "guardado": "Preferencia guardada."
+    },
+    "errores": {
+      "horas": "Las horas de sueño van de 0 a 24.",
+      "zona": "Indica la zona de cada molestia.",
+      "duracion": "La duración va de 1 a 300 minutos.",
+      "noDisponible": "Este formulario no está disponible ahora.",
+      "sinPermiso": "Solo el jugador o su familia rellenan el bienestar."
+    }
+  },
+  "salud": {
+    "titulo": "Salud",
+    "tipos": {
+      "lesion": "Lesión",
+      "enfermedad": "Enfermedad",
+      "molestia": "Molestia"
+    },
+    "gravedades": {
+      "leve": "Leve",
+      "moderada": "Moderada",
+      "grave": "Grave"
+    },
+    "estados": {
+      "activa": "Activa",
+      "en_recuperacion": "En recuperación",
+      "alta": "Alta"
+    },
+    "zonas": {
+      "cabeza": "Cabeza",
+      "cuello": "Cuello",
+      "pecho": "Pecho y costillas",
+      "abdomen": "Abdomen",
+      "espalda_alta": "Espalda alta",
+      "espalda_baja": "Espalda baja (lumbar)",
+      "hombro_izq": "Hombro izquierdo",
+      "hombro_der": "Hombro derecho",
+      "brazo_izq": "Brazo izquierdo",
+      "brazo_der": "Brazo derecho",
+      "codo_izq": "Codo izquierdo",
+      "codo_der": "Codo derecho",
+      "muneca_mano_izq": "Muñeca o mano izquierda",
+      "muneca_mano_der": "Muñeca o mano derecha",
+      "cadera_izq": "Cadera izquierda",
+      "cadera_der": "Cadera derecha",
+      "gluteo_izq": "Glúteo izquierdo",
+      "gluteo_der": "Glúteo derecho",
+      "ingle_izq": "Ingle izquierda (aductores)",
+      "ingle_der": "Ingle derecha (aductores)",
+      "cuadriceps_izq": "Cuádriceps izquierdo",
+      "cuadriceps_der": "Cuádriceps derecho",
+      "isquiotibiales_izq": "Isquiotibiales izquierdos",
+      "isquiotibiales_der": "Isquiotibiales derechos",
+      "rodilla_izq": "Rodilla izquierda",
+      "rodilla_der": "Rodilla derecha",
+      "gemelo_izq": "Gemelo izquierdo",
+      "gemelo_der": "Gemelo derecho",
+      "espinilla_izq": "Espinilla izquierda",
+      "espinilla_der": "Espinilla derecha",
+      "aquiles_izq": "Tendón de Aquiles izquierdo",
+      "aquiles_der": "Tendón de Aquiles derecho",
+      "tobillo_izq": "Tobillo izquierdo",
+      "tobillo_der": "Tobillo derecho",
+      "pie_izq": "Pie izquierdo",
+      "pie_der": "Pie derecho",
+      "otra": "Otra zona (escribirla)"
+    },
+    "regiones": {
+      "cabeza_tronco": "Cabeza y tronco",
+      "brazos": "Brazos",
+      "cadera_muslos": "Cadera y muslos",
+      "piernas_pies": "Rodillas, piernas y pies"
+    },
+    "sinRevisar": "Sin revisar",
+    "equipo": {
+      "titulo": "Salud del equipo",
+      "nueva": "Nueva incidencia",
+      "vacio": "No hay incidencias.",
+      "filtro": "Estado",
+      "pendientesRevision": {
+        "one": "{count} incidencia sin revisar",
+        "other": "{count} incidencias sin revisar"
+      }
+    },
+    "form": {
+      "tituloNueva": "Nueva incidencia",
+      "tituloEditar": "Editar incidencia",
+      "jugador": "Jugador",
+      "elegirJugador": "Elige un jugador",
+      "tipo": "Tipo",
+      "zona": "Zona",
+      "elegirZona": "Elige la zona",
+      "sinZona": "Sin zona",
+      "zonaOtra": "¿Qué zona?",
+      "gravedad": "Gravedad",
+      "descripcion": "Descripción (opcional)",
+      "fechaInicio": "Fecha de inicio",
+      "altaPrevista": "Alta prevista (opcional)",
+      "estado": "Estado",
+      "guardado": "Incidencia guardada."
+    },
+    "detalle": {
+      "revisar": "Marcar como revisada",
+      "revisada": "Incidencia revisada.",
+      "editar": "Editar",
+      "alta": "Dar de alta",
+      "altaConfirmar": "¿Dar de alta a {nombre}?",
+      "altaHecha": "Alta registrada.",
+      "seguimiento": "Seguimiento",
+      "sinSeguimiento": "Aún no hay seguimiento.",
+      "anadirSeguimiento": "Añadir seguimiento",
+      "nota": "Nota de la sesión",
+      "progreso": "Progreso (%)",
+      "progresoValor": "{valor} %",
+      "guardarSeguimiento": "Guardar seguimiento",
+      "seguimientoGuardado": "Seguimiento guardado.",
+      "reportadaPor": "Reportada por {nombre}",
+      "desde": "Desde el {fecha} · {dias} días",
+      "altaPrevistaEl": "Alta prevista: {fecha}",
+      "altaEl": "Alta el {fecha}",
+      "grafica": "Progreso de la recuperación",
+      "noEncontrada": "Esta incidencia no existe o no tienes acceso.",
+      "volver": "Volver"
+    },
+    "mi": {
+      "titulo": "Mi salud",
+      "tituloFamiliar": "Salud de tus jugadores",
+      "reportar": "Reportar molestia o lesión",
+      "vacio": "No hay incidencias registradas.",
+      "privada": "Solo la ven el cuerpo técnico de tu equipo y la coordinación."
+    },
+    "reportar": {
+      "titulo": "Reportar una molestia o lesión",
+      "enviar": "Enviar al cuerpo técnico",
+      "enviado": "Reporte enviado: el cuerpo técnico lo revisará.",
+      "sinEquipo": "Sin equipo asignado no se puede reportar: habla con la coordinación."
+    },
+    "ficha": {
+      "titulo": "Ficha del equipo",
+      "estado": {
+        "lesion": "Lesión",
+        "enfermedad": "Enfermedad",
+        "molestia": "Molestia",
+        "recuperacion": "En recuperación",
+        "ok": "Disponible"
+      },
+      "vacio": "El equipo no tiene jugadores."
+    },
+    "errores": {
+      "zona": "Indica la zona.",
+      "zonaOtra": "Escribe la zona.",
+      "inicioFuturo": "La fecha de inicio no puede ser futura.",
+      "altaAntesInicio": "El alta prevista debe ser posterior al inicio.",
+      "progreso": "El progreso va de 0 a 100.",
+      "sinPermiso": "Solo el cuerpo técnico del equipo edita incidencias."
+    }
+  },
+  "partido": {
+    "titulo": "Partido en vivo",
+    "local": "Local",
+    "visitante": "Visitante",
+    "marcadorAccesible": "{local} {golesLocal}, {visitante} {golesVisitante}",
+    "parte": "{n}.ª parte de {total}",
+    "botonAccesible": "{tipo} de {equipo}",
+    "controles": "Partido",
+    "seguimiento": "Sigues el partido en directo, en solo lectura.",
+    "sinEmpezar": "El partido aún no ha empezado.",
+    "cancelado": "El partido está cancelado.",
+    "tipos": {
+      "gol": "Gol",
+      "gol_propia": "Gol en propia",
+      "amarilla": "Amarilla",
+      "segunda_amarilla": "Segunda amarilla",
+      "roja": "Roja",
+      "sustitucion": "Cambio"
+    },
+    "timeline": {
+      "titulo": "Incidencias",
+      "vacio": "Aún no hay incidencias.",
+      "anulada": "anulada",
+      "dorsalRival": "{rival} (dorsal {dorsal})",
+      "inicio_parte": "Empieza la {n}.ª parte",
+      "fin_parte": "Final de la {n}.ª parte",
+      "pausa_hidratacion": "Pausa de hidratación",
+      "sustitucion": "Entra {entra} por {sale}",
+      "sustitucionRival": "Cambio de {rival}",
+      "gol": "Gol de {quien}",
+      "gol_propia": "Gol en propia de {quien}",
+      "amarilla": "Amarilla a {quien}",
+      "segunda_amarilla": "Segunda amarilla a {quien} · Expulsión",
+      "roja": "Roja a {quien} · Expulsión",
+      "asistencia": "asistencia de {nombre}"
+    },
+    "flujo": {
+      "jugador": "¿Qué jugador?",
+      "sale": "¿Quién sale?",
+      "entra": "¿Quién entra?",
+      "minuto": "Minuto",
+      "minutoMenos": "Un minuto menos",
+      "minutoMas": "Un minuto más",
+      "sinJugadores": "No hay jugadores disponibles para esta incidencia.",
+      "dorsalRival": "Dorsal del jugador rival",
+      "segundaAmarilla": "Es su segunda amarilla: se registrará como segunda amarilla y quedará expulsado.",
+      "confirmar": "¿Registrar «{tipo}»?",
+      "asistencia": "Asistencia (opcional)",
+      "registrar": "Registrar"
+    },
+    "errores": {
+      "jugadorRequerido": "Elige el jugador.",
+      "expulsado": "Ese jugador está expulsado: no puede volver a entrar ni recibir más incidencias.",
+      "noEnCampo": "Ese jugador no está en el campo.",
+      "noEnBanquillo": "Solo puede entrar un jugador del banquillo.",
+      "noEnAlineacion": "Ese jugador no está en la alineación.",
+      "mismoJugador": "Elige dos jugadores distintos."
+    },
+    "registrada": {
+      "gol": "Gol registrado.",
+      "gol_propia": "Gol en propia registrado.",
+      "amarilla": "Amarilla registrada.",
+      "segunda_amarilla": "Segunda amarilla registrada: jugador expulsado.",
+      "roja": "Roja registrada: jugador expulsado.",
+      "sustitucion": "Cambio registrado.",
+      "expulsion": "Incidencia registrada: jugador expulsado."
+    },
+    "hecho": {
+      "iniciar": "Partido iniciado.",
+      "pausar": "Pausa de hidratación: el reloj está detenido.",
+      "reanudar": "Partido reanudado.",
+      "fin_parte": "Parte terminada.",
+      "iniciar_parte": "Empieza la siguiente parte."
+    },
+    "acciones": {
+      "iniciar": "Iniciar partido",
+      "pausar": "Pausa de hidratación",
+      "reanudar": "Reanudar",
+      "finParte": "Fin de la {n}.ª parte",
+      "finPartido": "Fin del partido",
+      "iniciarParte": "Empezar la {n}.ª parte"
+    },
+    "confirmar": {
+      "finParte": "¿Terminar la {n}.ª parte?",
+      "finPartido": "¿Terminar el partido?",
+      "finParteCuerpo": "El reloj se detendrá al confirmar."
+    },
+    "deshacer": {
+      "boton": "Deshacer: {texto}",
+      "titulo": "¿Anular la última incidencia?",
+      "confirmar": "Anular",
+      "hecho": "Incidencia anulada."
+    },
+    "corregir": {
+      "fila": "{minuto} {texto}. Corregir el minuto",
+      "titulo": "Corregir el minuto",
+      "guardar": "Guardar",
+      "hecho": "Minuto corregido: {antes} → {despues}.",
+      "incoherente": "Con ese minuto no cuadra «{incidencia}»: quedaría antes de un cambio, de una tarjeta o de un gol que la hacen posible, o después de uno que la impide. Elige otro minuto."
+    },
+    "anularActa": {
+      "ayuda": "Como coordinación, puedes anular una incidencia mal registrada tocándola: se recalculan el resultado, las estadísticas y las sanciones.",
+      "fila": "{minuto} {texto}. Anular",
+      "titulo": "¿Anular esta incidencia del acta?",
+      "confirmar": "Anular",
+      "efectos": "Se recalcularán el resultado, las estadísticas del partido y las sanciones del equipo. No se puede deshacer.",
+      "incoherente": "Sin ella no cuadra «{incidencia}»: anula esa antes.",
+      "hecho": {
+        "one": "Incidencia anulada. Resultado y estadísticas recalculados; se ha ajustado {count} sanción.",
+        "other": "Incidencia anulada. Resultado y estadísticas recalculados. Sanciones ajustadas: {count}."
+      }
+    },
+    "acta": {
+      "titulo": "Acta del partido",
+      "revisar": "Revisa las incidencias y cierra el acta. Después no se podrá modificar.",
+      "pendiente": "El partido ha terminado. El acta está pendiente de cierre.",
+      "cerrar": "Cerrar acta",
+      "confirmar1": "¿Cerrar el acta?",
+      "cuerpo1": "Resultado final: {local} {golesLocal} – {golesVisitante} {visitante}. Se calcularán las estadísticas y las sanciones.",
+      "confirmar2": "Confirma el cierre del acta",
+      "cuerpo2": "Es irreversible: el partido y sus incidencias quedarán cerrados.",
+      "cerrada": {
+        "one": "Acta cerrada. Se ha generado {count} sanción.",
+        "other": "Acta cerrada. Sanciones generadas: {count}."
+      },
+      "cerradaChip": "Acta cerrada"
+    },
+    "avisos": {
+      "gol": "¡Gol! {local} {golesLocal} – {golesVisitante} {visitante}",
+      "inicio": "Empieza el partido: {local} – {visitante}",
+      "acta": "Acta cerrada: {local} {golesLocal} – {golesVisitante} {visitante}"
+    },
+    "plantilla": {
+      "titulo": "Jugadores",
+      "enCampo": {
+        "one": "En el campo ({count})",
+        "other": "En el campo ({count})"
+      },
+      "banquillo": {
+        "one": "Banquillo ({count})",
+        "other": "Banquillo ({count})"
+      },
+      "expulsados": {
+        "one": "Expulsado ({count})",
+        "other": "Expulsados ({count})"
+      },
+      "conAmarilla": "{nombre} (amonestado)"
+    },
+    "resumen": {
+      "titulo": "Resumen del partido",
+      "jornada": "Jornada {n}",
+      "goleadores": "Goles",
+      "sinGoles": "Sin goles."
+    },
+    "configuracion": {
+      "titulo": "Configuración",
+      "partes": "Partes",
+      "minutos": "Minutos por parte",
+      "menos": "Menos",
+      "mas": "Más",
+      "guardar": "Guardar configuración",
+      "guardada": "Configuración guardada."
+    },
+    "alineacion": {
+      "titulo": "Alineación",
+      "sistema": "Sistema táctico",
+      "sinSistema": "Sin sistema",
+      "contador": "Titulares ({n}/{total})",
+      "ayuda": "Arrastra un jugador del banquillo a un puesto del campo, o usa «Titular». Los del campo también se arrastran: a otro puesto para intercambiarlos o al banquillo para pasarlos a reservas. También puedes tocar dos puestos para intercambiarlos.",
+      "campo": "Campo con la alineación",
+      "puestoOcupado": "{puesto}: {nombre}",
+      "puestoLibre": "{puesto}: libre",
+      "arrastrar": "Arrastra a {nombre} a un puesto del campo",
+      "ausente": "Ausente en el pase de lista",
+      "dorsal": "Dorsal",
+      "aTitular": "Titular",
+      "aReserva": "Reserva",
+      "quitar": "Quitar",
+      "vacia": "Nadie en esta sección.",
+      "editar": "Editar alineación",
+      "configurar": "Configurar alineación",
+      "guardada": "Alineación guardada.",
+      "secciones": {
+        "titulares": {
+          "one": "Titulares ({count})",
+          "other": "Titulares ({count})"
+        },
+        "reservas": {
+          "one": "Reservas ({count})",
+          "other": "Reservas ({count})"
+        },
+        "disponibles": {
+          "one": "Disponibles ({count})",
+          "other": "Disponibles ({count})"
+        }
+      },
+      "errores": {
+        "dorsalesDuplicados": "Hay dorsales repetidos: cada jugador necesita uno distinto.",
+        "dorsalInvalido": "Cada jugador de la alineación necesita un dorsal entre 1 y 99.",
+        "demasiadosTitulares": "Hay más titulares que puestos en el sistema.",
+        "sinPuestoLibre": "No hay puestos libres: toca un puesto del campo para sustituir a quien lo ocupa."
+      }
+    },
+    "inicio": {
+      "titulo": "Inicio del partido",
+      "bloqueado": "Resuelve lo pendiente para poder iniciar el partido.",
+      "bloqueos": {
+        "asistencia": "Valida la asistencia antes de empezar.",
+        "titulares": "La alineación necesita {n} titulares.",
+        "dorsales": "Hay dorsales repetidos en la alineación.",
+        "ausentes": "Hay jugadores ausentes en la alineación."
+      },
+      "ninguno": "No hay ningún partido en curso.",
+      "marcador": "Resultado: {propio} – {rival}"
+    },
+    "acceso": {
+      "preparar": "Preparar partido",
+      "vivo": "Partido en vivo",
+      "acta": "Cerrar el acta",
+      "resumen": "Resumen del partido"
+    }
+  },
+  "estadisticas": {
+    "titulo": "Estadísticas",
+    "rango": {
+      "label": "Periodo",
+      "temporada": "Temporada",
+      "trimestre": "Último trimestre",
+      "mes": "Último mes"
+    },
+    "finTemporada": "La temporada ha terminado: datos hasta el {fecha}",
+    "tutelado": "Jugador",
+    "equipoDe": "Equipo: {equipo}",
+    "temporada": "Temporada",
+    "temporadaDe": "Temporada {temporada}",
+    "equipoSelector": "Equipo",
+    "sinSalud": {
+      "titulo": "Bienestar y salud",
+      "texto": "El bienestar y la salud de los equipos de otras temporadas solo los ven la coordinación, el propio jugador y su familia."
+    },
+    "compartir": {
+      "imagen": "Compartir imagen",
+      "pdf": "Compartir PDF",
+      "titulo": "Compartir estadísticas",
+      "noDisponible": "No se puede compartir desde este dispositivo.",
+      "error": "No se han podido preparar las estadísticas para compartir.",
+      "pie": "Generado con futbolgestor el {fecha}"
+    },
+    "vacio": {
+      "titulo": "Tu progreso aparecerá aquí",
+      "jugador": "¡Cada entrenamiento cuenta! En cuanto se pase lista y juegues tus primeros partidos, aquí verás tu evolución.",
+      "equipo": "Cuando paséis lista y cerréis las primeras actas, aquí aparecerá la evolución del equipo.",
+      "club": "Aún no hay actividad registrada en este periodo."
+    },
+    "sinEquipo": "No hay un equipo de la temporada activa para mostrar estadísticas.",
+    "sinEquipoTemporada": "No hay un equipo de la temporada {temporada} para mostrar estadísticas.",
+    "error": "No se han podido cargar las estadísticas.",
+    "asistencia": {
+      "titulo": "Asistencia",
+      "convocado": "Convocado",
+      "presente": "Presente",
+      "ausente": "Ausente",
+      "justificado": "Justificado",
+      "tasa": "Asistencia",
+      "mediaEquipo": "Media del equipo: {valor}",
+      "ranking": "Puesto en el equipo: {posicion}.º de {total}",
+      "sinRanking": "Aún no hay ranking del equipo en este periodo."
+    },
+    "tendencia": {
+      "mejora": "Por encima de la media",
+      "empeora": "Por debajo de la media",
+      "igual": "En la media"
+    },
+    "competitivas": {
+      "titulo": "Competitivas",
+      "convocado": "Convocado",
+      "titular": "Titular",
+      "minutos": "Minutos",
+      "goles": "Goles",
+      "amarillas": "Amarillas",
+      "rojas": "Rojas",
+      "pj": "PJ",
+      "g": "G",
+      "e": "E",
+      "p": "P",
+      "gf": "GF",
+      "gc": "GC",
+      "ta": "TA",
+      "tr": "TR",
+      "leyenda": "PJ jugados · G ganados · E empatados · P perdidos · GF goles a favor · GC en contra · TA amarillas · TR rojas",
+      "sinPartidos": "Sin actas cerradas en este periodo."
+    },
+    "analisis": {
+      "titulo": "Análisis deportivo",
+      "hooper": "Índice Hooper",
+      "acwr": "ACWR",
+      "cargaMuscular": "Carga muscular",
+      "riesgo": "Riesgo de lesión",
+      "sinDatos": "Sin datos suficientes",
+      "fueraRango": "Fuera de rango",
+      "nivelAcwr": {
+        "baja": "Carga baja",
+        "optimo": "Óptimo",
+        "precaucion": "Precaución",
+        "alto": "Riesgo alto"
+      },
+      "sobre10": "{valor}/10",
+      "sobre40": "{valor}/40"
+    },
+    "alertas": {
+      "titulo": "Alertas deportivas",
+      "ninguna": "Sin alertas. ¡Sigue así!"
+    },
+    "forma": {
+      "titulo": "Estado de forma",
+      "subtitulo": "Media de los últimos 5 registros",
+      "sueno": "Calidad del sueño",
+      "fatiga": "Fatiga",
+      "rpe": "RPE medio",
+      "sinDatos": "Aún no hay formularios de bienestar."
+    },
+    "graficas": {
+      "rpe": "Evolución del RPE (últimas 10 sesiones)",
+      "asistenciaMensual": "Asistencia mensual (último trimestre)",
+      "minutos": "Minutos (últimos 10 partidos)",
+      "donut": "Asistencias y faltas",
+      "asistidos": "Asistidos: {count}",
+      "faltas": "Faltas: {count}",
+      "sinDatos": "Sin datos para la gráfica.",
+      "a11y": "{titulo}: {valores}",
+      "punto": "{etiqueta} {valor}"
+    },
+    "ultimosEventos": {
+      "titulo": "Últimos eventos",
+      "vacio": "Aún no hay eventos con lista pasada."
+    },
+    "equipo": {
+      "jugadores": "Jugadores",
+      "entrenamientos": "Entrenamientos",
+      "asistenciaMedia": "Asistencia media",
+      "valoracion": {
+        "buena": "Buena asistencia del equipo",
+        "mejorable": "Asistencia mejorable",
+        "baja": "Asistencia baja"
+      },
+      "mejores": "Mejor asistencia",
+      "peores": "Peor asistencia",
+      "plantilla": "Ranking de la plantilla",
+      "fila": "{posicion}. {nombre}",
+      "presencias": "{presente} de {convocado}",
+      "verJugador": "Ver las estadísticas de {nombre}",
+      "formaGrupo": "Estado de forma del grupo",
+      "conDatos": {
+        "one": "{count} jugador con registros",
+        "other": "{count} jugadores con registros"
+      },
+      "riesgoReparto": "Riesgo de lesión: {bajo} bajo · {moderado} moderado · {alto} alto"
+    },
+    "club": {
+      "equipo": "Equipo",
+      "asistencia": "% Asist.",
+      "lesiones": "Lesiones",
+      "bienestar": "Bienestar",
+      "total": "Total del club",
+      "leyenda": "% Asist.: asistencia media · Lesiones: lesiones activas · Bienestar: formularios completados",
+      "verEquipo": "Ver las estadísticas de {equipo}",
+      "sinEquipos": "No hay equipos en esta temporada."
+    }
+  },
+  "documentos": {
+    "titulo": "Documentos médicos",
+    "privados": "Solo los ven el jugador, su familia, su entrenador y la coordinación. Cada acceso queda registrado.",
+    "tutelado": "Jugador",
+    "subir": "Subir documento",
+    "vacio": "Todavía no hay documentos.",
+    "vacioSubir": "Sube el reconocimiento médico, una autorización o el seguro.",
+    "sinJugador": "No hay ningún jugador vinculado.",
+    "tipos": {
+      "reconocimiento": "Reconocimiento médico",
+      "autorizacion": "Autorización",
+      "informe": "Informe médico",
+      "seguro": "Seguro",
+      "otro": "Otro"
+    },
+    "formato": {
+      "pdf": "PDF",
+      "imagen": "Imagen"
+    },
+    "tamano": {
+      "KB": "{valor} KB",
+      "MB": "{valor} MB"
+    },
+    "fecha": "Del {fecha}",
+    "caducidad": {
+      "sin_caducidad": "Sin caducidad",
+      "vigente": "Caduca el {fecha}",
+      "hoy": "Caduca hoy",
+      "caduca_pronto": {
+        "one": "Caduca en {count} día",
+        "other": "Caduca en {count} días"
+      },
+      "caducado": "Caducado el {fecha}"
+    },
+    "estadoJugador": {
+      "sin_documentos": "Sin documentos",
+      "al_dia": "Al día",
+      "caduca_pronto": "Caduca pronto",
+      "caducado": "Caducado"
+    },
+    "acciones": {
+      "ver": "Ver",
+      "descargar": "Descargar",
+      "editar": "Editar",
+      "eliminar": "Eliminar",
+      "abriendo": "Abriendo…",
+      "verA11y": "Ver {nombre}",
+      "descargarA11y": "Descargar {nombre}",
+      "editarA11y": "Editar {nombre}",
+      "eliminarA11y": "Eliminar {nombre}"
+    },
+    "eliminar": {
+      "titulo": "Eliminar documento",
+      "cuerpo": "Se eliminará «{nombre}» de {jugador}. El fichero se borra y no se puede recuperar.",
+      "hecho": "Documento eliminado."
+    },
+    "form": {
+      "tituloNuevo": "Subir documento",
+      "tituloEditar": "Editar documento",
+      "fichero": "Fichero",
+      "camara": "Cámara",
+      "galeria": "Galería",
+      "pdf": "PDF",
+      "ficheroElegido": "{nombre} · {tamano}",
+      "ficheroAyuda": "Una foto o un PDF de menos de 10 MB.",
+      "tipo": "Tipo",
+      "nombre": "Nombre",
+      "fecha": "Fecha del documento",
+      "caducidad": "Caduca el",
+      "caducidadOpcional": "Caduca el (opcional)",
+      "quitarCaducidad": "Quitar la caducidad",
+      "ayudaCaducidad": "Avisaremos a la familia y a la coordinación 30 días antes.",
+      "subido": "Documento subido.",
+      "guardado": "Cambios guardados.",
+      "fechaFutura": "La fecha no puede ser posterior a hoy.",
+      "caducidadAnterior": "La caducidad no puede ser anterior a la fecha del documento.",
+      "ficheroObligatorio": "Elige una foto o un PDF.",
+      "formatoNoValido": "Solo se admiten PDF o imágenes.",
+      "demasiadoGrande": "El fichero debe ocupar menos de 10 MB.",
+      "permisoDenegado": "No hay permiso para usar la cámara o la galería. Actívalo en los ajustes del sistema.",
+      "errorEleccion": "No se pudo preparar el fichero. Prueba con otro."
+    },
+    "equipo": {
+      "titulo": "Documentos del equipo",
+      "tituloClub": "Documentos médicos",
+      "atencion": "Requieren atención",
+      "filtro": "Mostrar",
+      "todos": "Todos",
+      "todosEquipos": "Todos los jugadores",
+      "sinEquipo": "Elige un equipo activo para ver sus documentos.",
+      "vacio": "No hay jugadores.",
+      "vacioAtencion": "Ningún documento caducado ni a punto de caducar.",
+      "documentos": {
+        "one": "{count} documento",
+        "other": "{count} documentos"
+      },
+      "sinEquipoJugador": "Sin equipo"
+    },
+    "errores": {
+      "descarga": "No se pudo descargar el documento. Comprueba la conexión.",
+      "noDisponible": "Este dispositivo no puede abrir ni compartir el documento.",
+      "noEncontrado": "El documento ya no existe.",
+      "sinPermiso": "No puedes subir ni editar documentos de este jugador."
+    }
+  },
+  "offline": {
+    "banner": "Modo offline · Datos actualizados el {fecha}",
+    "bannerSinFecha": "Modo offline · Se muestran los datos guardados",
+    "pendientes": {
+      "one": "{count} cambio pendiente de sincronizar",
+      "other": "{count} cambios pendientes de sincronizar"
+    },
+    "sincronizando": "Sincronizando los cambios hechos sin conexión…",
+    "pendiente": "Pendiente de sincronización",
+    "guardadoSinConexion": "Guardado sin conexión. Se enviará en cuanto vuelva la conexión.",
+    "sincronizadas": {
+      "one": "Se ha sincronizado {count} cambio hecho sin conexión.",
+      "other": "Se han sincronizado {count} cambios hechos sin conexión."
+    },
+    "rechazada": "No se pudo sincronizar {operacion}: {motivo}",
+    "rechazadas": {
+      "one": "{count} cambio hecho sin conexión no se pudo sincronizar.",
+      "other": "{count} cambios hechos sin conexión no se pudieron sincronizar."
+    },
+    "requiereConexion": "Sin conexión: esta acción necesita internet. Inténtalo cuando vuelvas a tener cobertura.",
+    "operaciones": {
+      "respuesta_convocatoria": "la respuesta a la convocatoria",
+      "asistencia": "la asistencia",
+      "bienestar": "el formulario de bienestar",
+      "reporte_salud": "el reporte de salud"
+    }
+  },
+  "push": {
+    "comun": {
+      "contraRival": "vs {rival}",
+      "entrenamiento": "Entrenamiento",
+      "salud": {
+        "lesion": "lesión",
+        "molestia": "molestia",
+        "enfermedad": "enfermedad"
+      }
+    },
+    "convocatoria_publicada": {
+      "titulo": "Nueva convocatoria · {jugador}",
+      "cuerpo": "{evento}, {fecha}. Confirma si vas."
+    },
+    "convocatoria_editada": {
+      "titulo": "Convocatoria actualizada · {jugador}",
+      "cuerpo": "{evento}, {fecha}."
+    },
+    "convocatoria_cancelada": {
+      "titulo": "Convocatoria cancelada · {jugador}",
+      "cuerpo": "{evento}, {fecha}."
+    },
+    "respuesta_convocatoria": {
+      "titulo": "Respuesta de {jugador}",
+      "confirmada": "Va: {evento}, {fecha}.",
+      "rechazada": "No puede: {evento}, {fecha}."
+    },
+    "cambio_evento": {
+      "titulo": "Cambio de última hora",
+      "cuerpo": "{evento}: ahora el {fecha} en {lugar}."
+    },
+    "evento_cancelado": {
+      "titulo": "Evento cancelado",
+      "cuerpo": "{evento}, {fecha}.",
+      "tituloSerie": "Entrenamientos cancelados",
+      "serie": "{evento}: {total} sesiones canceladas desde el {fecha}."
+    },
+    "asignacion_equipo": {
+      "titulo": "Nuevo equipo",
+      "cuerpo": "{jugador} ya forma parte de {equipo}."
+    },
+    "baja_equipo": {
+      "titulo": "Cambio de equipo",
+      "cuerpo": "{jugador} ya no forma parte de {equipo}."
+    },
+    "lesion": {
+      "titulo": "Salud · {jugador}",
+      "cuerpo": "Nueva {tipo_salud} por revisar."
+    },
+    "solicitud_acceso": {
+      "titulo": "Solicitud de acceso",
+      "cuerpo": "{nombre} quiere unirse al club."
+    },
+    "inicio_partido": {
+      "titulo": "¡Empieza el partido!",
+      "cuerpo": "{equipo} {evento}."
+    },
+    "gol": {
+      "propio": "¡Gol! {marcador}",
+      "rival": "Gol del rival · {marcador}",
+      "cuerpo": "{equipo} {evento}, minuto {minuto}."
+    },
+    "acta_cerrada": {
+      "titulo": "Resultado final · {marcador}",
+      "cuerpo": "{equipo} {evento}. Ya puedes ver el resumen."
+    },
+    "recordatorio_convocatoria": {
+      "titulo": "Falta tu respuesta · {jugador}",
+      "cuerpo": "{evento}, {fecha}. ¿Vas?"
+    },
+    "recordatorio_bienestar": {
+      "pre": "Bienestar antes de {evento}",
+      "post": "¿Cómo ha ido {evento}?",
+      "cuerpo": "Rellena el formulario de {jugador}."
+    },
+    "documento_caduca": {
+      "titulo": "Documento a punto de caducar · {jugador}",
+      "cuerpo": "«{documento}» caduca el {dia}."
+    }
+  },
+  "avisosPush": {
+    "canales": {
+      "normal": "Avisos",
+      "urgente": "Cambios de última hora",
+      "urgenteDescripcion": "Cambios de fecha, hora o lugar y cancelaciones de eventos."
+    },
+    "acciones": {
+      "confirmar": "Confirmar",
+      "noPuedo": "No puedo",
+      "noPuedoMotivo": "No puedo (motivo)",
+      "motivoPlaceholder": "¿Por qué no puedes ir?",
+      "enviar": "Enviar",
+      "confirmada": "Respuesta guardada: va a la convocatoria.",
+      "rechazada": "Respuesta guardada: no puede ir.",
+      "errorTitulo": "No se pudo guardar tu respuesta",
+      "errorCuerpo": "Abre la convocatoria para responder."
+    },
+    "permiso": {
+      "titulo": "Activa las notificaciones",
+      "texto": "Te avisaremos al momento de convocatorias, cambios de última hora y recordatorios, y podrás confirmar sin abrir la app. En tu perfil eliges qué recibir.",
+      "activar": "Activar notificaciones",
+      "ahoraNo": "Ahora no",
+      "denegado": "Las notificaciones están bloqueadas en este dispositivo. Puedes activarlas en los ajustes del sistema."
+    },
+    "estado": {
+      "titulo": "Notificaciones push",
+      "concedido": "Activadas en este dispositivo.",
+      "pendiente": "Desactivadas en este dispositivo.",
+      "denegado": "Bloqueadas en los ajustes del sistema.",
+      "no_disponible": "No disponibles en esta versión de la app (Expo Go). La bandeja y los avisos siguen funcionando.",
+      "activar": "Activar",
+      "ajustes": "Abrir ajustes"
+    }
+  },
+  "bandeja": {
+    "titulo": "Notificaciones",
+    "abrir": {
+      "zero": "Notificaciones",
+      "one": "Notificaciones, {count} sin leer",
+      "other": "Notificaciones, {count} sin leer"
+    },
+    "vacia": "No tienes notificaciones.",
+    "marcarTodas": "Marcar todas como leídas",
+    "noLeida": "Sin leer",
+    "urgente": "Urgente"
+  },
+  "bloqueo": {
+    "titulo": "futbolgestor está bloqueada",
+    "texto": {
+      "huella": "Usa tu huella para seguir donde lo dejaste.",
+      "cara": "Usa el reconocimiento facial para seguir donde lo dejaste.",
+      "iris": "Usa el reconocimiento de iris para seguir donde lo dejaste."
+    },
+    "desbloquear": "Desbloquear",
+    "prompt": "Desbloquea futbolgestor",
+    "promptActivar": "Confirma que eres tú para activar el bloqueo",
+    "errores": {
+      "noDisponible": "La biometría ya no está disponible en este dispositivo. Cierra sesión y vuelve a entrar con tu contraseña.",
+      "fallo": "No se ha podido comprobar tu identidad. Inténtalo de nuevo."
+    }
+  },
+  "seguridad": {
+    "titulo": "Privacidad y seguridad",
+    "biometria": {
+      "huella": "Bloquear con la huella",
+      "cara": "Bloquear con reconocimiento facial",
+      "iris": "Bloquear con reconocimiento de iris"
+    },
+    "biometriaAyuda": "Al volver a la app después de más de {minutos} minutos en segundo plano, te pedirá identificarte. Solo afecta a este dispositivo.",
+    "biometriaNoDisponible": "Para bloquear la app con la huella o la cara, regístralas antes en los ajustes del dispositivo.",
+    "biometriaActivada": "Bloqueo con biometría activado en este dispositivo.",
+    "biometriaDesactivada": "Bloqueo con biometría desactivado."
+  },
+  "exportacion": {
+    "boton": "Exportar mis datos",
+    "ayuda": "Descarga en un fichero JSON tus datos personales y los de los jugadores que tienes vinculados: perfil, fichas, bienestar, salud, documentos (sin los ficheros) y convocatorias.",
+    "compartir": "Mis datos de futbolgestor",
+    "lista": "Tus datos están listos para guardar o compartir.",
+    "parcial": {
+      "one": "Tus datos están listos, pero {count} apartado no se ha podido leer. Inténtalo más tarde.",
+      "other": "Tus datos están listos, pero {count} apartados no se han podido leer. Inténtalo más tarde."
+    }
+  },
+  "introduccion": {
+    "saltar": "Saltar",
+    "siguiente": "Siguiente",
+    "empezar": "Empezar",
+    "repetir": "Ver la introducción",
+    "paso": "Paso {n} de {total}",
+    "coordinador": {
+      "1": {
+        "titulo": "Organiza tu club",
+        "texto": "Crea la temporada, las categorías y los equipos, y asigna jugadores y cuerpo técnico desde Gestión."
+      },
+      "2": {
+        "titulo": "Da acceso a tu gente",
+        "texto": "Aprueba las solicitudes para entrar al club y vincula a cada familia con sus jugadores."
+      },
+      "3": {
+        "titulo": "Todo de un vistazo",
+        "texto": "En Inicio tienes los indicadores del club: asistencia, lesiones, solicitudes y avisos."
+      }
+    },
+    "entrenador": {
+      "1": {
+        "titulo": "Planifica la semana",
+        "texto": "Crea entrenamientos y partidos en el calendario: la app te avisa si coinciden con otro equipo, campo o miembro del cuerpo técnico."
+      },
+      "2": {
+        "titulo": "Convoca en un minuto",
+        "texto": "Publica la convocatoria, sigue las respuestas en tiempo real y pasa lista en el campo."
+      },
+      "3": {
+        "titulo": "El partido, en vivo",
+        "texto": "Alineación, incidencias y reloj oficial. Al cerrar el acta, las estadísticas se calculan solas."
+      }
+    },
+    "ayudante": {
+      "1": {
+        "titulo": "Tu equipo, a mano",
+        "texto": "Consulta la plantilla y los eventos de los equipos en los que ayudas."
+      },
+      "2": {
+        "titulo": "Pasa lista",
+        "texto": "Marca la asistencia en el entrenamiento, también sin conexión: se envía sola al volver la red."
+      },
+      "3": {
+        "titulo": "Ayuda en el partido",
+        "texto": "Registra las incidencias y cierra el acta junto al entrenador."
+      }
+    },
+    "jugador": {
+      "1": {
+        "titulo": "Confirma en un toque",
+        "texto": "Responde a las convocatorias desde Inicio o desde la propia notificación."
+      },
+      "2": {
+        "titulo": "Cuéntanos cómo estás",
+        "texto": "Rellena el bienestar antes y después de cada evento y avisa de cualquier molestia."
+      },
+      "3": {
+        "titulo": "Sigue tu progreso",
+        "texto": "En Estadísticas tienes tus minutos, goles, asistencia y estado de forma."
+      }
+    },
+    "familiar": {
+      "1": {
+        "titulo": "Todo de tus jugadores",
+        "texto": "Consulta el calendario y las convocatorias de cada jugador que tienes vinculado."
+      },
+      "2": {
+        "titulo": "Responde por ellos",
+        "texto": "Confirma su asistencia y rellena su bienestar cuando haga falta."
+      },
+      "3": {
+        "titulo": "Su salud, protegida",
+        "texto": "Sus lesiones y documentos médicos solo los ven su familia, su cuerpo técnico y la coordinación del club."
+      }
+    }
+  },
+  "legal": {
+    "provisional": "Texto provisional. El club, como responsable de los datos, debe sustituirlo por su versión definitiva antes de publicar la app.",
+    "actualizado": "Última actualización: diciembre de 2026.",
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "1": {
+        "titulo": "Responsable del tratamiento",
+        "texto": "El club al que perteneces es el responsable de los datos que se gestionan en futbolgestor. Puedes contactar con él a través de su coordinación."
+      },
+      "2": {
+        "titulo": "Qué datos tratamos",
+        "texto": "Datos de identificación y contacto, la ficha deportiva, la asistencia, las convocatorias, los formularios de bienestar y, con especial protección, los datos de salud y los documentos médicos. Los datos de menores se registran con el consentimiento de su tutor legal."
+      },
+      "3": {
+        "titulo": "Para qué los usamos",
+        "texto": "Para organizar la actividad del club: equipos, entrenamientos, partidos, convocatorias, seguimiento deportivo y de salud, y avisos. No se usan para publicidad ni se ceden a terceros."
+      },
+      "4": {
+        "titulo": "Tus derechos",
+        "texto": "Puedes acceder a tus datos y descargarlos desde el Perfil («Exportar mis datos»), corregirlos, pedir que se borren («Eliminar cuenta») y oponerte o limitar su uso escribiendo a la coordinación del club."
+      }
+    },
+    "terminos": {
+      "titulo": "Términos de uso",
+      "1": {
+        "titulo": "Objeto",
+        "texto": "futbolgestor es una herramienta para que los clubes de fútbol amateur organicen su actividad con su cuerpo técnico, jugadores y familias."
+      },
+      "2": {
+        "titulo": "Tu cuenta",
+        "texto": "Eres responsable de mantener tu contraseña en secreto y de que los datos que introduces sean correctos. El club decide qué roles tienes y a qué equipos accedes."
+      },
+      "3": {
+        "titulo": "Uso adecuado",
+        "texto": "Usa la app solo para la actividad del club. No compartas fuera de él la información de otras personas, en especial la de salud y la de menores."
+      },
+      "4": {
+        "titulo": "Cambios y baja",
+        "texto": "El club puede actualizar estos términos y te avisará. Puedes dejar de usar la app y eliminar tu cuenta en cualquier momento desde el Perfil."
+      }
+    }
+  }
+}

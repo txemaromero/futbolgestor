@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "futbolgestor usa la cámara para hacer tu foto de perfil y fotografiar documentos médicos.",
+    "NSPhotoLibraryUsageDescription": "futbolgestor accede a tus fotos para elegir tu foto de perfil y adjuntar documentos médicos.",
+    "NSFaceIDUsageDescription": "futbolgestor usa Face ID para desbloquear la app si activas el bloqueo."
+  }
+}

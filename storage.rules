@@ -1,0 +1,105 @@
+rules_version = '2';
+
+// futbolgestor — reglas de Cloud Storage (§6).
+// La autorización se consulta en Firestore (clubs/{c}/miembros/{authUid}) con reglas
+// entre servicios. Lo que no se permite explícitamente se deniega (regla final).
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function miembroPath(clubId) {
+      return /databases/(default)/documents/clubs/$(clubId)/miembros/$(request.auth.uid);
+    }
+
+    function miembro(clubId) {
+      return firestore.get(miembroPath(clubId)).data;
+    }
+
+    function isActiveMember(clubId) {
+      return isSignedIn() && firestore.exists(miembroPath(clubId))
+        && miembro(clubId).estado == 'activo';
+    }
+
+    function hasRole(clubId, rol) {
+      return isActiveMember(clubId) && rol in miembro(clubId).roles;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isPdf() {
+      return request.resource.contentType == 'application/pdf';
+    }
+
+    function smallerThanMb(mb) {
+      return request.resource.size < mb * 1024 * 1024;
+    }
+
+    function isDelete() {
+      return request.resource == null;
+    }
+
+    // Avatar de la cuenta: lo escribe el propio usuario (imagen < 5 MB).
+    match /users/{userId}/avatar.jpg {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+        && (isDelete() || (isImage() && smallerThanMb(5)));
+    }
+
+    // Avatar de una persona del club: coordinador o la propia persona.
+    match /clubs/{clubId}/personas/{personaUid}/avatar.jpg {
+      allow read: if isActiveMember(clubId);
+      allow write: if (hasRole(clubId, 'coordinador')
+                       || (isActiveMember(clubId) && miembro(clubId).persona_uid == personaUid))
+        && (isDelete() || (isImage() && smallerThanMb(5)));
+    }
+
+    // Escudo del club: coordinador.
+    match /clubs/{clubId}/logo.png {
+      allow read: if isActiveMember(clubId);
+      allow write: if hasRole(clubId, 'coordinador')
+        && (isDelete() || (isImage() && smallerThanMb(5)));
+    }
+
+    // Documentos médicos (matriz §7.2, ADR-0017): leen el coordinador, el entrenador del
+    // jugador, el jugador y sus familiares; suben el coordinador y los familiares; borra
+    // (borrado real) el coordinador. PDF o imagen < 10 MB.
+    match /clubs/{clubId}/medico/{jugadorUid}/{documentoId} {
+      function equipoDelJugador() {
+        return firestore.get(/databases/(default)/documents/clubs/$(clubId)/personas/$(jugadorUid))
+          .data.get('equipo_uid', '');
+      }
+
+      function isCoachOfPlayer() {
+        return hasRole(clubId, 'entrenador')
+          && equipoDelJugador() in miembro(clubId).equipos_entrenador;
+      }
+
+      function isPlayerSelf() {
+        return hasRole(clubId, 'jugador') && miembro(clubId).persona_uid == jugadorUid;
+      }
+
+      function isFamiliar() {
+        return hasRole(clubId, 'familiar') && jugadorUid in miembro(clubId).jugadores_tutelados;
+      }
+
+      allow read: if hasRole(clubId, 'coordinador') || isCoachOfPlayer() || isPlayerSelf()
+        || isFamiliar();
+      // `create` también cubre sobrescribir un fichero existente (`update` es solo para los
+      // metadatos): un documento subido no se reemplaza, se sube otro (ADR-0063).
+      allow create: if (hasRole(clubId, 'coordinador') || isFamiliar())
+        && resource == null && (isImage() || isPdf()) && smallerThanMb(10);
+      allow update: if false;
+      allow delete: if hasRole(clubId, 'coordinador');
+    }
+
+    // Regla final: denegar todo lo demás.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

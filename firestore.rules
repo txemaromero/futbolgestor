@@ -1,0 +1,1312 @@
+rules_version = '2';
+
+// futbolgestor — reglas de Cloud Firestore (§7).
+// Matriz de permisos: §7.2 de la especificación. Decisiones: docs/DECISIONS.md (ADR-0012…0017).
+// Las comprobaciones de cliente (ensureRole…) son la primera línea de defensa; estas reglas,
+// la segunda. Todo lo que no se permite explícitamente queda denegado.
+//
+// Convenciones:
+//  - Autorización vía clubs/{c}/miembros/{authUid} (roles, estado y equipos de la temporada activa).
+//  - *_por de auditoría = UID de Auth; registrado_por / respondido_por / reportado_por… = persona_uid.
+//  - Borrado lógico: nunca se borran documentos de dominio (delete: false), se marca eliminado_en.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================================
+    // Helpers genéricos
+    // =====================================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function unchanged(keys) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+
+    function reqStr(d, k, max) {
+      return d[k] is string && d[k].size() > 0 && d[k].size() <= max;
+    }
+
+    function optStr(d, k, max) {
+      return d.get(k, null) == null || (d[k] is string && d[k].size() <= max);
+    }
+
+    function reqInt(d, k, min, max) {
+      return d[k] is int && d[k] >= min && d[k] <= max;
+    }
+
+    function optInt(d, k, min, max) {
+      return d.get(k, null) == null || reqInt(d, k, min, max);
+    }
+
+    function optNum(d, k, min, max) {
+      return d.get(k, null) == null || (d[k] is number && d[k] >= min && d[k] <= max);
+    }
+
+    function optTs(d, k) {
+      return d.get(k, null) == null || d[k] is timestamp;
+    }
+
+    function reqList(d, k, max) {
+      return d[k] is list && d[k].size() <= max;
+    }
+
+    function optList(d, k, max) {
+      return d.get(k, null) == null || reqList(d, k, max);
+    }
+
+    function optEnum(d, k, values) {
+      return d.get(k, null) == null || d[k] in values;
+    }
+
+    function optMap(d, k) {
+      return d.get(k, null) == null || d[k] is map;
+    }
+
+    // ---------------------------------------------------------------------
+    // Enumeraciones (§6)
+    // ---------------------------------------------------------------------
+
+    function rolesValidos() {
+      return ['coordinador', 'entrenador', 'ayudante', 'jugador', 'familiar'];
+    }
+
+    function posiciones() {
+      return ['portero', 'lateral_derecho', 'lateral_izquierdo', 'defensa_central',
+              'carrilero_derecho', 'carrilero_izquierdo', 'mediocentro_defensivo', 'mediocentro',
+              'interior_derecho', 'interior_izquierdo', 'mediapunta', 'extremo_derecho',
+              'extremo_izquierdo', 'segundo_delantero', 'delantero_centro'];
+    }
+
+    function modalidades() {
+      return ['F11', 'F8', 'F7', 'FS'];
+    }
+
+    function motivosAusencia() {
+      return ['lesion', 'enfermedad', 'permiso', 'estudios', 'sin_justificar', 'otro'];
+    }
+
+    // ---------------------------------------------------------------------
+    // Auditoría (§5): *_por = request.auth.uid y timestamps de servidor
+    // ---------------------------------------------------------------------
+
+    function auditKeys() {
+      return ['creado_en', 'creado_por', 'actualizado_en', 'actualizado_por',
+              'eliminado_en', 'eliminado_por'];
+    }
+
+    function hasOnlyFields(d, fields) {
+      return d.keys().hasOnly(fields.concat(auditKeys()));
+    }
+
+    function validAuditCreate() {
+      let d = request.resource.data;
+      return d.creado_por == request.auth.uid && d.creado_en == request.time
+        && d.actualizado_por == request.auth.uid && d.actualizado_en == request.time
+        && d.eliminado_en == null && d.eliminado_por == null;
+    }
+
+    // Actualización normal, borrado lógico (eliminado_en = ahora) o restauración (null).
+    function validAuditUpdate() {
+      let d = request.resource.data;
+      let r = resource.data;
+      return d.actualizado_por == request.auth.uid && d.actualizado_en == request.time
+        && d.creado_en == r.creado_en && d.creado_por == r.creado_por
+        && ((d.eliminado_en == r.eliminado_en && d.eliminado_por == r.eliminado_por)
+            || (d.eliminado_en == request.time && d.eliminado_por == request.auth.uid)
+            || (d.eliminado_en == null && d.eliminado_por == null));
+    }
+
+    // ---------------------------------------------------------------------
+    // Pertenencia y roles (fuente: clubs/{c}/miembros/{authUid})
+    // ---------------------------------------------------------------------
+
+    function clubPath(clubId) {
+      return /databases/$(database)/documents/clubs/$(clubId);
+    }
+
+    function miembroPath(clubId) {
+      return /databases/$(database)/documents/clubs/$(clubId)/miembros/$(request.auth.uid);
+    }
+
+    function miembro(clubId) {
+      return get(miembroPath(clubId)).data;
+    }
+
+    // Bloqueados o pendientes no leen nada del club (§7.2).
+    function isActiveMember(clubId) {
+      return isSignedIn() && exists(miembroPath(clubId))
+        && get(miembroPath(clubId)).data.estado == 'activo';
+    }
+
+    function hasRole(clubId, rol) {
+      return isActiveMember(clubId) && rol in miembro(clubId).roles;
+    }
+
+    function isCoordinator(clubId) {
+      return hasRole(clubId, 'coordinador');
+    }
+
+    function isCoachOf(clubId, equipoUid) {
+      return hasRole(clubId, 'entrenador') && equipoUid in miembro(clubId).equipos_entrenador;
+    }
+
+    function isAssistantOf(clubId, equipoUid) {
+      return hasRole(clubId, 'ayudante') && equipoUid in miembro(clubId).equipos_ayudante;
+    }
+
+    function isStaffOf(clubId, equipoUid) {
+      return isCoachOf(clubId, equipoUid) || isAssistantOf(clubId, equipoUid);
+    }
+
+    function isPlayerOfTeam(clubId, equipoUid) {
+      return hasRole(clubId, 'jugador') && equipoUid in miembro(clubId).equipos_jugador;
+    }
+
+    function isFamilyOfTeam(clubId, equipoUid) {
+      return hasRole(clubId, 'familiar') && equipoUid in miembro(clubId).equipos_familiar;
+    }
+
+    function canReadTeam(clubId, equipoUid) {
+      return isCoordinator(clubId) || isStaffOf(clubId, equipoUid)
+        || isPlayerOfTeam(clubId, equipoUid) || isFamilyOfTeam(clubId, equipoUid);
+    }
+
+    // Historial (RF-013, ADR-0036): figura en el documento del equipo como staff o jugador, o
+    // juega en él alguno de sus tutelados. Cubre los equipos de temporadas anteriores, que no
+    // están en `miembros` (solo la temporada activa). Las consultas filtran por `equipo_uid`.
+    function wasInTeam(clubId, equipoUid) {
+      let e = get(/databases/$(database)/documents/clubs/$(clubId)/equipos/$(equipoUid)).data;
+      let m = miembro(clubId);
+      return isActiveMember(clubId)
+        && (m.persona_uid in e.entrenadores_uids || m.persona_uid in e.ayudantes_uids
+            || m.persona_uid in e.jugadores_uids || e.jugadores_uids.hasAny(m.jugadores_tutelados));
+    }
+
+    function canReadTeamEvents(clubId, equipoUid) {
+      return canReadTeam(clubId, equipoUid) || wasInTeam(clubId, equipoUid);
+    }
+
+    // Estadísticas de otra temporada (BL-19, ADR-0078): figura en el cuerpo técnico del equipo
+    // con ese rol (entrenador o ayudante), aunque el equipo ya no esté en `miembros`.
+    function wasStaffOf(clubId, equipoUid) {
+      let e = get(/databases/$(database)/documents/clubs/$(clubId)/equipos/$(equipoUid)).data;
+      let m = miembro(clubId);
+      return isActiveMember(clubId)
+        && (('entrenador' in m.roles && m.persona_uid in e.entrenadores_uids)
+            || ('ayudante' in m.roles && m.persona_uid in e.ayudantes_uids));
+    }
+
+    function isPlayerSelf(clubId, jugadorUid) {
+      return hasRole(clubId, 'jugador') && miembro(clubId).persona_uid == jugadorUid;
+    }
+
+    function isFamiliarOf(clubId, jugadorUid) {
+      return hasRole(clubId, 'familiar') && jugadorUid in miembro(clubId).jugadores_tutelados;
+    }
+
+    function isPlayerOrFamily(clubId, jugadorUid) {
+      return isPlayerSelf(clubId, jugadorUid) || isFamiliarOf(clubId, jugadorUid);
+    }
+
+    // Alta de club (§7.1): el club no existía antes del batch y lo crea este usuario.
+    function isClubBootstrap(clubId) {
+      return isVerified() && !exists(clubPath(clubId))
+        && getAfter(clubPath(clubId)).data.creado_por == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------------------
+    // Validadores compartidos
+    // ---------------------------------------------------------------------
+
+    function validAsistencia(d) {
+      return hasOnlyFields(d, ['equipo_uid', 'estado', 'motivo', 'nota', 'registrado_por',
+                                'registrado_en'])
+        && reqStr(d, 'equipo_uid', 128)
+        && d.estado in ['presente', 'ausente', 'justificado']
+        && optEnum(d, 'motivo', motivosAusencia()) && optStr(d, 'nota', 500)
+        && d.registrado_en == request.time;
+    }
+
+    // Resumen del pase de lista en el evento (ADR-0055): persona_uid → estado, sin motivos.
+    function optResumenAsistencia(d) {
+      return d.get('asistencia_resumen', null) == null
+        || (d.asistencia_resumen is map && d.asistencia_resumen.size() <= 60
+            && d.asistencia_resumen.values().hasOnly(['presente', 'ausente', 'justificado']));
+    }
+
+    // =====================================================================
+    // users/{authUid}: solo el propio usuario
+    // =====================================================================
+
+    match /users/{userId} {
+      function isOwner() {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      function validUser(d) {
+        return d.keys().hasOnly(['email', 'nombre', 'apellidos', 'telefono', 'foto_url', 'idioma',
+                                 'tema', 'club_ids', 'club_activo_uid', 'rol_activo',
+                                 'perfil_completo', 'email_verificado', 'biometria_activada',
+                                 'preferencias_notificacion', 'creado_en', 'actualizado_en'])
+          && reqStr(d, 'email', 254) && optStr(d, 'nombre', 100) && optStr(d, 'apellidos', 150)
+          && optStr(d, 'telefono', 30) && optStr(d, 'foto_url', 2048)
+          && optEnum(d, 'idioma', ['es', 'en'])
+          && optEnum(d, 'tema', ['system', 'light', 'dark'])
+          && optList(d, 'club_ids', 50) && optStr(d, 'club_activo_uid', 128)
+          && optEnum(d, 'rol_activo', rolesValidos())
+          && optMap(d, 'preferencias_notificacion');
+      }
+
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && validUser(request.resource.data);
+
+      // `idioma` = el del móvil, para los push si el perfil sigue al dispositivo (BL-27).
+      match /dispositivos/{tokenId} {
+        allow read, delete: if isOwner();
+        allow create, update: if isOwner()
+          && request.resource.data.keys().hasOnly(['expo_push_token', 'plataforma', 'idioma', 'actualizado_en'])
+          && reqStr(request.resource.data, 'expo_push_token', 256)
+          && request.resource.data.plataforma in ['ios', 'android']
+          && optEnum(request.resource.data, 'idioma', ['es', 'en']);
+      }
+
+      // Bandeja: la generan las Cloud Functions (Admin SDK). El usuario solo marca como leída.
+      match /notificaciones/{notifId} {
+        allow read, delete: if isOwner();
+        allow update: if isOwner() && onlyChanges(['leida']) && request.resource.data.leida is bool;
+        allow create: if false;
+      }
+    }
+
+    // =====================================================================
+    // codigos_invitacion/{codigo}: unirse con código sin poder listar clubes (ADR-0014)
+    // =====================================================================
+
+    match /codigos_invitacion/{codigo} {
+      function validCodigo(d) {
+        return d.keys().hasOnly(['club_uid', 'club_nombre', 'creado_en', 'creado_por'])
+          && reqStr(d, 'club_uid', 128) && reqStr(d, 'club_nombre', 100)
+          && d.creado_por == request.auth.uid && d.creado_en == request.time;
+      }
+
+      allow get: if isVerified();
+      allow list: if false;
+      // Renombrar el club actualiza el nombre que se muestra al unirse (ADR-0030).
+      allow update: if isSignedIn() && isCoordinator(resource.data.club_uid)
+        && onlyChanges(['club_nombre']) && reqStr(request.resource.data, 'club_nombre', 100);
+      allow create: if isVerified() && codigo.matches('^[A-Z0-9]{8}$')
+        && validCodigo(request.resource.data)
+        && getAfter(clubPath(request.resource.data.club_uid)).data.codigo_invitacion == codigo
+        && (isCoordinator(request.resource.data.club_uid)
+            || isClubBootstrap(request.resource.data.club_uid));
+      allow delete: if isSignedIn() && isCoordinator(resource.data.club_uid);
+    }
+
+    // =====================================================================
+    // push_recibos/{ticketId}: tickets de Expo pendientes de recibo (ADR-0060). Solo los usan
+    // las Cloud Functions (Admin SDK); ningún cliente los lee ni los escribe.
+    // =====================================================================
+
+    match /push_recibos/{ticketId} {
+      allow read, write: if false;
+    }
+
+    // =====================================================================
+    // clubs/{clubId}
+    // =====================================================================
+
+    match /clubs/{clubId} {
+      // `zona_horaria` (BL-20, ADR-0085): la de las fechas de los push; sin ella, la peninsular.
+      function validConfiguracion(c) {
+        return c is map
+          && c.keys().hasOnly(['max_jugadores_equipo', 'amarillas_para_sancion',
+                               'partidos_sancion_roja', 'horas_cierre_convocatoria',
+                               'zona_horaria'])
+          && reqInt(c, 'max_jugadores_equipo', 1, 60) && reqInt(c, 'amarillas_para_sancion', 1, 20)
+          && reqInt(c, 'partidos_sancion_roja', 0, 10)
+          && reqInt(c, 'horas_cierre_convocatoria', 0, 168)
+          && optEnum(c, 'zona_horaria', ['Europe/Madrid', 'Atlantic/Canary']);
+      }
+
+      function validClub(d) {
+        return hasOnlyFields(d, ['nombre', 'nombre_corto', 'codigo_invitacion', 'nif', 'email',
+                                  'telefono', 'direccion', 'logo_url', 'equipaciones',
+                                  'configuracion', 'temporada_activa_uid'])
+          && reqStr(d, 'nombre', 100) && reqStr(d, 'nombre_corto', 30)
+          && d.codigo_invitacion is string && d.codigo_invitacion.matches('^[A-Z0-9]{8}$')
+          && optStr(d, 'nif', 20) && optStr(d, 'email', 254) && optStr(d, 'telefono', 30)
+          && optStr(d, 'direccion', 300) && optStr(d, 'logo_url', 2048)
+          && optMap(d, 'equipaciones') && validConfiguracion(d.configuracion)
+          && optStr(d, 'temporada_activa_uid', 128);
+      }
+
+      function codigoExisteDespues(d) {
+        return existsAfter(/databases/$(database)/documents/codigos_invitacion/$(d.codigo_invitacion));
+      }
+
+      allow read: if isActiveMember(clubId);
+      allow create: if isVerified() && validClub(request.resource.data) && validAuditCreate()
+        && codigoExisteDespues(request.resource.data);
+      allow update: if isCoordinator(clubId) && validClub(request.resource.data)
+        && validAuditUpdate()
+        && (unchanged(['codigo_invitacion']) || codigoExisteDespues(request.resource.data));
+      allow delete: if false;
+
+      // -------------------------------------------------------------------
+      // miembros/{authUid}: fuente de autorización
+      // -------------------------------------------------------------------
+      match /miembros/{memberUid} {
+        function validMiembro(d) {
+          return hasOnlyFields(d, ['persona_uid', 'roles', 'estado', 'equipos_entrenador',
+                                    'equipos_ayudante', 'equipos_jugador', 'jugadores_tutelados',
+                                    'equipos_familiar'])
+            && reqStr(d, 'persona_uid', 128)
+            && d.roles is list && d.roles.size() > 0 && d.roles.hasOnly(rolesValidos())
+            && d.estado in ['pendiente', 'activo', 'bloqueado']
+            && reqList(d, 'equipos_entrenador', 50) && reqList(d, 'equipos_ayudante', 50)
+            && reqList(d, 'equipos_jugador', 10) && reqList(d, 'jugadores_tutelados', 20)
+            && reqList(d, 'equipos_familiar', 50);
+        }
+
+        function isBootstrapCoordinator() {
+          let d = request.resource.data;
+          return memberUid == request.auth.uid && isClubBootstrap(clubId)
+            && d.roles == ['coordinador'] && d.estado == 'activo'
+            && getAfter(/databases/$(database)/documents/clubs/$(clubId)/personas/$(d.persona_uid))
+                 .data.user_uid == request.auth.uid;
+        }
+
+        // El propio usuario lee su miembro aunque esté bloqueado (pantalla LockedProfile).
+        allow get: if isSignedIn() && (request.auth.uid == memberUid || isCoordinator(clubId));
+        allow list: if isCoordinator(clubId);
+        allow create: if validMiembro(request.resource.data) && validAuditCreate()
+          && (isCoordinator(clubId) || isBootstrapCoordinator());
+        allow update: if isCoordinator(clubId) && validMiembro(request.resource.data)
+          && validAuditUpdate();
+        // Eliminar cuenta (§8.1) borra el propio miembro.
+        allow delete: if isCoordinator(clubId)
+          || (isSignedIn() && request.auth.uid == memberUid);
+      }
+
+      // -------------------------------------------------------------------
+      // solicitudes/{authUid}
+      // -------------------------------------------------------------------
+      match /solicitudes/{solUid} {
+        function validSolicitud(d) {
+          return hasOnlyFields(d, ['email', 'nombre', 'estado', 'persona_sugerida_uid'])
+            && reqStr(d, 'email', 254) && reqStr(d, 'nombre', 200)
+            && d.estado in ['pendiente', 'aprobada', 'rechazada']
+            && optStr(d, 'persona_sugerida_uid', 128);
+        }
+
+        allow get: if isSignedIn() && (request.auth.uid == solUid || isCoordinator(clubId));
+        allow list: if isCoordinator(clubId);
+        allow create: if isVerified() && request.auth.uid == solUid
+          && validSolicitud(request.resource.data) && validAuditCreate()
+          && request.resource.data.estado == 'pendiente'
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.get('persona_sugerida_uid', null) == null
+          && !exists(miembroPath(clubId));
+        allow update: if isCoordinator(clubId) && validSolicitud(request.resource.data)
+          && validAuditUpdate() && unchanged(['email']);
+        allow delete: if isCoordinator(clubId)
+          || (isSignedIn() && request.auth.uid == solUid && resource.data.estado == 'pendiente');
+      }
+
+      // -------------------------------------------------------------------
+      // personas/{personaUid} (+ privado/datos)
+      // -------------------------------------------------------------------
+      match /personas/{personaUid} {
+        function validPersona(d) {
+          return hasOnlyFields(d, ['user_uid', 'email', 'nombre', 'apellidos', 'roles', 'estado',
+                                    'bloqueado', 'foto_url', 'numero_camiseta',
+                                    'posicion_habitual', 'pie_dominante', 'familiares_uids',
+                                    'tutelados_uids', 'equipo_uid'])
+            && (d.user_uid == null || d.user_uid is string)
+            && optStr(d, 'email', 254) && reqStr(d, 'nombre', 100) && reqStr(d, 'apellidos', 150)
+            && d.roles is list && d.roles.size() > 0 && d.roles.hasOnly(rolesValidos())
+            && d.estado in ['activo', 'inactivo', 'baja'] && d.bloqueado is bool
+            && optStr(d, 'foto_url', 2048) && optInt(d, 'numero_camiseta', 0, 99)
+            && optEnum(d, 'posicion_habitual', posiciones())
+            && optEnum(d, 'pie_dominante', ['derecho', 'izquierdo', 'ambos'])
+            && reqList(d, 'familiares_uids', 20) && reqList(d, 'tutelados_uids', 20)
+            && optStr(d, 'equipo_uid', 128);
+        }
+
+        // RF-021 (ADR-0016): las personas que solo son familiares las ven el coordinador, el
+        // staff, la propia persona y sus tutelados; nunca otras familias.
+        function canReadPersona(d) {
+          return isCoordinator(clubId) || hasRole(clubId, 'entrenador')
+            || hasRole(clubId, 'ayudante')
+            || (isActiveMember(clubId)
+                && (d.roles.hasAny(['coordinador', 'entrenador', 'ayudante', 'jugador'])
+                    || personaUid == miembro(clubId).persona_uid
+                    || personaUid in miembro(clubId).jugadores_tutelados
+                    || miembro(clubId).persona_uid in d.tutelados_uids));
+        }
+
+        function isBootstrapPersona() {
+          return isClubBootstrap(clubId)
+            && request.resource.data.user_uid == request.auth.uid
+            && 'coordinador' in request.resource.data.roles;
+        }
+
+        function isSelf() {
+          return isActiveMember(clubId) && miembro(clubId).persona_uid == personaUid;
+        }
+
+        allow read: if canReadPersona(resource.data);
+        allow create: if validPersona(request.resource.data) && validAuditCreate()
+          && (isCoordinator(clubId) || isBootstrapPersona());
+        allow update: if validPersona(request.resource.data) && validAuditUpdate()
+          && (isCoordinator(clubId)
+              // La propia persona cambia su foto.
+              || (isSelf() && onlyChanges(['foto_url', 'actualizado_en', 'actualizado_por']))
+              // Eliminar cuenta (§8.1): desvincular user_uid y borrado lógico.
+              || (isSignedIn() && resource.data.user_uid == request.auth.uid
+                  && request.resource.data.user_uid == null
+                  && onlyChanges(['user_uid', 'eliminado_en', 'eliminado_por', 'actualizado_en',
+                                  'actualizado_por'])));
+        allow delete: if false;
+
+        match /privado/{docId} {
+          function validPrivado(d) {
+            return hasOnlyFields(d, ['fecha_nacimiento', 'telefono', 'direccion',
+                                      'contacto_emergencia', 'alergias_y_observaciones',
+                                      'consentimiento', 'registrar_fase_menstrual', 'genero'])
+              && d.fecha_nacimiento is timestamp && optStr(d, 'telefono', 30)
+              && optStr(d, 'direccion', 300) && optMap(d, 'contacto_emergencia')
+              && optStr(d, 'alergias_y_observaciones', 2000) && optMap(d, 'consentimiento')
+              && (d.get('registrar_fase_menstrual', null) == null
+                  || d.registrar_fase_menstrual is bool)
+              && optEnum(d, 'genero', ['masculino', 'femenino']);
+          }
+
+          function canEdit() {
+            return isCoordinator(clubId)
+              || (isActiveMember(clubId) && miembro(clubId).persona_uid == personaUid)
+              || isFamiliarOf(clubId, personaUid);
+          }
+
+          // Staff: solo sus jugadores (equipo de la persona en la temporada activa).
+          function isStaffOfPersona() {
+            let p = get(/databases/$(database)/documents/clubs/$(clubId)/personas/$(personaUid)).data;
+            return p.get('equipo_uid', null) != null && isStaffOf(clubId, p.equipo_uid);
+          }
+
+          allow read: if docId == 'datos' && (canEdit() || isStaffOfPersona());
+          allow create: if docId == 'datos' && canEdit() && validPrivado(request.resource.data)
+            && validAuditCreate();
+          allow update: if docId == 'datos' && canEdit() && validPrivado(request.resource.data)
+            && validAuditUpdate();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // Estructura del club: lectura para miembros activos, CRUD del coordinador
+      // -------------------------------------------------------------------
+
+      // Una temporada cerrada es de solo lectura (§8.2, ADR-0027): no se crean ni se editan
+      // sus divisiones y equipos.
+      function temporadaAbierta(temporadaUid) {
+        let t = /databases/$(database)/documents/clubs/$(clubId)/temporadas/$(temporadaUid);
+        return exists(t) && get(t).data.estado == 'abierta';
+      }
+
+      match /temporadas/{temporadaId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['nombre', 'slug', 'fecha_inicio', 'fecha_fin', 'estado',
+                                    'es_activa'])
+            && reqStr(d, 'nombre', 20) && d.slug is string && d.slug.matches('^[a-z0-9-]{1,40}$')
+            && d.fecha_inicio is timestamp && d.fecha_fin is timestamp
+            && d.fecha_fin > d.fecha_inicio
+            && d.estado in ['abierta', 'cerrada'] && d.es_activa is bool;
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate();
+        // Cerrada: solo se puede desactivar (al activar otra) y no se reabre.
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate()
+          && (resource.data.estado == 'abierta'
+              || onlyChanges(['es_activa', 'actualizado_en', 'actualizado_por']));
+        allow delete: if false;
+      }
+
+      match /categorias/{categoriaId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['nombre', 'edad_min', 'edad_max', 'genero', 'modalidad',
+                                    'orden'])
+            && reqStr(d, 'nombre', 60) && reqInt(d, 'edad_min', 3, 99)
+            && reqInt(d, 'edad_max', 3, 99) && d.edad_min <= d.edad_max
+            && d.genero in ['masculino', 'femenino', 'mixto'] && d.modalidad in modalidades()
+            && reqInt(d, 'orden', 0, 1000);
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate();
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate();
+        allow delete: if false;
+      }
+
+      match /divisiones/{divisionId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['temporada_uid', 'categoria_uid', 'nombre', 'nivel',
+                                    'es_activa'])
+            && reqStr(d, 'temporada_uid', 128) && reqStr(d, 'categoria_uid', 128)
+            && reqStr(d, 'nombre', 80) && reqInt(d, 'nivel', 0, 100) && d.es_activa is bool;
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate()
+          && temporadaAbierta(request.resource.data.temporada_uid);
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate()
+          && temporadaAbierta(resource.data.temporada_uid)
+          && temporadaAbierta(request.resource.data.temporada_uid);
+        allow delete: if false;
+      }
+
+      match /equipos/{equipoId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['temporada_uid', 'categoria_uid', 'division_uid', 'nombre',
+                                    'entrenador_principal_uid', 'entrenadores_uids',
+                                    'ayudantes_uids', 'jugadores_uids', 'max_jugadores',
+                                    'sistema_juego_uid', 'es_activo'])
+            && reqStr(d, 'temporada_uid', 128) && reqStr(d, 'categoria_uid', 128)
+            && optStr(d, 'division_uid', 128) && reqStr(d, 'nombre', 80)
+            && optStr(d, 'entrenador_principal_uid', 128)
+            && reqList(d, 'entrenadores_uids', 10) && reqList(d, 'ayudantes_uids', 10)
+            && reqList(d, 'jugadores_uids', 60) && optInt(d, 'max_jugadores', 1, 60)
+            && optStr(d, 'sistema_juego_uid', 128) && d.es_activo is bool;
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate()
+          && temporadaAbierta(request.resource.data.temporada_uid);
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate()
+          && temporadaAbierta(resource.data.temporada_uid)
+          && temporadaAbierta(request.resource.data.temporada_uid);
+        allow delete: if false;
+      }
+
+      match /sistemas_juego/{sistemaId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['nombre', 'modalidad', 'num_jugadores', 'posiciones',
+                                    'predefinido'])
+            && reqStr(d, 'nombre', 30) && d.modalidad in modalidades()
+            && reqInt(d, 'num_jugadores', 5, 11)
+            && d.posiciones is list && d.posiciones.size() == d.num_jugadores
+            && d.predefinido is bool;
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate();
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate();
+        allow delete: if false;
+      }
+
+      match /recursos/{recursoId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['tipo', 'nombre', 'ubicacion', 'notas', 'es_activo'])
+            && d.tipo in ['campo', 'vestuario', 'arbitro', 'material', 'otro']
+            && reqStr(d, 'nombre', 80) && optStr(d, 'ubicacion', 200)
+            && optStr(d, 'notas', 1000) && d.es_activo is bool;
+        }
+        allow read: if isActiveMember(clubId);
+        allow create: if isCoordinator(clubId) && valid(request.resource.data) && validAuditCreate();
+        allow update: if isCoordinator(clubId) && valid(request.resource.data) && validAuditUpdate();
+        allow delete: if false;
+      }
+
+      // -------------------------------------------------------------------
+      // entrenamientos/{id} (+ asistencia)
+      // -------------------------------------------------------------------
+      match /entrenamientos/{eventoId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['equipo_uid', 'temporada_uid', 'fecha_inicio', 'fecha_fin',
+                                    'lugar', 'recurso_uids', 'titulo', 'descripcion', 'objetivos',
+                                    'estado', 'motivo_cancelacion', 'convocatoria_uid',
+                                    'asistencia_registrada_en', 'asistencia_registrada_por',
+                                    'asistencia_resumen', 'cambio_importante_en',
+                                    'serie_uid', 'cancelacion_serie'])
+            && reqStr(d, 'equipo_uid', 128) && reqStr(d, 'temporada_uid', 128)
+            && d.fecha_inicio is timestamp && d.fecha_fin is timestamp
+            && d.fecha_fin > d.fecha_inicio
+            && reqStr(d, 'lugar', 200) && reqList(d, 'recurso_uids', 20)
+            && optStr(d, 'titulo', 120) && optStr(d, 'descripcion', 2000)
+            && optStr(d, 'objetivos', 2000)
+            && d.estado in ['programado', 'en_curso', 'finalizado', 'cancelado']
+            && optStr(d, 'motivo_cancelacion', 500) && optStr(d, 'convocatoria_uid', 128)
+            && optTs(d, 'asistencia_registrada_en') && optStr(d, 'asistencia_registrada_por', 128)
+            && optResumenAsistencia(d) && optTs(d, 'cambio_importante_en')
+            && optStr(d, 'serie_uid', 128) && validCancelacionSerie(d);
+        }
+
+        // Cancelado junto con otros de su serie (BL-11, ADR-0080): un solo aviso para todos.
+        function validCancelacionSerie(d) {
+          return d.get('cancelacion_serie', null) == null
+            || (d.cancelacion_serie is map && d.estado == 'cancelado'
+                && d.cancelacion_serie.keys().hasOnly(['desde_uid', 'desde', 'total'])
+                && reqStr(d.cancelacion_serie, 'desde_uid', 128)
+                && d.cancelacion_serie.desde is timestamp
+                && reqInt(d.cancelacion_serie, 'total', 2, 120));
+        }
+
+        allow read: if canReadTeamEvents(clubId, resource.data.equipo_uid);
+        allow create: if (isCoordinator(clubId)
+                          || isCoachOf(clubId, request.resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditCreate();
+        // Ayudante: pasa lista y puede cancelar (§8.5), sin tocar el resto del evento.
+        allow update: if valid(request.resource.data) && validAuditUpdate()
+          && request.resource.data.equipo_uid == resource.data.equipo_uid
+          && unchanged(['serie_uid'])
+          && (isCoordinator(clubId) || isCoachOf(clubId, resource.data.equipo_uid)
+              || (isAssistantOf(clubId, resource.data.equipo_uid)
+                  && onlyChanges(['estado', 'motivo_cancelacion', 'asistencia_registrada_en',
+                                  'asistencia_registrada_por', 'asistencia_resumen',
+                                  'actualizado_en', 'actualizado_por'])));
+        allow delete: if false;
+
+        match /asistencia/{jugadorUid} {
+          function evento() {
+            return get(/databases/$(database)/documents/clubs/$(clubId)/entrenamientos/$(eventoId)).data;
+          }
+
+          function canWrite() {
+            let d = request.resource.data;
+            return (isCoordinator(clubId) || isStaffOf(clubId, evento().equipo_uid))
+              && validAsistencia(d) && d.equipo_uid == evento().equipo_uid
+              && d.registrado_por == miembro(clubId).persona_uid;
+          }
+
+          // Permiso del staff desde el evento padre: válido también para listar la subcolección.
+          allow read: if isCoordinator(clubId) || isStaffOf(clubId, evento().equipo_uid)
+            || isPlayerOrFamily(clubId, jugadorUid);
+          allow create: if canWrite() && validAuditCreate();
+          allow update: if canWrite() && validAuditUpdate();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // agenda/{tipo_eventoUid}: ocupación de cada evento sin sus detalles (franja, equipo y
+      // recursos) para detectar conflictos con otros equipos (§9.4, ADR-0034). La lee todo el
+      // staff; la escribe quien escribe el evento, en el mismo batch.
+      // -------------------------------------------------------------------
+      match /agenda/{agendaId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['evento_tipo', 'evento_uid', 'equipo_uid', 'temporada_uid',
+                                    'fecha_inicio', 'fecha_fin', 'recurso_uids', 'cancelado'])
+            && d.evento_tipo in ['entrenamiento', 'partido'] && reqStr(d, 'evento_uid', 128)
+            && agendaId == d.evento_tipo + '_' + d.evento_uid
+            && reqStr(d, 'equipo_uid', 128) && reqStr(d, 'temporada_uid', 128)
+            && d.fecha_inicio is timestamp && d.fecha_fin is timestamp
+            && d.fecha_fin > d.fecha_inicio && reqList(d, 'recurso_uids', 20)
+            && d.cancelado is bool;
+        }
+
+        allow read: if isCoordinator(clubId) || hasRole(clubId, 'entrenador')
+          || hasRole(clubId, 'ayudante');
+        allow create: if (isCoordinator(clubId)
+                          || isCoachOf(clubId, request.resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditCreate();
+        // El ayudante solo la marca como cancelada (cancela entrenamientos, §8.5).
+        allow update: if valid(request.resource.data) && validAuditUpdate()
+          && request.resource.data.equipo_uid == resource.data.equipo_uid
+          && (isCoordinator(clubId) || isCoachOf(clubId, resource.data.equipo_uid)
+              || (isAssistantOf(clubId, resource.data.equipo_uid)
+                  && onlyChanges(['cancelado', 'actualizado_en', 'actualizado_por'])));
+        allow delete: if false;
+      }
+
+      // -------------------------------------------------------------------
+      // partidos/{id} (+ asistencia, incidencias, estadisticas_jugador)
+      // -------------------------------------------------------------------
+      match /partidos/{partidoId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['equipo_uid', 'temporada_uid', 'rival', 'condicion',
+                                    'fecha_inicio', 'hora_concentracion', 'lugar', 'recurso_uids',
+                                    'competicion', 'jornada', 'configuracion', 'estado',
+                                    'parte_actual', 'reloj', 'marcador', 'sistema_juego_uid',
+                                    'alineacion', 'convocatoria_uid', 'asistencia_validada',
+                                    'asistencia_resumen', 'acta_cerrada', 'acta_cerrada_en',
+                                    'acta_cerrada_por', 'motivo_cancelacion',
+                                    'cambio_importante_en'])
+            && reqStr(d, 'equipo_uid', 128) && reqStr(d, 'temporada_uid', 128)
+            && reqStr(d, 'rival', 100) && d.condicion in ['local', 'visitante']
+            && d.fecha_inicio is timestamp && optTs(d, 'hora_concentracion')
+            && reqStr(d, 'lugar', 200) && reqList(d, 'recurso_uids', 20)
+            && d.competicion in ['liga', 'copa', 'amistoso', 'torneo']
+            && optInt(d, 'jornada', 0, 100)
+            && d.configuracion is map && reqInt(d.configuracion, 'partes', 1, 4)
+            && reqInt(d.configuracion, 'minutos_por_parte', 1, 60)
+            && d.estado in ['programado', 'en_curso', 'descanso', 'entre_partes', 'finalizado',
+                            'cancelado']
+            && reqInt(d, 'parte_actual', 0, 4) && d.parte_actual <= d.configuracion.partes
+            && d.reloj is map
+            && d.marcador is map && reqInt(d.marcador, 'propio', 0, 99)
+            && reqInt(d.marcador, 'rival', 0, 99)
+            && optStr(d, 'sistema_juego_uid', 128) && reqList(d, 'alineacion', 40)
+            && optStr(d, 'convocatoria_uid', 128) && d.asistencia_validada is bool
+            && optResumenAsistencia(d)
+            && d.acta_cerrada is bool && optTs(d, 'acta_cerrada_en')
+            && optStr(d, 'acta_cerrada_por', 128) && optStr(d, 'motivo_cancelacion', 500)
+            && optTs(d, 'cambio_importante_en');
+        }
+
+        // La alineación, el sistema y la configuración (partes y minutos) solo se modifican con
+        // el partido en `programado` (§7.3, §8.7).
+        function alineacionOk() {
+          return resource.data.estado == 'programado'
+            || unchanged(['alineacion', 'sistema_juego_uid', 'configuracion']);
+        }
+
+        // Máquina de estados del partido (domain/partido/stateMachine.ts, ADR-0049).
+        function transicionOk() {
+          let desde = resource.data.estado;
+          let hasta = request.resource.data.estado;
+          return desde == hasta
+            || (desde + '>' + hasta) in ['programado>en_curso', 'programado>cancelado',
+                                         'en_curso>descanso', 'descanso>en_curso',
+                                         'en_curso>entre_partes', 'descanso>entre_partes',
+                                         'entre_partes>en_curso', 'en_curso>finalizado',
+                                         'descanso>finalizado'];
+        }
+
+        // Iniciar exige la asistencia validada (§8.5, §8.7).
+        function arranqueOk() {
+          return !(resource.data.estado == 'programado' && request.resource.data.estado == 'en_curso')
+            || request.resource.data.asistencia_validada == true;
+        }
+
+        // Cerrar el acta fija estado `finalizado` y quién/cuándo lo cierra.
+        function actaOk() {
+          let d = request.resource.data;
+          return d.acta_cerrada == false
+            || (d.estado == 'finalizado' && d.acta_cerrada_en == request.time
+                && d.acta_cerrada_por == miembro(clubId).persona_uid);
+        }
+
+        allow read: if canReadTeamEvents(clubId, resource.data.equipo_uid);
+        allow create: if (isCoordinator(clubId)
+                          || isCoachOf(clubId, request.resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditCreate()
+          && request.resource.data.estado == 'programado'
+          && request.resource.data.acta_cerrada == false
+          && request.resource.data.asistencia_validada == false;
+        // Acta cerrada → el partido es inmutable (§7.3), salvo el marcador que recalcula el
+        // coordinador al anular una incidencia, que solo puede bajar, y con la temporada
+        // abierta (BL-16, ADR-0079).
+        function correccionActaOk() {
+          let d = request.resource.data;
+          let r = resource.data;
+          return isCoordinator(clubId) && temporadaAbierta(r.temporada_uid)
+            && onlyChanges(['marcador', 'actualizado_en', 'actualizado_por'])
+            && d.marcador.propio <= r.marcador.propio && d.marcador.rival <= r.marcador.rival;
+        }
+
+        allow update: if valid(request.resource.data) && validAuditUpdate()
+          && ((resource.data.acta_cerrada == false
+               && request.resource.data.equipo_uid == resource.data.equipo_uid
+               && alineacionOk() && transicionOk() && arranqueOk() && actaOk()
+               && (isCoordinator(clubId) || isCoachOf(clubId, resource.data.equipo_uid)
+                   || (isAssistantOf(clubId, resource.data.equipo_uid)
+                       && onlyChanges(['estado', 'parte_actual', 'reloj', 'marcador',
+                                       'asistencia_validada', 'asistencia_resumen',
+                                       'acta_cerrada', 'acta_cerrada_en', 'acta_cerrada_por',
+                                       'actualizado_en', 'actualizado_por']))))
+              || (resource.data.acta_cerrada == true && correccionActaOk()));
+        allow delete: if false;
+
+        function partidoPath() {
+          return /databases/$(database)/documents/clubs/$(clubId)/partidos/$(partidoId);
+        }
+
+        function partido() {
+          return get(partidoPath()).data;
+        }
+
+        function actaAbierta() {
+          return partido().acta_cerrada == false && partido().estado != 'finalizado';
+        }
+
+        match /asistencia/{jugadorUid} {
+          function canWrite() {
+            let d = request.resource.data;
+            return partido().acta_cerrada == false
+              && (isCoordinator(clubId) || isStaffOf(clubId, partido().equipo_uid))
+              && validAsistencia(d) && d.equipo_uid == partido().equipo_uid
+              && d.registrado_por == miembro(clubId).persona_uid;
+          }
+
+          allow read: if isCoordinator(clubId) || isStaffOf(clubId, partido().equipo_uid)
+            || isPlayerOrFamily(clubId, jugadorUid);
+          allow create: if canWrite() && validAuditCreate();
+          allow update: if canWrite() && validAuditUpdate();
+          allow delete: if false;
+        }
+
+        match /incidencias/{incidenciaId} {
+          function validIncidencia(d) {
+            return hasOnlyFields(d, ['equipo_uid', 'tipo', 'equipo', 'parte', 'minuto',
+                                      'minuto_anadido', 'jugador_uid', 'entra_uid', 'sale_uid',
+                                      'asistencia_uid', 'dorsal_rival', 'anulada',
+                                      'registrado_por', 'registrado_en'])
+              && reqStr(d, 'equipo_uid', 128)
+              && d.tipo in ['gol', 'gol_propia', 'amarilla', 'segunda_amarilla', 'roja',
+                            'sustitucion', 'pausa_hidratacion', 'inicio_parte', 'fin_parte']
+              && d.equipo in ['propio', 'rival'] && reqInt(d, 'parte', 1, 4)
+              && reqInt(d, 'minuto', 0, 200) && reqInt(d, 'minuto_anadido', 0, 60)
+              && optStr(d, 'jugador_uid', 128) && optStr(d, 'entra_uid', 128)
+              && optStr(d, 'sale_uid', 128) && optStr(d, 'asistencia_uid', 128)
+              && optInt(d, 'dorsal_rival', 0, 99) && d.anulada is bool
+              && reqStr(d, 'registrado_por', 128);
+          }
+
+          function isStaffOrCoordinator() {
+            return isCoordinator(clubId) || isStaffOf(clubId, partido().equipo_uid);
+          }
+
+          // Exportar mis datos (BL-23, ADR-0074): el jugador y su familia leen además las
+          // incidencias en las que aparece el jugador, también de temporadas anteriores o como
+          // jugador externo. Las consultas filtran por uno de estos campos. Las personas por las
+          // que lee se calculan una vez: cuatro `isPlayerOrFamily` superan el límite de
+          // expresiones al evaluar las consultas.
+          function apareceElJugador(d) {
+            let m = miembro(clubId);
+            let propias = ('jugador' in m.roles ? [m.persona_uid] : [])
+              .concat('familiar' in m.roles ? m.jugadores_tutelados : []);
+            return isActiveMember(clubId)
+              && (d.get('jugador_uid', '') in propias || d.get('entra_uid', '') in propias
+                  || d.get('sale_uid', '') in propias || d.get('asistencia_uid', '') in propias);
+          }
+
+          allow read: if canReadTeam(clubId, partido().equipo_uid)
+            || apareceElJugador(resource.data);
+          allow create: if actaAbierta() && isStaffOrCoordinator()
+            && validIncidencia(request.resource.data) && validAuditCreate()
+            && request.resource.data.equipo_uid == partido().equipo_uid
+            && request.resource.data.anulada == false
+            && request.resource.data.registrado_por == miembro(clubId).persona_uid
+            && request.resource.data.registrado_en == request.time;
+          // Acta abierta (también con el partido ya finalizado, antes de cerrarla): el staff
+          // corrige el minuto o anula. Acta cerrada: solo el coordinador, y solo puede marcar
+          // `anulada` (§7.3, ADR-0049), sin deshacerlo y con la temporada abierta (ADR-0079).
+          allow update: if validIncidencia(request.resource.data) && validAuditUpdate()
+            && ((partido().acta_cerrada == false && isStaffOrCoordinator()
+                 && onlyChanges(['anulada', 'minuto', 'minuto_anadido', 'actualizado_en',
+                                 'actualizado_por']))
+                || (partido().acta_cerrada == true && isCoordinator(clubId)
+                    && temporadaAbierta(partido().temporada_uid)
+                    && request.resource.data.anulada == true
+                    && onlyChanges(['anulada', 'actualizado_en', 'actualizado_por'])));
+          allow delete: if false;
+        }
+
+        // Se escriben en el mismo batch que cierra el acta. Después solo las recalcula el
+        // coordinador al anular una incidencia (BL-16, ADR-0079): los minutos cambian, pero
+        // los goles, las asistencias y las tarjetas no suben.
+        match /estadisticas_jugador/{jugadorUid} {
+          function validEstadisticas(d) {
+            return hasOnlyFields(d, ['equipo_uid', 'jugador_uid', 'convocado', 'titular',
+                                      'minutos', 'goles', 'goles_propia', 'asistencias',
+                                      'amarillas', 'rojas'])
+              && reqStr(d, 'equipo_uid', 128) && d.jugador_uid == jugadorUid
+              && d.convocado is bool && d.titular is bool && reqInt(d, 'minutos', 0, 300)
+              && reqInt(d, 'goles', 0, 50) && reqInt(d, 'goles_propia', 0, 50)
+              && reqInt(d, 'asistencias', 0, 50) && reqInt(d, 'amarillas', 0, 2)
+              && reqInt(d, 'rojas', 0, 1);
+          }
+
+          function noSuben() {
+            let d = request.resource.data;
+            let r = resource.data;
+            return d.goles <= r.goles && d.goles_propia <= r.goles_propia
+              && d.asistencias <= r.asistencias && d.amarillas <= r.amarillas
+              && d.rojas <= r.rojas;
+          }
+
+          // El staff de un equipo de otra temporada también (BL-19): son datos de juego, no de
+          // salud. El bienestar y la salud siguen siendo solo de su staff actual (ADR-0078).
+          allow read: if isCoordinator(clubId) || isStaffOf(clubId, partido().equipo_uid)
+            || isPlayerOrFamily(clubId, jugadorUid) || wasStaffOf(clubId, partido().equipo_uid);
+          allow create: if (isCoordinator(clubId) || isStaffOf(clubId, partido().equipo_uid))
+            && partido().acta_cerrada == false
+            && getAfter(partidoPath()).data.acta_cerrada == true
+            && validEstadisticas(request.resource.data) && validAuditCreate()
+            && request.resource.data.equipo_uid == partido().equipo_uid;
+          allow update: if isCoordinator(clubId) && partido().acta_cerrada == true
+            && temporadaAbierta(partido().temporada_uid)
+            && validEstadisticas(request.resource.data) && validAuditUpdate()
+            && unchanged(['equipo_uid', 'jugador_uid', 'convocado', 'titular'])
+            && noSuben();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // convocatorias/{id} (+ respuestas)
+      // -------------------------------------------------------------------
+      match /convocatorias/{convId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['evento_tipo', 'evento_uid', 'equipo_uid', 'temporada_uid',
+                                    'titulo', 'mensaje', 'fecha_evento', 'lugar', 'estado',
+                                    'jugadores_uids', 'jugadores_externos_uids',
+                                    'cierre_respuestas_en', 'publicada_en',
+                                    'notificacion_fallida_uids'])
+            && d.evento_tipo in ['partido', 'entrenamiento'] && reqStr(d, 'evento_uid', 128)
+            && reqStr(d, 'equipo_uid', 128) && reqStr(d, 'temporada_uid', 128)
+            && reqStr(d, 'titulo', 120) && optStr(d, 'mensaje', 1000)
+            && d.fecha_evento is timestamp && reqStr(d, 'lugar', 200)
+            && d.estado in ['borrador', 'publicada', 'cerrada', 'cancelada']
+            && reqList(d, 'jugadores_uids', 60) && reqList(d, 'jugadores_externos_uids', 20)
+            && optTs(d, 'cierre_respuestas_en') && optTs(d, 'publicada_en')
+            && reqList(d, 'notificacion_fallida_uids', 80);
+        }
+
+        function isConvocadoSelf(d) {
+          return hasRole(clubId, 'jugador')
+            && (miembro(clubId).persona_uid in d.jugadores_uids
+                || miembro(clubId).persona_uid in d.jugadores_externos_uids);
+        }
+
+        function isConvocadoTutelado(d) {
+          return hasRole(clubId, 'familiar')
+            && (d.jugadores_uids.hasAny(miembro(clubId).jugadores_tutelados)
+                || d.jugadores_externos_uids.hasAny(miembro(clubId).jugadores_tutelados));
+        }
+
+        // Saber que la convocatoria de un evento aún no existe no revela nada: lo necesita la
+        // transacción que la crea (ADR-0093; como los formularios de bienestar, ADR-0045).
+        allow get: if resource == null && isActiveMember(clubId);
+        // Jugador y familiar solo ven las suyas y nunca los borradores.
+        allow read: if isCoordinator(clubId) || isStaffOf(clubId, resource.data.equipo_uid)
+          || (resource.data.estado != 'borrador'
+              && (isConvocadoSelf(resource.data) || isConvocadoTutelado(resource.data)));
+        allow create: if (isCoordinator(clubId)
+                          || isCoachOf(clubId, request.resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditCreate();
+        // El ayudante solo la cancela, al cancelar el entrenamiento desde el pase de lista
+        // (§8.5, ADR-0042).
+        allow update: if request.resource.data.equipo_uid == resource.data.equipo_uid
+          && valid(request.resource.data) && validAuditUpdate()
+          && (isCoordinator(clubId) || isCoachOf(clubId, resource.data.equipo_uid)
+              || (isAssistantOf(clubId, resource.data.equipo_uid)
+                  && request.resource.data.estado == 'cancelada'
+                  && onlyChanges(['estado', 'actualizado_en', 'actualizado_por'])));
+        allow delete: if false;
+
+        match /respuestas/{jugadorUid} {
+          // Estado de la convocatoria tras el batch (al publicar se crean las pendientes).
+          function conv() {
+            return getAfter(/databases/$(database)/documents/clubs/$(clubId)/convocatorias/$(convId)).data;
+          }
+
+          function convocado(c) {
+            return jugadorUid in c.jugadores_uids || jugadorUid in c.jugadores_externos_uids;
+          }
+
+          function abierta(c) {
+            return c.estado == 'publicada'
+              && (c.get('cierre_respuestas_en', null) == null
+                  || request.time < c.cierre_respuestas_en);
+          }
+
+          function validRespuesta(d) {
+            return hasOnlyFields(d, ['equipo_uid', 'jugador_uid', 'estado', 'motivo',
+                                      'comentario', 'respondido_por', 'respondido_en'])
+              && d.jugador_uid == jugadorUid && d.equipo_uid == conv().equipo_uid
+              && d.estado in ['pendiente', 'confirmada', 'rechazada']
+              && optEnum(d, 'motivo', motivosAusencia()) && optStr(d, 'comentario', 500);
+          }
+
+          // Jugador (la suya) o familiar (la de su tutelado), con la convocatoria abierta.
+          function respuestaPropia() {
+            let d = request.resource.data;
+            let c = conv();
+            return abierta(c) && convocado(c) && d.estado in ['confirmada', 'rechazada']
+              && d.respondido_en == request.time
+              && (isPlayerSelf(clubId, jugadorUid) || isFamiliarOf(clubId, jugadorUid))
+              && d.respondido_por == miembro(clubId).persona_uid;
+          }
+
+          // Al publicar, el staff crea las respuestas en `pendiente` (§8.4).
+          function pendienteDelStaff() {
+            let d = request.resource.data;
+            let c = conv();
+            return (isCoordinator(clubId) || isCoachOf(clubId, c.equipo_uid)) && convocado(c)
+              && d.estado == 'pendiente' && d.respondido_por == null && d.respondido_en == null;
+          }
+
+          function convActual() {
+            return get(/databases/$(database)/documents/clubs/$(clubId)/convocatorias/$(convId)).data;
+          }
+
+          allow read: if isCoordinator(clubId) || isStaffOf(clubId, convActual().equipo_uid)
+            || isPlayerOrFamily(clubId, jugadorUid);
+          allow create: if validRespuesta(request.resource.data) && validAuditCreate()
+            && (pendienteDelStaff() || respuestaPropia());
+          allow update: if validRespuesta(request.resource.data) && validAuditUpdate()
+            && respuestaPropia();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // bienestar/{eventoUid_jugadorUid_fase} (+ privado/ciclo)
+      // -------------------------------------------------------------------
+      match /bienestar/{bienestarId} {
+        function baseFields() {
+          return ['jugador_uid', 'equipo_uid', 'evento_tipo', 'evento_uid', 'fase', 'fecha'];
+        }
+
+        function validPre(d) {
+          return hasOnlyFields(d, baseFields().concat(['calidad_sueno', 'horas_sueno', 'estres',
+                                                        'fatiga', 'dolor_muscular', 'molestias']))
+            && reqInt(d, 'calidad_sueno', 0, 10) && optNum(d, 'horas_sueno', 0, 24)
+            && reqInt(d, 'estres', 0, 10) && reqInt(d, 'fatiga', 0, 10)
+            && reqInt(d, 'dolor_muscular', 0, 10) && optList(d, 'molestias', 20);
+        }
+
+        function validPost(d) {
+          return hasOnlyFields(d, baseFields().concat(['rpe', 'duracion_min',
+                                                        'recuperacion_percibida', 'comentario']))
+            && reqInt(d, 'rpe', 0, 10) && reqInt(d, 'duracion_min', 1, 300)
+            && optInt(d, 'recuperacion_percibida', 0, 10) && optStr(d, 'comentario', 1000);
+        }
+
+        // El formulario pertenece al equipo del evento: lo ve su staff (también si el
+        // jugador es externo, ADR-0045).
+        function equipoDelEvento(d) {
+          let ruta = d.evento_tipo == 'partido'
+            ? /databases/$(database)/documents/clubs/$(clubId)/partidos/$(d.evento_uid)
+            : /databases/$(database)/documents/clubs/$(clubId)/entrenamientos/$(d.evento_uid);
+          return exists(ruta) && get(ruta).data.equipo_uid == d.equipo_uid;
+        }
+
+        function valid(d) {
+          return reqStr(d, 'jugador_uid', 128) && reqStr(d, 'equipo_uid', 128)
+            && d.evento_tipo in ['partido', 'entrenamiento'] && reqStr(d, 'evento_uid', 128)
+            && d.fecha is timestamp
+            && bienestarId == d.evento_uid + '_' + d.jugador_uid + '_' + d.fase
+            && ((d.fase == 'pre' && validPre(d)) || (d.fase == 'post' && validPost(d)))
+            && equipoDelEvento(d);
+        }
+
+        // Saber que un formulario aún no existe no revela nada: lo necesita la transacción
+        // que lo crea o lo edita (ADR-0045).
+        allow get: if resource == null && isActiveMember(clubId);
+        allow read: if isCoordinator(clubId) || isStaffOf(clubId, resource.data.equipo_uid)
+          || isPlayerOrFamily(clubId, resource.data.jugador_uid);
+        allow create: if isPlayerOrFamily(clubId, request.resource.data.jugador_uid)
+          && valid(request.resource.data) && validAuditCreate();
+        // Editable durante 24 h (§8.6).
+        allow update: if isPlayerOrFamily(clubId, resource.data.jugador_uid)
+          && valid(request.resource.data) && validAuditUpdate()
+          && unchanged(['jugador_uid', 'equipo_uid', 'evento_tipo', 'evento_uid', 'fase'])
+          && request.time < resource.data.creado_en + duration.value(24, 'h');
+        allow delete: if false;
+
+        // Fase del ciclo menstrual: solo el staff del equipo, la jugadora y su familia (ADR-0015).
+        match /privado/{docId} {
+          function valid(d) {
+            return hasOnlyFields(d, ['jugador_uid', 'equipo_uid', 'evento_uid', 'fase_menstrual'])
+              && reqStr(d, 'jugador_uid', 128) && reqStr(d, 'equipo_uid', 128)
+              && reqStr(d, 'evento_uid', 128)
+              && d.fase_menstrual in ['menstrual', 'folicular', 'ovulatoria', 'lutea',
+                                      'prefiero_no_decir'];
+          }
+
+          function padre() {
+            return getAfter(/databases/$(database)/documents/clubs/$(clubId)/bienestar/$(bienestarId)).data;
+          }
+
+          allow get: if docId == 'ciclo' && resource == null && isActiveMember(clubId);
+          allow read: if docId == 'ciclo'
+            && (isStaffOf(clubId, resource.data.equipo_uid)
+                || isPlayerOrFamily(clubId, resource.data.jugador_uid));
+          function canWrite() {
+            let d = request.resource.data;
+            return docId == 'ciclo' && isPlayerOrFamily(clubId, d.jugador_uid) && valid(d)
+              && d.jugador_uid == padre().jugador_uid && d.equipo_uid == padre().equipo_uid
+              && d.evento_uid == padre().evento_uid;
+          }
+
+          allow create: if canWrite() && validAuditCreate();
+          allow update: if canWrite() && validAuditUpdate();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // salud/{id} (+ seguimiento)
+      // -------------------------------------------------------------------
+      match /salud/{saludId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['jugador_uid', 'equipo_uid', 'tipo', 'zona', 'gravedad',
+                                    'descripcion', 'fecha_inicio', 'fecha_alta_prevista',
+                                    'fecha_alta', 'estado', 'origen_evento_uid', 'reportado_por',
+                                    'revisada'])
+            && reqStr(d, 'jugador_uid', 128) && reqStr(d, 'equipo_uid', 128)
+            && d.tipo in ['lesion', 'enfermedad', 'molestia'] && optStr(d, 'zona', 80)
+            && d.gravedad in ['leve', 'moderada', 'grave'] && optStr(d, 'descripcion', 2000)
+            && d.fecha_inicio is timestamp && optTs(d, 'fecha_alta_prevista')
+            && optTs(d, 'fecha_alta') && d.estado in ['activa', 'en_recuperacion', 'alta']
+            && optStr(d, 'origen_evento_uid', 128) && reqStr(d, 'reportado_por', 128)
+            && d.revisada is bool;
+        }
+
+        // Reporte privado de jugador o familiar: queda sin revisar para el staff.
+        function isReporteFamiliar() {
+          let d = request.resource.data;
+          return isPlayerOrFamily(clubId, d.jugador_uid) && d.revisada == false
+            && d.estado == 'activa' && d.reportado_por == miembro(clubId).persona_uid;
+        }
+
+        // Ausencia por lesión al pasar lista (§8.5): el ayudante la deja sin revisar, ligada
+        // al evento, para que la revisen el entrenador y el coordinador (ADR-0042).
+        function isBorradorDelAyudante() {
+          let d = request.resource.data;
+          return isAssistantOf(clubId, d.equipo_uid) && d.revisada == false
+            && d.estado == 'activa' && d.reportado_por == miembro(clubId).persona_uid
+            && d.get('origen_evento_uid', null) != null;
+        }
+
+        allow read: if isCoordinator(clubId) || isStaffOf(clubId, resource.data.equipo_uid)
+          || isPlayerOrFamily(clubId, resource.data.jugador_uid);
+        allow create: if valid(request.resource.data) && validAuditCreate()
+          && (isCoordinator(clubId) || isCoachOf(clubId, request.resource.data.equipo_uid)
+              || isReporteFamiliar() || isBorradorDelAyudante());
+        allow update: if valid(request.resource.data) && validAuditUpdate()
+          && unchanged(['jugador_uid'])
+          && (isCoordinator(clubId) || isCoachOf(clubId, resource.data.equipo_uid));
+        allow delete: if false;
+
+        match /seguimiento/{seguimientoId} {
+          function salud() {
+            return get(/databases/$(database)/documents/clubs/$(clubId)/salud/$(saludId)).data;
+          }
+
+          function valid(d) {
+            return hasOnlyFields(d, ['fecha', 'nota', 'progreso_pct', 'registrado_por'])
+              && d.fecha is timestamp && reqStr(d, 'nota', 2000)
+              && reqInt(d, 'progreso_pct', 0, 100)
+              && d.registrado_por == miembro(clubId).persona_uid;
+          }
+
+          function canWrite() {
+            return isCoordinator(clubId) || isCoachOf(clubId, salud().equipo_uid);
+          }
+
+          allow read: if isCoordinator(clubId) || isStaffOf(clubId, salud().equipo_uid)
+            || isPlayerOrFamily(clubId, salud().jugador_uid);
+          allow create: if canWrite() && valid(request.resource.data) && validAuditCreate();
+          allow update: if canWrite() && valid(request.resource.data) && validAuditUpdate();
+          allow delete: if false;
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // disponibilidad/{jugadorUid}: solo si el jugador tiene una lesión activa, sin zona,
+      // gravedad ni notas (BL-14, ADR-0083). La escribe una función al cambiar su salud; la lee
+      // el staff de cualquier equipo para avisar al convocarlo como externo. Jugadores y
+      // familias, no.
+      // -------------------------------------------------------------------
+      match /disponibilidad/{jugadorUid} {
+        allow read: if isCoordinator(clubId) || hasRole(clubId, 'entrenador')
+          || hasRole(clubId, 'ayudante');
+        allow write: if false;
+      }
+
+      // -------------------------------------------------------------------
+      // sanciones/{id}: las genera el cierre de acta (staff) o el coordinador
+      // -------------------------------------------------------------------
+      match /sanciones/{sancionId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['jugador_uid', 'equipo_uid', 'motivo', 'partidos_restantes',
+                                    'origen_partido_uid'])
+            && reqStr(d, 'jugador_uid', 128) && reqStr(d, 'equipo_uid', 128)
+            && d.motivo in ['roja', 'acumulacion_amarillas', 'manual']
+            && reqInt(d, 'partidos_restantes', 0, 50) && optStr(d, 'origen_partido_uid', 128);
+        }
+
+        allow read: if isCoordinator(clubId) || isStaffOf(clubId, resource.data.equipo_uid)
+          || isPlayerOrFamily(clubId, resource.data.jugador_uid);
+        allow create: if (isCoordinator(clubId)
+                          || isStaffOf(clubId, request.resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditCreate();
+        allow update: if (isCoordinator(clubId) || isStaffOf(clubId, resource.data.equipo_uid))
+          && valid(request.resource.data) && validAuditUpdate()
+          && unchanged(['jugador_uid', 'equipo_uid']);
+        allow delete: if false;
+      }
+
+      // -------------------------------------------------------------------
+      // documentos_medicos/{id} (matriz §7.2; ADR-0017)
+      // -------------------------------------------------------------------
+      match /documentos_medicos/{documentoId} {
+        function valid(d) {
+          return hasOnlyFields(d, ['jugador_uid', 'equipo_uid', 'tipo', 'nombre', 'storage_path',
+                                    'content_type', 'tamano_bytes', 'fecha_documento',
+                                    'caduca_en', 'subido_por'])
+            && reqStr(d, 'jugador_uid', 128) && (d.equipo_uid == null || d.equipo_uid is string)
+            && d.tipo in ['reconocimiento', 'autorizacion', 'informe', 'seguro', 'otro']
+            && reqStr(d, 'nombre', 200)
+            && d.storage_path == 'clubs/' + clubId + '/medico/' + d.jugador_uid + '/' + documentoId
+            && (d.content_type == 'application/pdf' || d.content_type.matches('image/.*'))
+            && reqInt(d, 'tamano_bytes', 1, 10 * 1024 * 1024)
+            && d.fecha_documento is timestamp && optTs(d, 'caduca_en')
+            && reqStr(d, 'subido_por', 128);
+        }
+
+        // El entrenador ve los de los jugadores de su equipo actual (`persona.equipo_uid`, como
+        // en Storage), no los del equipo en el que estaban al subirlos (ADR-0063).
+        function isCoachOfPlayer(jugadorUid) {
+          return hasRole(clubId, 'entrenador')
+            && isCoachOf(clubId,
+                 get(/databases/$(database)/documents/clubs/$(clubId)/personas/$(jugadorUid))
+                   .data.get('equipo_uid', ''));
+        }
+
+        allow read: if isCoordinator(clubId) || isPlayerOrFamily(clubId, resource.data.jugador_uid)
+          || isCoachOfPlayer(resource.data.jugador_uid);
+        allow create: if (isCoordinator(clubId)
+                          || isFamiliarOf(clubId, request.resource.data.jugador_uid))
+          && valid(request.resource.data) && validAuditCreate()
+          && request.resource.data.subido_por == miembro(clubId).persona_uid;
+        allow update: if isCoordinator(clubId) && valid(request.resource.data)
+          && validAuditUpdate() && unchanged(['jugador_uid', 'storage_path', 'subido_por']);
+        allow delete: if false;
+      }
+
+      // -------------------------------------------------------------------
+      // auditoria/{id}: solo create; lectura del coordinador
+      // -------------------------------------------------------------------
+      match /auditoria/{auditoriaId} {
+        function valid(d) {
+          return d.keys().hasOnly(['actor_uid', 'accion', 'entidad', 'entidad_uid', 'resumen',
+                                   'timestamp'])
+            && d.actor_uid == request.auth.uid && d.timestamp == request.time
+            && d.accion in ['alta_club', 'aprobacion_solicitud', 'rechazo_solicitud',
+                            'asignacion_jugadores', 'asignacion_staff', 'excepcion_edad',
+                            'excepcion_genero',
+                            'cambio_roles', 'bloqueo_persona', 'vinculo_familiar', 'cierre_acta',
+                            'correccion_acta', 'acceso_documento', 'descarga_documento', 'cambio_ultima_hora',
+                            'cancelacion_evento', 'otro']
+            && reqStr(d, 'entidad', 64) && reqStr(d, 'entidad_uid', 256)
+            && optStr(d, 'resumen', 500);
+        }
+
+        allow read: if isCoordinator(clubId);
+        allow create: if (isActiveMember(clubId) || isClubBootstrap(clubId))
+          && valid(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+  }
+}

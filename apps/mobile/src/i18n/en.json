@@ -1,0 +1,2228 @@
+{
+  "app": {
+    "name": "futbolgestor",
+    "tagline": "All-in-one management for your football club"
+  },
+  "common": {
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "saving": "Saving…",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "optional": "(optional)",
+    "comingSoon": "Coming soon",
+    "signOut": "Sign out",
+    "selected": "Selected"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Enter a valid email.",
+    "emailMismatch": "The emails don't match.",
+    "passwordWeak": "The password doesn't meet the requirements.",
+    "passwordMismatch": "The passwords don't match.",
+    "passwordSameAsCurrent": "The new password must be different from the current one.",
+    "tooLong": "The text is too long.",
+    "phoneInvalid": "Enter a valid phone number.",
+    "codeInvalid": "The code has 8 letters or digits.",
+    "phraseMismatch": "The phrase doesn't match.",
+    "acceptRequired": "You must accept to continue."
+  },
+  "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordRules": {
+      "title": "Your password must have:",
+      "minLength": "At least {count} characters",
+      "uppercase": "An uppercase letter",
+      "digit": "A number"
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Access your club's activity.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "signingIn": "Signing in…",
+      "forgot": "Forgot your password?",
+      "noAccount": "Don't have an account?",
+      "register": "Sign up"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "We'll send you an email to verify it.",
+      "email": "Email",
+      "emailRepeat": "Repeat your email",
+      "password": "Password",
+      "passwordRepeat": "Repeat your password",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "login": "Sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a link to create a new password.",
+      "email": "Email",
+      "submit": "Send link",
+      "sent": "If an account exists for that email, you'll receive a link to reset your password.",
+      "backToLogin": "Back to sign in"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "body": "We've sent a verification link to {email}. Open it and come back here.",
+      "resend": "Resend email",
+      "resent": "We've resent the verification email.",
+      "resendWait": "You can resend it in {seconds} s",
+      "check": "I've verified it",
+      "notYet": "Your email doesn't show as verified yet. Check your spam folder too.",
+      "useAnother": "Use another account"
+    },
+    "errors": {
+      "invalidCredential": "Invalid credentials. Check your email and password.",
+      "invalidEmail": "The email isn't valid.",
+      "emailInUse": "An account with that email already exists.",
+      "weakPassword": "The password is too weak.",
+      "tooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+      "network": "No connection. Check your network and try again.",
+      "userDisabled": "This account is disabled. Contact your club.",
+      "offlineFirstLogin": "You need an internet connection to sign in for the first time.",
+      "requiresRecentLogin": "For security, please enter your password again.",
+      "wrongPassword": "Your current password isn't correct.",
+      "unknown": "The operation couldn't be completed. Please try again."
+    }
+  },
+  "onboarding": {
+    "title": "Join your club",
+    "subtitle": "Create a new club or join yours with its invitation code.",
+    "create": "Create a club",
+    "createHint": "You'll be the club's coordinator.",
+    "join": "Join with a code",
+    "joinHint": "Ask your club for its 8-character code.",
+    "yourData": "Your details",
+    "nombre": "First name",
+    "apellidos": "Last name",
+    "createClub": {
+      "title": "Create club",
+      "clubData": "Club details",
+      "clubNombre": "Club name",
+      "clubNombreCorto": "Short name",
+      "submit": "Create club",
+      "success": "Club created. Welcome!"
+    },
+    "joinClub": {
+      "title": "Join a club",
+      "code": "Invitation code",
+      "lookup": "Find club",
+      "found": "Club found: {club}",
+      "notFound": "There's no club with that code.",
+      "submit": "Send request",
+      "sent": "Request sent. The club will review it shortly."
+    }
+  },
+  "locked": {
+    "pendingTitle": "Request pending",
+    "pendingBody": "Your request to join {club} is awaiting approval. We'll let you know when the coordinator reviews it.",
+    "rejectedTitle": "Request rejected",
+    "rejectedBody": "{club} has rejected your request. You can try another invitation code.",
+    "blockedTitle": "Profile blocked",
+    "blockedBody": "Your access to {club} is blocked. Contact the club's coordinators.",
+    "refresh": "Check again",
+    "cancelRequest": "Cancel request",
+    "tryAnother": "Try another code",
+    "yourClub": "your club"
+  },
+  "profileCompletion": {
+    "title": "Complete your profile",
+    "subtitle": "Just one more step to get started.",
+    "telefono": "Phone",
+    "accept": "I have read and accept the privacy policy and the terms of use.",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "submit": "Get started"
+  },
+  "profile": {
+    "title": "Profile",
+    "photo": "Profile photo",
+    "changePhoto": "Change photo",
+    "camera": "Take a photo",
+    "gallery": "Choose from gallery",
+    "photoUpdated": "Photo updated.",
+    "permissionDenied": "We need permission to access your {source}. Enable it in your device settings.",
+    "sourceCamera": "camera",
+    "sourceGallery": "gallery",
+    "personal": "Personal details",
+    "email": "Email",
+    "nombre": "First name",
+    "apellidos": "Last name",
+    "telefono": "Phone",
+    "saved": "Changes saved.",
+    "preferences": "Preferences",
+    "language": "Language",
+    "languageAuto": "Device language",
+    "theme": "Theme",
+    "themeSystem": "System default",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "notifications": "Notifications",
+    "notif": {
+      "convocatorias": "Call-ups",
+      "cambios_evento": "Event changes",
+      "respuestas": "Call-up responses",
+      "salud": "Health and injuries",
+      "recordatorios": "Reminders",
+      "partidos": "Matches you follow"
+    },
+    "security": "Security",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "newPasswordRepeat": "Repeat the new password",
+    "passwordChanged": "Password updated.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account",
+    "deleteBody": "Your account and your link to your clubs will be deleted. This can't be undone.",
+    "deletePhrase": "DELETE MY ACCOUNT",
+    "deletePhraseLabel": "Type “{phrase}” to confirm",
+    "deletePassword": "Your password",
+    "deleteBlocked": "You're the only coordinator of {clubs}. Make someone else a coordinator before deleting your account.",
+    "deleteConfirm": "Delete permanently"
+  },
+  "shell": {
+    "greeting": "Hi, {nombre}",
+    "season": "Active season {nombre}",
+    "noSeason": "No active season",
+    "activeRole": "Active role",
+    "changeRole": "Change role",
+    "activeClub": "Club",
+    "changeClub": "Change club",
+    "tabs": {
+      "inicio": "Home",
+      "calendario": "Calendar",
+      "gestion": "Manage",
+      "perfil": "Profile"
+    }
+  },
+  "panels": {
+    "title": {
+      "coordinador": "Club dashboard",
+      "entrenador": "Coach dashboard",
+      "ayudante": "Assistant dashboard",
+      "jugador": "My dashboard",
+      "familiar": "Family dashboard"
+    },
+    "blocks": {
+      "kpisClub": "Club indicators",
+      "accesosRapidos": "Quick access",
+      "identidadClub": "Club identity",
+      "proximosEventos": "Upcoming events",
+      "convocatoriasRespuesta": "Call-ups and responses",
+      "alertasBienestarSalud": "Wellness and health alerts",
+      "partidoEnCurso": "Match in progress",
+      "eventosHoy": "Today's events",
+      "proximoEvento": "Next event",
+      "convocatoriasPendientes": "Pending call-ups",
+      "formulariosPendientes": "Pending wellness forms",
+      "tarjetasTutelados": "Your players"
+    },
+    "blockEmpty": "Nothing to show yet."
+  },
+  "gestion": {
+    "title": "Manage",
+    "sections": {
+      "club": "Club and identity",
+      "temporadas": "Seasons",
+      "categorias": "Categories",
+      "divisiones": "Divisions",
+      "equipos": "Teams",
+      "personas": "People",
+      "sistemasJuego": "Formations",
+      "recursos": "Resources",
+      "solicitudes": "Access requests",
+      "auditoria": "Audit log",
+      "estadisticasClub": "Club statistics",
+      "documentosMedicos": "Medical documents",
+      "equipoActivo": "Active team",
+      "entrenamientos": "Training sessions",
+      "partidos": "Matches",
+      "fichaEquipo": "Team sheet",
+      "estadisticasEquipo": "Team statistics",
+      "saludEquipo": "Team health",
+      "documentosEquipo": "Team documents",
+      "misConvocatorias": "My call-ups",
+      "misEstadisticas": "My statistics",
+      "miSalud": "My health",
+      "misDocumentos": "My documents",
+      "convocatoriasTutelado": "Call-ups",
+      "estadisticasTutelado": "Statistics",
+      "saludTutelado": "Health",
+      "documentosTutelado": "Documents"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "empty": "Your teams' calendar will appear here."
+  },
+  "notifications": {
+    "unread": {
+      "one": "You have {count} new notification",
+      "other": "You have {count} new notifications"
+    },
+    "dismiss": "Dismiss notice",
+    "asignado": {
+      "one": "You have been added to a new team.",
+      "other": "You have been added to {count} new teams."
+    },
+    "desasignado": {
+      "one": "You are no longer part of one of your teams.",
+      "other": "You are no longer part of {count} of your teams."
+    },
+    "cambioUltimaHora": "Last-minute change: {titulo}, {fecha}.",
+    "eventoCancelado": "Event cancelled: {titulo}, {fecha}.",
+    "serieCancelada": "{titulo}: {count} sessions cancelled from {fecha}.",
+    "convocatoriaNueva": "New call-up: {titulo}, {fecha}.",
+    "convocatoriaEditada": "Call-up updated: {titulo}, {fecha}.",
+    "convocatoriaCancelada": "Call-up cancelled: {titulo}, {fecha}.",
+    "lesionPendiente": {
+      "one": "There is {count} new injury or complaint to review.",
+      "other": "There are {count} new injuries or complaints to review."
+    }
+  },
+  "errors": {
+    "permissionDenied": "You don't have permission to do this.",
+    "unauthenticated": "Your session has expired. Please sign in again.",
+    "roleRequired": "Your current role doesn't allow this action.",
+    "notFound": "The requested information wasn't found.",
+    "alreadyExists": "A record with that data already exists.",
+    "conflict": "Conflict detected. Reload the data and try again.",
+    "network": "No connection. Check your network and try again.",
+    "invalidData": "Some data is invalid. Please review the form.",
+    "quota": "Usage limit exceeded. Please try again later.",
+    "config": "The app isn't configured correctly. Contact your club's support.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "languages": {
+    "es": "Spanish",
+    "en": "English"
+  },
+  "roles": {
+    "coordinador": "Coordinator",
+    "entrenador": "Coach",
+    "ayudante": "Assistant",
+    "jugador": "Player",
+    "familiar": "Family member"
+  },
+  "coordinador": {
+    "guardado": "Changes saved.",
+    "eliminado": "Deleted.",
+    "eliminar": "Delete",
+    "eliminarConfirmar": "It will be hidden from lists (soft delete). Continue?",
+    "editar": "Edit",
+    "nombre": "Name",
+    "buscar": "Search",
+    "limpiar": "Clear search",
+    "sinResultados": "No results.",
+    "elegir": "Choose…",
+    "elegirFecha": "Pick a date",
+    "ninguna": "None",
+    "ninguno": "None",
+    "activo": "Active",
+    "inactivo": "Inactive",
+    "inactiva": "Inactive",
+    "categoria": "Category",
+    "division": "Division",
+    "equipo": "Team",
+    "modalidad": "Format",
+    "sinCategoria": "No category",
+    "recargar": "Reload data",
+    "fotoDenegada": "We need permission to access your photos. Enable it in the device settings.",
+    "errors": {
+      "numero": "Enter a valid number."
+    },
+    "dashboard": {
+      "kpis": {
+        "equipos": "Active teams",
+        "divisiones": "Ongoing divisions",
+        "jugadores": "Active players",
+        "asistencia": "Attendance (30 days)",
+        "lesiones": "Active injuries",
+        "solicitudes": "Pending requests"
+      },
+      "accesos": {
+        "equipos": "Manage teams",
+        "calendario": "Club calendar",
+        "personas": "People",
+        "solicitudes": "Requests",
+        "salud": "Club health"
+      },
+      "sinTemporada": "There is no active season: create or activate one in Manage › Seasons."
+    },
+    "club": {
+      "identidad": "Crest",
+      "datos": "Club details",
+      "configuracion": "Sports settings",
+      "zonaHoraria": "Time zone",
+      "zonaHorariaAyuda": "Used for the dates in push notifications. In the app, everyone sees their phone's time.",
+      "zonas": {
+        "peninsula": "Mainland Spain, Balearic Islands, Ceuta and Melilla",
+        "canarias": "Canary Islands"
+      },
+      "campos": {
+        "nombre": "Club name",
+        "nombre_corto": "Short name",
+        "nif": "Tax ID",
+        "email": "Contact email",
+        "telefono": "Phone",
+        "direccion": "Address",
+        "max_jugadores_equipo": "Maximum players per team",
+        "amarillas_para_sancion": "Yellow cards for a ban",
+        "partidos_sancion_roja": "Matches banned for a red card",
+        "horas_cierre_convocatoria": "Hours before a call-up closes"
+      },
+      "principal": "Home kit",
+      "secundaria": "Away kit",
+      "prendas": {
+        "camiseta": "Shirt",
+        "pantalon": "Shorts",
+        "medias": "Socks"
+      },
+      "hex": "hex colour",
+      "escudoDe": "{club} crest",
+      "cambiarEscudo": "Upload crest",
+      "escudoGuardado": "Crest updated.",
+      "codigo": "Invitation code",
+      "codigoAyuda": "Share it with families and staff so they can request access.",
+      "regenerar": "Regenerate code",
+      "regenerarConfirmar": "The current code will stop working. Requests already sent are kept.",
+      "codigoRegenerado": "New code: {codigo}",
+      "errors": {
+        "color": "Check the colours: use the #RRGGBB format."
+      }
+    },
+    "temporadas": {
+      "nueva": "New season",
+      "editar": "Edit season",
+      "vacio": "There are no seasons yet.",
+      "nombre": "Name",
+      "nombreAyuda": "Format YYYY/YY, for example 2025/26.",
+      "inicio": "Start date",
+      "fin": "End date",
+      "activa": "Active",
+      "estadoCerrada": "Closed",
+      "activar": "Activate season",
+      "activarConfirmar": "Season {nombre} will become the active one and the previous one will be deactivated. Staff, player and family permissions are recalculated from its teams.",
+      "activada": "Season {nombre} activated.",
+      "cerrar": "Close season",
+      "cerrarConfirmar": "Season {nombre} will become read-only: its teams and divisions can no longer be edited.",
+      "cerrada": "Season {nombre} closed.",
+      "seleccionada": "Season",
+      "soloLectura": "Closed season: read-only.",
+      "noActiva": "You are preparing a season that is not active yet.",
+      "errors": {
+        "nombre": "Use the YYYY/YY format with consecutive years (2025/26).",
+        "duplicada": "That season already exists.",
+        "fechas": "The end date must be after the start date.",
+        "cerrada": "A closed season cannot be activated."
+      }
+    },
+    "copia": {
+      "titulo": "Copy structure to a new season",
+      "ayuda": "Duplicates divisions and teams (with their staff, without players). Running it again does not create duplicates.",
+      "origen": "From",
+      "destino": "To",
+      "incluirStaff": "Copy the staff too",
+      "copiar": "Copy structure",
+      "misma": "Choose two different seasons.",
+      "destinoCerrado": "The target season is closed.",
+      "hecha": "Copied {equipos} teams and {divisiones} divisions."
+    },
+    "categorias": {
+      "nueva": "New category",
+      "editar": "Edit category",
+      "buscar": "Search category",
+      "vacio": "There are no categories.",
+      "edadMin": "Minimum age",
+      "edadMax": "Maximum age",
+      "edadAyuda": "By calendar year: season start year minus birth year.",
+      "edades": "{min}–{max} years",
+      "nacidos": "born {desde}–{hasta}",
+      "genero": "Gender",
+      "orden": "Order",
+      "errors": {
+        "edad": "Age between 3 and 99.",
+        "rango": "The maximum age cannot be lower than the minimum.",
+        "enUso": "There are teams in this category: it cannot be deleted."
+      }
+    },
+    "generos": {
+      "masculino": "Male",
+      "femenino": "Female",
+      "mixto": "Mixed"
+    },
+    "modalidades": {
+      "F11": "11-a-side",
+      "F8": "8-a-side",
+      "F7": "7-a-side",
+      "FS": "Futsal"
+    },
+    "divisiones": {
+      "nueva": "New division",
+      "editar": "Edit division",
+      "vacio": "There are no divisions in this season.",
+      "nivel": "Level",
+      "nivelAyuda": "1 = top tier of the competition.",
+      "nivelN": "Level {nivel}",
+      "enCurso": "Ongoing"
+    },
+    "equipos": {
+      "nuevo": "New team",
+      "editar": "Edit team",
+      "vacio": "There are no teams in this season.",
+      "resumen": "{jugadores} players · {staff} staff",
+      "sistema": "Default formation",
+      "sistemaN": "Default formation: {sistema}",
+      "maxJugadores": "Maximum players",
+      "maxAyuda": "Empty = the club limit.",
+      "plantilla": "Squad",
+      "plantillaN": "Squad ({n}/{max})",
+      "staff": "Staff",
+      "errors": {
+        "maxMenorQuePlantilla": "The maximum cannot be lower than the current squad."
+      }
+    },
+    "asignacion": {
+      "delEquipo": "Team players ({n}/{max})",
+      "disponibles": "Available",
+      "buscar": "Search player",
+      "posicion": "Position",
+      "equipoAnterior": "Previous team",
+      "plantillaVacia": "The squad is empty.",
+      "sinDisponibles": "No players available with these filters.",
+      "anadir": "Add",
+      "quitar": "Remove",
+      "deshacer": "Undo",
+      "pendiente": "Not saved yet",
+      "pendienteQuitar": "Will be removed on save",
+      "excepcion": "Outside age range",
+      "excepcionGenero": "Other gender",
+      "edad": "{edad} years",
+      "sinFecha": "No birth date",
+      "pendientes": "Pending changes: +{anadidos} / −{quitados}",
+      "guardar": "Save changes",
+      "descartar": "Discard changes",
+      "confirmar": "You are going to assign {anadidos} and remove {quitados}. Confirm?",
+      "guardada": "Squad saved: +{anadidos} / −{quitados}.",
+      "avisoEdadTitulo": "Age outside the category",
+      "avisoEdad": "{nombre} is {edad} (sporting age) and the category is {min} to {max}.",
+      "avisoSinFecha": "{nombre} has no birth date: their age cannot be checked.",
+      "avisoGeneroTitulo": "Different gender from the category",
+      "avisoCategoriaTitulo": "Outside the category",
+      "avisoGenero": "{nombre} is {genero} and the category is {categoria}.",
+      "asignarIgualmente": "Assign anyway",
+      "noSePuede": "Cannot add",
+      "errores": {
+        "duplicado": "That player is already in the squad.",
+        "limite": "The squad has reached the maximum of {max} players. Remove players before adding.",
+        "otro_equipo": "That player is already in another team this season."
+      }
+    },
+    "grupos": {
+      "POR": "Goalkeepers",
+      "DEF": "Defenders",
+      "CEN": "Midfielders",
+      "DEL": "Forwards"
+    },
+    "staff": {
+      "entrenadores": "Coaches",
+      "ayudantes": "Assistants",
+      "principal": "Head coach",
+      "hacerPrincipal": "Head coach",
+      "sinCandidatos": "There are no people with this role.",
+      "confirmar": "The team staff will be saved and their permissions updated.",
+      "guardado": "Staff saved.",
+      "solapamientos": "Warning: events overlapping with other teams",
+      "solape": "{nombre} · {equipo} · {fecha}",
+      "errores": {
+        "demasiados_entrenadores": "Up to 10 coaches per team.",
+        "demasiados_ayudantes": "Up to 10 assistants per team."
+      }
+    },
+    "personas": {
+      "nueva": "New person",
+      "buscar": "Search by name, email or number",
+      "mostrando": "{n} of {total}",
+      "rol": "Role",
+      "roles": "Roles",
+      "estado": "Status",
+      "estados": {
+        "activo": "Active",
+        "inactivo": "Inactive",
+        "baja": "Left the club",
+        "bloqueado": "Blocked"
+      },
+      "foto": "Photo",
+      "conCuenta": "Has an app account",
+      "sinCuenta": "No account: it will be linked when their request is approved",
+      "datosBasicos": "Basic details",
+      "email": "Email",
+      "deportivos": "Sports details",
+      "dorsal": "Shirt number",
+      "posicion": "Usual position",
+      "pie": "Preferred foot",
+      "pies": {
+        "derecho": "Right",
+        "izquierdo": "Left",
+        "ambos": "Both"
+      },
+      "privados": "Private details",
+      "privadosAyuda": "Only the coordinator, their staff, the person and their family can see them.",
+      "fechaNacimiento": "Date of birth",
+      "genero": "Gender (optional)",
+      "generoAyuda": "To suggest their category and warn when assigning them to a team of another gender.",
+      "direccion": "Address",
+      "contactoNombre": "Emergency contact",
+      "contactoTelefono": "Emergency phone",
+      "alergias": "Allergies and notes",
+      "consentimiento": "I confirm I have the legal guardian's consent",
+      "familiares": "Family members",
+      "tutelados": "Players in their care",
+      "sinVinculos": "No links.",
+      "vincular": "Link",
+      "desvincular": "Unlink",
+      "vinculado": "Link saved.",
+      "desvinculado": "Link removed.",
+      "bloquear": "Block",
+      "desbloquear": "Unblock",
+      "bloquearConfirmar": "{nombre} will lose access to the club until you unblock them.",
+      "desbloquearConfirmar": "{nombre} will regain access to the club.",
+      "bloqueada": "Person blocked.",
+      "desbloqueada": "Person unblocked.",
+      "errors": {
+        "roles": "Choose at least one role.",
+        "dorsal": "Number between 0 and 99.",
+        "fechaNacimiento": "Players need a date of birth.",
+        "fechaFutura": "The date cannot be in the future.",
+        "consentimiento": "A minor needs their guardian's consent.",
+        "vinculoMismo": "A person cannot be linked to themselves.",
+        "vinculoRoles": "A link is between a person with the family role and one with the player role.",
+        "vinculoMaximo": "The maximum of 20 links has been reached."
+      }
+    },
+    "sistemas": {
+      "nuevo": "New formation",
+      "vacio": "There are no formations.",
+      "sembrar": "Add the predefined ones",
+      "sembrados": "Predefined formations added: {count}.",
+      "predefinido": "Predefined",
+      "jugadores": "{n} players",
+      "nombreAyuda": "For example 1-4-3-3 (the numbers must add up to the players on the pitch).",
+      "ayudaEditor": "Tap a position to select it and tap the pitch to move it, or use the arrows.",
+      "campo": "Pitch with the formation positions",
+      "puesto": "Role",
+      "izquierda": "Left",
+      "derecha": "Right",
+      "adelante": "Forward",
+      "atras": "Back",
+      "errors": {
+        "dibujo": "The numbers must add up to the players of the format.",
+        "numero": "The number of positions does not match the format.",
+        "portero": "There must be exactly one goalkeeper.",
+        "coordenadas": "There are positions outside the pitch."
+      }
+    },
+    "recursos": {
+      "nuevo": "New resource",
+      "editar": "Edit resource",
+      "vacio": "There are no resources.",
+      "tipo": "Type",
+      "tipos": {
+        "campo": "Pitch",
+        "vestuario": "Changing room",
+        "arbitro": "Referee",
+        "material": "Equipment",
+        "otro": "Other"
+      },
+      "ubicacion": "Location",
+      "notas": "Notes",
+      "disponibilidad": "Availability",
+      "recurso": "Resource",
+      "anterior": "Previous week",
+      "siguiente": "Next week",
+      "libre": "Free",
+      "ocupadoPct": "{pct}% booked",
+      "evento": {
+        "entrenamiento": "Training",
+        "partido": "Match"
+      },
+      "conflictos": {
+        "one": "{count} double booking this week",
+        "other": "{count} double bookings this week"
+      }
+    },
+    "solicitudes": {
+      "vacio": "There are no pending requests.",
+      "coincide": "Matches a person",
+      "aprobar": "Approve",
+      "rechazar": "Reject",
+      "aprobarTitulo": "Approve {email}",
+      "asociar": "Link to",
+      "existente": "Existing person",
+      "nueva": "New person",
+      "persona": "Person",
+      "eligePersona": "Choose the person to link the account to.",
+      "faltanDatos": "Fill in the first name and surname.",
+      "aprobada": "Access approved for {email}.",
+      "rechazarConfirmar": "{email} will not be able to access the club with this request.",
+      "rechazadaOk": "Request from {email} rejected."
+    },
+    "auditoria": {
+      "buscar": "Search by person or detail",
+      "accion": "Action",
+      "periodo": "Period",
+      "periodos": {
+        "hoy": "Today",
+        "7d": "7 days",
+        "30d": "30 days"
+      },
+      "vacio": "There are no recorded changes.",
+      "pendiente": "Pending sync",
+      "acciones": {
+        "alta_club": "Club created",
+        "aprobacion_solicitud": "Request approved",
+        "rechazo_solicitud": "Request rejected",
+        "asignacion_jugadores": "Player assignment",
+        "asignacion_staff": "Staff assignment",
+        "excepcion_edad": "Age exception",
+        "excepcion_genero": "Gender exception",
+        "cambio_roles": "Role change",
+        "bloqueo_persona": "Block or unblock",
+        "vinculo_familiar": "Family link",
+        "cierre_acta": "Match report closed",
+        "correccion_acta": "Match report corrected",
+        "acceso_documento": "Medical document access",
+        "descarga_documento": "Medical document download",
+        "cambio_ultima_hora": "Last-minute change",
+        "cancelacion_evento": "Event cancellation",
+        "otro": "Other changes"
+      }
+    },
+    "posiciones": {
+      "portero": "Goalkeeper",
+      "lateral_derecho": "Right back",
+      "lateral_izquierdo": "Left back",
+      "defensa_central": "Centre back",
+      "carrilero_derecho": "Right wing-back",
+      "carrilero_izquierdo": "Left wing-back",
+      "mediocentro_defensivo": "Defensive midfielder",
+      "mediocentro": "Central midfielder",
+      "interior_derecho": "Right midfielder",
+      "interior_izquierdo": "Left midfielder",
+      "mediapunta": "Attacking midfielder",
+      "extremo_derecho": "Right winger",
+      "extremo_izquierdo": "Left winger",
+      "segundo_delantero": "Second striker",
+      "delantero_centro": "Centre forward"
+    },
+    "posicionesCortas": {
+      "portero": "GK",
+      "lateral_derecho": "RB",
+      "lateral_izquierdo": "LB",
+      "defensa_central": "CB",
+      "carrilero_derecho": "RWB",
+      "carrilero_izquierdo": "LWB",
+      "mediocentro_defensivo": "DM",
+      "mediocentro": "CM",
+      "interior_derecho": "RM",
+      "interior_izquierdo": "LM",
+      "mediapunta": "AM",
+      "extremo_derecho": "RW",
+      "extremo_izquierdo": "LW",
+      "segundo_delantero": "SS",
+      "delantero_centro": "CF"
+    }
+  },
+  "eventos": {
+    "tipos": {
+      "entrenamiento": "Training",
+      "partido": "Match"
+    },
+    "estados": {
+      "programado": "Scheduled",
+      "en_curso": "In progress",
+      "descanso": "Half-time",
+      "entre_partes": "Between periods",
+      "finalizado": "Finished",
+      "cancelado": "Cancelled"
+    },
+    "competiciones": {
+      "liga": "League",
+      "copa": "Cup",
+      "amistoso": "Friendly",
+      "torneo": "Tournament"
+    },
+    "condiciones": {
+      "local": "Home",
+      "visitante": "Away"
+    },
+    "diasSemana": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    },
+    "enCurso": "In progress",
+    "cambioUltimaHora": "Last-minute change",
+    "contraRival": "vs {rival}",
+    "horario": "{inicio} – {fin}",
+    "sinTitulo": "Training",
+    "calendario": {
+      "vista": "View",
+      "semana": "Week",
+      "mes": "Month",
+      "hoy": "Today",
+      "historial": "History",
+      "nuevoEntrenamiento": "New training",
+      "nuevoPartido": "New match",
+      "sinEventos": "No events on this day.",
+      "sinEquipos": "You don't have any teams assigned yet.",
+      "filtroEquipo": "Team",
+      "filtroCategoria": "Category",
+      "filtroTipo": "Type",
+      "todos": "All",
+      "eventosDia": "Events on {fecha}",
+      "leyenda": "Dots: training sessions in blue and matches in green.",
+      "diaSeleccionado": "Selected day: {fecha}"
+    },
+    "detalle": {
+      "fecha": "Date",
+      "horario": "Time",
+      "lugar": "Venue",
+      "recursos": "Resources",
+      "sinRecursos": "No resources assigned",
+      "equipo": "Team",
+      "concentracion": "Meeting time",
+      "competicion": "Competition",
+      "jornada": "Round",
+      "partes": "Periods",
+      "partesValor": "{partes} × {minutos} min",
+      "descripcion": "Description",
+      "objetivos": "Objectives",
+      "motivoCancelacion": "Reason for cancellation",
+      "serie": "Weekly series",
+      "serieValor": {
+        "one": "{count} session scheduled from this one",
+        "other": "{count} sessions scheduled from this one"
+      },
+      "resultado": "Result",
+      "sistema": "Formation",
+      "editar": "Edit",
+      "cancelar": "Cancel event",
+      "cancelarCuerpo": "Staff, called-up players and their families will be notified. This cannot be undone.",
+      "motivo": "Reason",
+      "volver": "Back",
+      "cancelado": "Event cancelled.",
+      "canceladosSerie": {
+        "one": "Session cancelled.",
+        "other": "{count} sessions cancelled."
+      },
+      "noEncontrado": "This event doesn't exist or you don't have access to it.",
+      "soloLectura": "Only scheduled events can be edited or cancelled.",
+      "cambioUltimaHoraEn": "Last-minute change on {fecha}",
+      "convocatoria": "Call-up",
+      "asistencia": "Attendance",
+      "bienestar": "Wellbeing"
+    },
+    "serie": {
+      "aplicarA": "Apply the changes to",
+      "cancelarQue": "Which sessions are cancelled?",
+      "este": "This session only",
+      "siguientes": "This one and the following ones in the series ({count})",
+      "ayuda": "Only what you change here is carried to the others. If you change the day, they all move by the same number of days."
+    },
+    "form": {
+      "entrenamientoNuevo": "New training",
+      "entrenamientoEditar": "Edit training",
+      "partidoNuevo": "New match",
+      "partidoEditar": "Edit match",
+      "equipo": "Team",
+      "elegirEquipo": "Choose a team",
+      "dia": "Day",
+      "elegirDia": "Choose a day",
+      "horaInicio": "Start time",
+      "horaFin": "End time",
+      "hora": "Kick-off time",
+      "lugar": "Venue",
+      "recursos": "Resources",
+      "titulo": "Title (optional)",
+      "descripcion": "Description (optional)",
+      "objetivos": "Objectives (optional)",
+      "repetir": "Repeat every week",
+      "diasRepeticion": "Days of the week",
+      "repetirHasta": "Until",
+      "seCrearan": {
+        "one": "{count} training session will be created.",
+        "other": "{count} training sessions will be created."
+      },
+      "rival": "Opponent",
+      "condicion": "Home or away",
+      "concentracion": "Meeting time (optional)",
+      "sinConcentracion": "No meeting time",
+      "quitarConcentracion": "Remove meeting time",
+      "competicion": "Competition",
+      "jornada": "Round (optional)",
+      "partes": "Periods",
+      "minutosPorParte": "Minutes per period",
+      "duracionPrevista": "Expected duration: {minutos} min (includes a 30-min margin)",
+      "sistema": "Formation (optional)",
+      "sinSistema": "No formation",
+      "creados": {
+        "one": "Training session created.",
+        "other": "{count} training sessions created."
+      },
+      "partidoCreado": "Match created.",
+      "guardado": "Changes saved.",
+      "guardadoUltimaHora": "Changes saved. Staff, called-up players and families are being notified.",
+      "guardadosSerie": {
+        "one": "Changes saved.",
+        "other": "Changes saved in {count} sessions."
+      },
+      "guardadosSerieUltimaHora": {
+        "one": "Changes saved. Staff, called-up players and families are notified.",
+        "other": "Changes saved in {count} sessions. Staff, called-up players and families are notified for those with a published call-up."
+      },
+      "sinTemporada": "There is no active season: create one before scheduling events.",
+      "sinEquipos": "You don't have any teams to schedule events for.",
+      "comprobando": "Checking for conflicts…"
+    },
+    "conflictos": {
+      "titulo": "Conflicts found",
+      "cuerpo": {
+        "one": "There is {count} conflict. Do you want to save anyway?",
+        "other": "There are {count} conflicts. Do you want to save anyway?"
+      },
+      "guardarIgualmente": "Save anyway",
+      "revisar": "Review",
+      "conEvento": "{tipo} of {equipo} · {fecha}",
+      "recursos": "Resources: {nombres}",
+      "staff": "Staff: {nombres}",
+      "jugadores": {
+        "one": "{count} player called up at the same time",
+        "other": "{count} players called up at the same time"
+      },
+      "lesionados": "With an active injury: {nombres}",
+      "sancionados": "With a pending suspension: {nombres}",
+      "indicador": {
+        "one": "{count} conflict to review",
+        "other": "{count} conflicts to review"
+      },
+      "noVerificable": "Conflicts could not be checked."
+    },
+    "historial": {
+      "temporada": "Season",
+      "todas": "All",
+      "desde": "From",
+      "hasta": "To",
+      "vacio": "No past events match these filters.",
+      "alcance": "Past events from the current season and the previous 2.",
+      "quitarFechas": "Clear dates",
+      "cargarMas": "Load earlier events",
+      "cargandoMas": "Loading earlier events…",
+      "cargadosDesde": "Showing events since {fecha}.",
+      "fin": "No earlier events with these filters."
+    },
+    "lista": {
+      "ocultarPasados": "Hide past events",
+      "vacio": "No events.",
+      "sinEquipo": "Choose the active team first."
+    },
+    "equipoActivo": {
+      "titulo": "Active team",
+      "actual": "Active team: {equipo}",
+      "sinEquipos": "You don't have any teams assigned.",
+      "elegido": "You are now working with {equipo}."
+    },
+    "inicio": {
+      "vacio": "No upcoming events.",
+      "vacioHoy": "No events today.",
+      "verCalendario": "Open calendar",
+      "tutelado": "Next event for {nombre}",
+      "sinEventoTutelado": "{nombre} has no upcoming events."
+    },
+    "errores": {
+      "fueraTemporada": "The date is outside the season.",
+      "serieFueraTemporada": "Some sessions in the series would fall outside the season.",
+      "finAntesInicio": "The end time must be after the start time.",
+      "duracion": "A training session lasts 8 hours at most.",
+      "diasRepeticion": "Choose at least one day.",
+      "hastaAntesInicio": "Must be after the first training session.",
+      "demasiadasRepeticiones": "At most 120 training sessions per series.",
+      "jornada": "The round goes from 0 to 100.",
+      "partes": "Between 1 and 4 periods.",
+      "minutosPorParte": "Between 1 and 60 minutes per period.",
+      "concentracionDespues": "The meeting time must be before the match.",
+      "concentracionLejos": "At most 6 hours before the match."
+    }
+  },
+  "convocatorias": {
+    "titulo": "Call-up",
+    "estados": {
+      "borrador": "Draft",
+      "publicada": "Published",
+      "cerrada": "Closed",
+      "cancelada": "Cancelled"
+    },
+    "seccion": {
+      "sinConvocatoria": "This event has no call-up yet.",
+      "crear": "Create call-up",
+      "verRespuestas": "See responses",
+      "editar": "Edit call-up",
+      "resumen": "{respondidos} of {total} have responded ({porcentaje})",
+      "borrador": "Unpublished draft: players can't see it yet."
+    },
+    "form": {
+      "tituloNuevo": "New call-up",
+      "tituloEditar": "Edit call-up",
+      "jugadoresEquipo": "Team players",
+      "externos": "Players from other teams",
+      "anadirExternos": "Add from other teams",
+      "quitarExterno": "Remove {nombre}",
+      "seleccionados": {
+        "one": "{count} player called up",
+        "other": "{count} players called up"
+      },
+      "mensaje": "Message (optional)",
+      "cierre": "Responses close on",
+      "cierreHora": "Closing time",
+      "guardarBorrador": "Save draft",
+      "publicar": "Publish",
+      "guardarCambios": "Save changes",
+      "dorsal": "Number {numero}",
+      "todos": "Select all",
+      "ninguno": "Clear all",
+      "sinMarcar": "Not selected because of an injury or a suspension: {nombres}. Select them if you want to call them up.",
+      "noEditable": "This call-up is already closed or cancelled.",
+      "soloProgramados": "Only scheduled events can have a call-up.",
+      "sinPermiso": "Only the team's coach or the coordinator can call up players.",
+      "comprobando": "Checking for conflicts…"
+    },
+    "indicadores": {
+      "lesion": "Injury",
+      "sancion": {
+        "one": "Suspended: {count} match",
+        "other": "Suspended: {count} matches"
+      },
+      "ausenteAnterior": "Missed the last one",
+      "leyenda": "Indicators: active injury, current suspension and whether they declined or were excused at the previous event."
+    },
+    "pocos": {
+      "titulo": "Not enough players",
+      "cuerpo": "You've called up {convocados} and this format needs {necesarios} on the pitch.",
+      "continuar": "Continue anyway"
+    },
+    "mensajes": {
+      "publicada": {
+        "one": "Call-up published: {count} player is being notified.",
+        "other": "Call-up published: {count} players are being notified."
+      },
+      "actualizada": "Call-up updated.",
+      "borrador": "Draft saved.",
+      "cancelada": "Call-up cancelled.",
+      "cerrada": "Responses closed."
+    },
+    "panel": {
+      "confirmados": "Confirmed · {count}",
+      "rechazados": "Can't make it · {count}",
+      "pendientes": "Pending · {count}",
+      "porcentaje": "{porcentaje} have responded",
+      "recordar": "Remind pending players",
+      "recordatorio": "Reminder: please confirm your attendance at «{titulo}» ({fecha}). Pending: {nombres}.",
+      "compartirRecordatorio": "Share reminder",
+      "recordatorioEnviado": {
+        "one": "Reminder sent to the pending player.",
+        "other": "Reminder sent to the {count} pending players."
+      },
+      "recordatorioParcial": {
+        "one": "Reminder sent to {count} of {total} pending players. The rest don't have the app: share the reminder.",
+        "other": "Reminder sent to {count} of {total} pending players. The rest don't have the app: share the reminder."
+      },
+      "recordatorioSinApp": "None of the pending players has the app: share the reminder.",
+      "cerrarRespuestas": "Close responses",
+      "cerrarCuerpo": "Pending players will be left without a response.",
+      "cancelar": "Cancel call-up",
+      "cancelarCuerpo": "Called-up players will no longer be able to respond.",
+      "volver": "Back",
+      "notificacionFallida": {
+        "one": "Call-up created. {count} player could not be notified: {nombres}.",
+        "other": "Call-up created. {count} players could not be notified: {nombres}."
+      },
+      "sinRespuesta": "No response",
+      "cerradaAviso": "Responses closed: pending players are left without a response.",
+      "vacio": "Nobody in this list.",
+      "sinConvocatoria": "This event has no call-up."
+    },
+    "respuesta": {
+      "confirmar": "Confirm",
+      "noPuedo": "Can't make it",
+      "confirmada": "Attendance confirmed",
+      "rechazada": "Response sent: can't attend.",
+      "yaRespondiste": "You responded on {fecha}",
+      "cambiar": "Change response",
+      "estado": {
+        "pendiente": "Waiting for a response",
+        "confirmada": "Attending",
+        "rechazada": "Not attending"
+      },
+      "motivoTitulo": "Why can't you make it?",
+      "motivo": "Reason (optional)",
+      "comentario": "Comment (optional)",
+      "enviar": "Send",
+      "cerrada": "Responses are closed.",
+      "cancelada": "The call-up has been cancelled.",
+      "lesionAviso": "We'll let the coaching staff know about the injury.",
+      "mensajeEntrenador": "Message from the coach",
+      "cierre": "Respond before {fecha}",
+      "de": "{nombre}"
+    },
+    "mis": {
+      "titulo": "My call-ups",
+      "tituloFamiliar": "Your players' call-ups",
+      "vacio": "No upcoming call-ups."
+    },
+    "inicio": {
+      "vacio": "No open call-ups.",
+      "respuestas": "{respondidos} of {total} responses"
+    },
+    "errores": {
+      "sinJugadores": "Call up at least one player.",
+      "cierreDespues": "Responses must close before the event starts.",
+      "cierrePasado": "That closing time has passed: choose a future one."
+    }
+  },
+  "asistencia": {
+    "titulo": "Take attendance",
+    "tituloPartido": "Validate attendance",
+    "estados": {
+      "presente": "Present",
+      "ausente": "Absent",
+      "justificado": "Excused"
+    },
+    "motivos": {
+      "lesion": "Injury",
+      "enfermedad": "Illness",
+      "permiso": "Leave",
+      "estudios": "Studies",
+      "sin_justificar": "No reason",
+      "otro": "Other"
+    },
+    "motivoTitulo": "Reason",
+    "sinMotivo": "No reason given",
+    "modo": {
+      "lista": "List",
+      "uno": "One by one"
+    },
+    "anterior": "Previous",
+    "siguiente": "Next",
+    "posicion": "{actual} of {total}",
+    "registrado": "Recorded on {fecha} by {nombre}",
+    "validada": "Attendance validated",
+    "pendienteValidar": "The match can't start until attendance is validated.",
+    "validar": "Validate attendance",
+    "pasarLista": "Take attendance",
+    "editar": "Edit the record",
+    "guardar": "Save attendance",
+    "tocarAlterna": "Tap to switch between present and absent",
+    "presentes": {
+      "one": "{count} present",
+      "other": "{count} present"
+    },
+    "ausentes": {
+      "one": "{count} absent",
+      "other": "{count} absent"
+    },
+    "porLesion": "({count} injured)",
+    "justificados": {
+      "one": "{count} excused",
+      "other": "{count} excused"
+    },
+    "guardada": "Attendance saved: {resumen}.",
+    "lesionesAvisadas": {
+      "one": "The staff is being notified of {count} injury.",
+      "other": "The staff is being notified of {count} injuries."
+    },
+    "nadie": {
+      "titulo": "Was the training session cancelled?",
+      "cuerpo": "Nobody is marked as present.",
+      "cancelar": "Cancel training",
+      "volver": "Back to the list"
+    },
+    "sinJugadores": "There are no players in the list.",
+    "sinPermiso": "Only the team's staff can take attendance.",
+    "noDisponible": "Attendance can't be recorded for a cancelled event or one whose match report is closed.",
+    "tuya": "{nombre}'s attendance: {estado}"
+  },
+  "bienestar": {
+    "titulo": "Wellbeing",
+    "fases": {
+      "pre": "Pre-session wellbeing",
+      "post": "Post-session wellbeing"
+    },
+    "form": {
+      "calidad_sueno": "Sleep quality",
+      "horas_sueno": "Hours of sleep (optional)",
+      "estres": "Stress",
+      "fatiga": "Fatigue",
+      "dolor_muscular": "Muscle soreness",
+      "molestias": "Discomfort (optional)",
+      "anadirMolestia": "Add discomfort",
+      "zona": "Area",
+      "intensidad": "Intensity",
+      "quitarMolestia": "Remove discomfort",
+      "faseMenstrual": "Menstrual cycle phase (optional)",
+      "faseMenstrualAyuda": "Only your team's coaching staff can see it.",
+      "rpe": "Rating of perceived exertion (RPE)",
+      "duracion": "Actual duration (minutes)",
+      "recuperacion": "Perceived recovery (optional)",
+      "comentario": "Comment (optional)",
+      "enviar": "Send",
+      "guardado": "Form sent.",
+      "editado": "Changes saved.",
+      "para": "For {nombre}",
+      "valor": "{valor} out of 10",
+      "sinValor": "Not chosen"
+    },
+    "extremos": {
+      "optimo": "Optimal",
+      "preocupante": "Worrying",
+      "reposo": "Rest",
+      "maximo": "Maximal",
+      "nada": "Not recovered",
+      "total": "Fully recovered"
+    },
+    "rpe": {
+      "0": "Rest",
+      "1": "Very, very easy",
+      "2": "Easy",
+      "3": "Moderate",
+      "4": "Somewhat hard",
+      "5": "Hard",
+      "6": "Hard",
+      "7": "Very hard",
+      "8": "Very hard",
+      "9": "Near maximal",
+      "10": "Maximal"
+    },
+    "fasesMenstruales": {
+      "menstrual": "Menstrual",
+      "folicular": "Follicular",
+      "ovulatoria": "Ovulatory",
+      "lutea": "Luteal",
+      "prefiero_no_decir": "I'd rather not say"
+    },
+    "estados": {
+      "pronto": "Opens on {fecha}",
+      "abierto": "Pending",
+      "editable": "Sent · can be edited for 24 h",
+      "enviado": "Sent",
+      "cerrado": "Not filled in",
+      "cancelado": "Event cancelled"
+    },
+    "seccion": {
+      "rellenar": "Fill in",
+      "editar": "Edit",
+      "ver": "See wellbeing summary",
+      "resumenStaff": "{pre} of {total} pre-session · {post} of {total} post-session",
+      "desdeRespuesta": "Fill in pre-session wellbeing"
+    },
+    "resumen": {
+      "titulo": "Wellbeing summary",
+      "medias": "Team averages",
+      "hooper": "Hooper index",
+      "rpe": "RPE",
+      "srpe": "Load (sRPE)",
+      "duracion": "Duration (min)",
+      "recuperacion": "Recovery",
+      "horas": "Hours of sleep",
+      "respondidos": "{pre} of {total} pre-session · {post} of {total} post-session",
+      "jugadores": "Players",
+      "sinPre": "No pre-session form",
+      "sinPost": "No post-session form",
+      "semaforo": {
+        "bueno": "Good",
+        "moderado": "Moderate",
+        "alto": "High"
+      },
+      "riesgo": {
+        "bajo": "Low risk",
+        "moderado": "Moderate risk",
+        "alto": "High risk"
+      },
+      "alertasTitulo": "Alerts",
+      "sinAlertas": "No alerts.",
+      "alertas": {
+        "carga_baja": "Low weekly load: risk of detraining",
+        "riesgo_lesion": "Injury risk: follow-up recommended",
+        "hooper_alto": "High Hooper index",
+        "asistencia_baja": "Low attendance over the last 30 days",
+        "formularios_pendientes": "Pending wellbeing forms",
+        "molestias_repetidas": "Repeated discomfort in the same area"
+      },
+      "molestiasRepetidas": "Repeated discomfort: {zonas} in {dias} days",
+      "molestia": "{zona} ({intensidad}/10)",
+      "ciclo": "Cycle: {fase}",
+      "acwr": "ACWR {valor}",
+      "sinAcwr": "ACWR: not enough data",
+      "fueraRango": "Out of range",
+      "sinPermiso": "Only the team's staff can see the wellbeing summary."
+    },
+    "inicio": {
+      "vacio": "You have no pending forms.",
+      "pendiente": "{fase} · {titulo}"
+    },
+    "perfil": {
+      "faseMenstrual": "Record my menstrual cycle phase in wellbeing forms",
+      "faseMenstrualAyuda": "Optional in mixed teams. Only your team's coaching staff can see it.",
+      "guardado": "Preference saved."
+    },
+    "errores": {
+      "horas": "Hours of sleep go from 0 to 24.",
+      "zona": "Enter the area of each discomfort.",
+      "duracion": "Duration goes from 1 to 300 minutes.",
+      "noDisponible": "This form isn't available right now.",
+      "sinPermiso": "Only the player or their family fill in wellbeing forms."
+    }
+  },
+  "salud": {
+    "titulo": "Health",
+    "tipos": {
+      "lesion": "Injury",
+      "enfermedad": "Illness",
+      "molestia": "Discomfort"
+    },
+    "gravedades": {
+      "leve": "Mild",
+      "moderada": "Moderate",
+      "grave": "Severe"
+    },
+    "estados": {
+      "activa": "Active",
+      "en_recuperacion": "Recovering",
+      "alta": "Recovered"
+    },
+    "zonas": {
+      "cabeza": "Head",
+      "cuello": "Neck",
+      "pecho": "Chest and ribs",
+      "abdomen": "Abdomen",
+      "espalda_alta": "Upper back",
+      "espalda_baja": "Lower back",
+      "hombro_izq": "Left shoulder",
+      "hombro_der": "Right shoulder",
+      "brazo_izq": "Left arm",
+      "brazo_der": "Right arm",
+      "codo_izq": "Left elbow",
+      "codo_der": "Right elbow",
+      "muneca_mano_izq": "Left wrist or hand",
+      "muneca_mano_der": "Right wrist or hand",
+      "cadera_izq": "Left hip",
+      "cadera_der": "Right hip",
+      "gluteo_izq": "Left glute",
+      "gluteo_der": "Right glute",
+      "ingle_izq": "Left groin (adductors)",
+      "ingle_der": "Right groin (adductors)",
+      "cuadriceps_izq": "Left quadriceps",
+      "cuadriceps_der": "Right quadriceps",
+      "isquiotibiales_izq": "Left hamstrings",
+      "isquiotibiales_der": "Right hamstrings",
+      "rodilla_izq": "Left knee",
+      "rodilla_der": "Right knee",
+      "gemelo_izq": "Left calf",
+      "gemelo_der": "Right calf",
+      "espinilla_izq": "Left shin",
+      "espinilla_der": "Right shin",
+      "aquiles_izq": "Left Achilles tendon",
+      "aquiles_der": "Right Achilles tendon",
+      "tobillo_izq": "Left ankle",
+      "tobillo_der": "Right ankle",
+      "pie_izq": "Left foot",
+      "pie_der": "Right foot",
+      "otra": "Other area (type it)"
+    },
+    "regiones": {
+      "cabeza_tronco": "Head and trunk",
+      "brazos": "Arms",
+      "cadera_muslos": "Hip and thighs",
+      "piernas_pies": "Knees, legs and feet"
+    },
+    "sinRevisar": "Not reviewed",
+    "equipo": {
+      "titulo": "Team health",
+      "nueva": "New record",
+      "vacio": "No health records.",
+      "filtro": "Status",
+      "pendientesRevision": {
+        "one": "{count} record not reviewed",
+        "other": "{count} records not reviewed"
+      }
+    },
+    "form": {
+      "tituloNueva": "New health record",
+      "tituloEditar": "Edit health record",
+      "jugador": "Player",
+      "elegirJugador": "Choose a player",
+      "tipo": "Type",
+      "zona": "Area",
+      "elegirZona": "Choose the area",
+      "sinZona": "No area",
+      "zonaOtra": "Which area?",
+      "gravedad": "Severity",
+      "descripcion": "Description (optional)",
+      "fechaInicio": "Start date",
+      "altaPrevista": "Expected recovery (optional)",
+      "estado": "Status",
+      "guardado": "Health record saved."
+    },
+    "detalle": {
+      "revisar": "Mark as reviewed",
+      "revisada": "Record reviewed.",
+      "editar": "Edit",
+      "alta": "Discharge",
+      "altaConfirmar": "Discharge {nombre}?",
+      "altaHecha": "Discharge recorded.",
+      "seguimiento": "Follow-up",
+      "sinSeguimiento": "No follow-up yet.",
+      "anadirSeguimiento": "Add follow-up",
+      "nota": "Session note",
+      "progreso": "Progress (%)",
+      "progresoValor": "{valor} %",
+      "guardarSeguimiento": "Save follow-up",
+      "seguimientoGuardado": "Follow-up saved.",
+      "reportadaPor": "Reported by {nombre}",
+      "desde": "Since {fecha} · {dias} days",
+      "altaPrevistaEl": "Expected recovery: {fecha}",
+      "altaEl": "Discharged on {fecha}",
+      "grafica": "Recovery progress",
+      "noEncontrada": "This record doesn't exist or you don't have access to it.",
+      "volver": "Back"
+    },
+    "mi": {
+      "titulo": "My health",
+      "tituloFamiliar": "Your players' health",
+      "reportar": "Report discomfort or injury",
+      "vacio": "No health records.",
+      "privada": "Only your team's coaching staff and the coordinators can see it."
+    },
+    "reportar": {
+      "titulo": "Report discomfort or an injury",
+      "enviar": "Send to the coaching staff",
+      "enviado": "Report sent: the coaching staff will review it.",
+      "sinEquipo": "You can't report without a team: talk to the coordinators."
+    },
+    "ficha": {
+      "titulo": "Team sheet",
+      "estado": {
+        "lesion": "Injury",
+        "enfermedad": "Illness",
+        "molestia": "Discomfort",
+        "recuperacion": "Recovering",
+        "ok": "Available"
+      },
+      "vacio": "The team has no players."
+    },
+    "errores": {
+      "zona": "Enter the area.",
+      "zonaOtra": "Type the area.",
+      "inicioFuturo": "The start date can't be in the future.",
+      "altaAntesInicio": "Expected recovery must be after the start date.",
+      "progreso": "Progress goes from 0 to 100.",
+      "sinPermiso": "Only the team's coaching staff edits health records."
+    }
+  },
+  "partido": {
+    "titulo": "Live match",
+    "local": "Home",
+    "visitante": "Away",
+    "marcadorAccesible": "{local} {golesLocal}, {visitante} {golesVisitante}",
+    "parte": "Period {n} of {total}",
+    "botonAccesible": "{tipo} for {equipo}",
+    "controles": "Match",
+    "seguimiento": "You are following the match live, read-only.",
+    "sinEmpezar": "The match has not started yet.",
+    "cancelado": "The match has been cancelled.",
+    "tipos": {
+      "gol": "Goal",
+      "gol_propia": "Own goal",
+      "amarilla": "Yellow card",
+      "segunda_amarilla": "Second yellow",
+      "roja": "Red card",
+      "sustitucion": "Substitution"
+    },
+    "timeline": {
+      "titulo": "Match events",
+      "vacio": "No events yet.",
+      "anulada": "cancelled",
+      "dorsalRival": "{rival} (number {dorsal})",
+      "inicio_parte": "Period {n} starts",
+      "fin_parte": "End of period {n}",
+      "pausa_hidratacion": "Drinks break",
+      "sustitucion": "{entra} on for {sale}",
+      "sustitucionRival": "{rival} substitution",
+      "gol": "Goal by {quien}",
+      "gol_propia": "Own goal by {quien}",
+      "amarilla": "Yellow card for {quien}",
+      "segunda_amarilla": "Second yellow for {quien} · Sent off",
+      "roja": "Red card for {quien} · Sent off",
+      "asistencia": "assist by {nombre}"
+    },
+    "flujo": {
+      "jugador": "Which player?",
+      "sale": "Who comes off?",
+      "entra": "Who comes on?",
+      "minuto": "Minute",
+      "minutoMenos": "One minute less",
+      "minutoMas": "One minute more",
+      "sinJugadores": "No players available for this event.",
+      "dorsalRival": "Opponent shirt number",
+      "segundaAmarilla": "This is their second yellow: it will be recorded as a second yellow and they will be sent off.",
+      "confirmar": "Record \"{tipo}\"?",
+      "asistencia": "Assist (optional)",
+      "registrar": "Record"
+    },
+    "errores": {
+      "jugadorRequerido": "Choose the player.",
+      "expulsado": "That player has been sent off: they cannot come back on or receive more events.",
+      "noEnCampo": "That player is not on the pitch.",
+      "noEnBanquillo": "Only a player on the bench can come on.",
+      "noEnAlineacion": "That player is not in the line-up.",
+      "mismoJugador": "Choose two different players."
+    },
+    "registrada": {
+      "gol": "Goal recorded.",
+      "gol_propia": "Own goal recorded.",
+      "amarilla": "Yellow card recorded.",
+      "segunda_amarilla": "Second yellow recorded: player sent off.",
+      "roja": "Red card recorded: player sent off.",
+      "sustitucion": "Substitution recorded.",
+      "expulsion": "Event recorded: player sent off."
+    },
+    "hecho": {
+      "iniciar": "Match started.",
+      "pausar": "Drinks break: the clock is stopped.",
+      "reanudar": "Match resumed.",
+      "fin_parte": "Period finished.",
+      "iniciar_parte": "Next period starts."
+    },
+    "acciones": {
+      "iniciar": "Start match",
+      "pausar": "Drinks break",
+      "reanudar": "Resume",
+      "finParte": "End of period {n}",
+      "finPartido": "Full time",
+      "iniciarParte": "Start period {n}"
+    },
+    "confirmar": {
+      "finParte": "End period {n}?",
+      "finPartido": "End the match?",
+      "finParteCuerpo": "The clock will stop when you confirm."
+    },
+    "deshacer": {
+      "boton": "Undo: {texto}",
+      "titulo": "Cancel the last event?",
+      "confirmar": "Cancel event",
+      "hecho": "Event cancelled."
+    },
+    "corregir": {
+      "fila": "{minuto} {texto}. Correct the minute",
+      "titulo": "Correct the minute",
+      "guardar": "Save",
+      "hecho": "Minute corrected: {antes} → {despues}.",
+      "incoherente": "That minute doesn't fit \"{incidencia}\": it would come before a substitution, card or goal that makes it possible, or after one that rules it out. Choose another minute."
+    },
+    "anularActa": {
+      "ayuda": "As the coordinator, you can cancel an event that was recorded by mistake by tapping it: the score, statistics and suspensions are recalculated.",
+      "fila": "{minuto} {texto}. Cancel",
+      "titulo": "Cancel this event in the match report?",
+      "confirmar": "Cancel event",
+      "efectos": "The score, the match statistics and the team's suspensions will be recalculated. This can't be undone.",
+      "incoherente": "Without it, \"{incidencia}\" no longer adds up: cancel that one first.",
+      "hecho": {
+        "one": "Event cancelled. Score and statistics recalculated; {count} suspension adjusted.",
+        "other": "Event cancelled. Score and statistics recalculated. Suspensions adjusted: {count}."
+      }
+    },
+    "acta": {
+      "titulo": "Match report",
+      "revisar": "Review the events and close the match report. It cannot be changed afterwards.",
+      "pendiente": "The match has finished. The match report is waiting to be closed.",
+      "cerrar": "Close match report",
+      "confirmar1": "Close the match report?",
+      "cuerpo1": "Final score: {local} {golesLocal} – {golesVisitante} {visitante}. Statistics and suspensions will be calculated.",
+      "confirmar2": "Confirm closing the match report",
+      "cuerpo2": "This cannot be undone: the match and its events will be locked.",
+      "cerrada": {
+        "one": "Match report closed. {count} suspension created.",
+        "other": "Match report closed. Suspensions created: {count}."
+      },
+      "cerradaChip": "Report closed"
+    },
+    "avisos": {
+      "gol": "Goal! {local} {golesLocal} – {golesVisitante} {visitante}",
+      "inicio": "Kick-off: {local} – {visitante}",
+      "acta": "Match report closed: {local} {golesLocal} – {golesVisitante} {visitante}"
+    },
+    "plantilla": {
+      "titulo": "Players",
+      "enCampo": {
+        "one": "On the pitch ({count})",
+        "other": "On the pitch ({count})"
+      },
+      "banquillo": {
+        "one": "Bench ({count})",
+        "other": "Bench ({count})"
+      },
+      "expulsados": {
+        "one": "Sent off ({count})",
+        "other": "Sent off ({count})"
+      },
+      "conAmarilla": "{nombre} (booked)"
+    },
+    "resumen": {
+      "titulo": "Match summary",
+      "jornada": "Matchday {n}",
+      "goleadores": "Goals",
+      "sinGoles": "No goals."
+    },
+    "configuracion": {
+      "titulo": "Settings",
+      "partes": "Periods",
+      "minutos": "Minutes per period",
+      "menos": "Less",
+      "mas": "More",
+      "guardar": "Save settings",
+      "guardada": "Settings saved."
+    },
+    "alineacion": {
+      "titulo": "Line-up",
+      "sistema": "Formation",
+      "sinSistema": "No formation",
+      "contador": "Starters ({n}/{total})",
+      "ayuda": "Drag a player from the bench onto a position, or use \"Starter\". Players on the pitch can be dragged too: onto another position to swap them, or onto the bench to make them substitutes. You can also tap two positions to swap them.",
+      "campo": "Pitch with the line-up",
+      "puestoOcupado": "{puesto}: {nombre}",
+      "puestoLibre": "{puesto}: empty",
+      "arrastrar": "Drag {nombre} onto a position on the pitch",
+      "ausente": "Absent in the roll call",
+      "dorsal": "Number",
+      "aTitular": "Starter",
+      "aReserva": "Substitute",
+      "quitar": "Remove",
+      "vacia": "Nobody in this section.",
+      "editar": "Edit line-up",
+      "configurar": "Set up line-up",
+      "guardada": "Line-up saved.",
+      "secciones": {
+        "titulares": {
+          "one": "Starters ({count})",
+          "other": "Starters ({count})"
+        },
+        "reservas": {
+          "one": "Substitutes ({count})",
+          "other": "Substitutes ({count})"
+        },
+        "disponibles": {
+          "one": "Available ({count})",
+          "other": "Available ({count})"
+        }
+      },
+      "errores": {
+        "dorsalesDuplicados": "Some shirt numbers are repeated: each player needs a different one.",
+        "dorsalInvalido": "Every player in the line-up needs a shirt number from 1 to 99.",
+        "demasiadosTitulares": "There are more starters than positions in the formation.",
+        "sinPuestoLibre": "No free positions: tap a position on the pitch to replace whoever is there."
+      }
+    },
+    "inicio": {
+      "titulo": "Kick-off",
+      "bloqueado": "Sort out the pending items to start the match.",
+      "bloqueos": {
+        "asistencia": "Validate attendance before kick-off.",
+        "titulares": "The line-up needs {n} starters.",
+        "dorsales": "Some shirt numbers are repeated in the line-up.",
+        "ausentes": "Some players in the line-up are absent."
+      },
+      "ninguno": "No match in progress.",
+      "marcador": "Score: {propio} – {rival}"
+    },
+    "acceso": {
+      "preparar": "Prepare match",
+      "vivo": "Live match",
+      "acta": "Close match report",
+      "resumen": "Match summary"
+    }
+  },
+  "estadisticas": {
+    "titulo": "Statistics",
+    "rango": {
+      "label": "Period",
+      "temporada": "Season",
+      "trimestre": "Last quarter",
+      "mes": "Last month"
+    },
+    "finTemporada": "The season has ended: data up to {fecha}",
+    "tutelado": "Player",
+    "equipoDe": "Team: {equipo}",
+    "temporada": "Season",
+    "temporadaDe": "Season {temporada}",
+    "equipoSelector": "Team",
+    "sinSalud": {
+      "titulo": "Wellbeing and health",
+      "texto": "Wellbeing and health data of teams from other seasons can only be seen by the coordinators, the player and their family."
+    },
+    "compartir": {
+      "imagen": "Share image",
+      "pdf": "Share PDF",
+      "titulo": "Share statistics",
+      "noDisponible": "Sharing is not available on this device.",
+      "error": "The statistics could not be prepared for sharing.",
+      "pie": "Generated with futbolgestor on {fecha}"
+    },
+    "vacio": {
+      "titulo": "Your progress will show here",
+      "jugador": "Every session counts! As soon as attendance is taken and you play your first matches, you will see your progress here.",
+      "equipo": "Once you take attendance and close the first match reports, the team's progress will show here.",
+      "club": "No activity recorded in this period yet."
+    },
+    "sinEquipo": "There is no team in the active season to show statistics for.",
+    "sinEquipoTemporada": "There is no team in the {temporada} season to show statistics for.",
+    "error": "The statistics could not be loaded.",
+    "asistencia": {
+      "titulo": "Attendance",
+      "convocado": "Called up",
+      "presente": "Present",
+      "ausente": "Absent",
+      "justificado": "Excused",
+      "tasa": "Attendance",
+      "mediaEquipo": "Team average: {valor}",
+      "ranking": "Team position: {posicion} of {total}",
+      "sinRanking": "No team ranking in this period yet."
+    },
+    "tendencia": {
+      "mejora": "Above average",
+      "empeora": "Below average",
+      "igual": "On average"
+    },
+    "competitivas": {
+      "titulo": "Match stats",
+      "convocado": "Called up",
+      "titular": "Starter",
+      "minutos": "Minutes",
+      "goles": "Goals",
+      "amarillas": "Yellow cards",
+      "rojas": "Red cards",
+      "pj": "P",
+      "g": "W",
+      "e": "D",
+      "p": "L",
+      "gf": "GF",
+      "gc": "GA",
+      "ta": "YC",
+      "tr": "RC",
+      "leyenda": "P played · W won · D drawn · L lost · GF goals for · GA against · YC yellow cards · RC red cards",
+      "sinPartidos": "No closed match reports in this period."
+    },
+    "analisis": {
+      "titulo": "Performance analysis",
+      "hooper": "Hooper index",
+      "acwr": "ACWR",
+      "cargaMuscular": "Muscle load",
+      "riesgo": "Injury risk",
+      "sinDatos": "Not enough data",
+      "fueraRango": "Out of range",
+      "nivelAcwr": {
+        "baja": "Low load",
+        "optimo": "Optimal",
+        "precaucion": "Caution",
+        "alto": "High risk"
+      },
+      "sobre10": "{valor}/10",
+      "sobre40": "{valor}/40"
+    },
+    "alertas": {
+      "titulo": "Performance alerts",
+      "ninguna": "No alerts. Keep it up!"
+    },
+    "forma": {
+      "titulo": "Fitness status",
+      "subtitulo": "Average of the last 5 entries",
+      "sueno": "Sleep quality",
+      "fatiga": "Fatigue",
+      "rpe": "Average RPE",
+      "sinDatos": "No wellness forms yet."
+    },
+    "graficas": {
+      "rpe": "RPE trend (last 10 sessions)",
+      "asistenciaMensual": "Monthly attendance (last quarter)",
+      "minutos": "Minutes (last 10 matches)",
+      "donut": "Attended and missed",
+      "asistidos": "Attended: {count}",
+      "faltas": "Missed: {count}",
+      "sinDatos": "No data for the chart.",
+      "a11y": "{titulo}: {valores}",
+      "punto": "{etiqueta} {valor}"
+    },
+    "ultimosEventos": {
+      "titulo": "Latest events",
+      "vacio": "No events with attendance taken yet."
+    },
+    "equipo": {
+      "jugadores": "Players",
+      "entrenamientos": "Training sessions",
+      "asistenciaMedia": "Average attendance",
+      "valoracion": {
+        "buena": "Good team attendance",
+        "mejorable": "Attendance could improve",
+        "baja": "Low attendance"
+      },
+      "mejores": "Best attendance",
+      "peores": "Worst attendance",
+      "plantilla": "Squad ranking",
+      "fila": "{posicion}. {nombre}",
+      "presencias": "{presente} of {convocado}",
+      "verJugador": "See {nombre}'s statistics",
+      "formaGrupo": "Squad fitness status",
+      "conDatos": {
+        "one": "{count} player with entries",
+        "other": "{count} players with entries"
+      },
+      "riesgoReparto": "Injury risk: {bajo} low · {moderado} moderate · {alto} high"
+    },
+    "club": {
+      "equipo": "Team",
+      "asistencia": "Att. %",
+      "lesiones": "Injuries",
+      "bienestar": "Wellness",
+      "total": "Club total",
+      "leyenda": "Att. %: average attendance · Injuries: active injuries · Wellness: forms completed",
+      "verEquipo": "See {equipo} statistics",
+      "sinEquipos": "There are no teams in this season."
+    }
+  },
+  "documentos": {
+    "titulo": "Medical documents",
+    "privados": "Only the player, their family, their coach and the coordinators can see them. Every access is logged.",
+    "tutelado": "Player",
+    "subir": "Upload document",
+    "vacio": "No documents yet.",
+    "vacioSubir": "Upload the medical check-up, a consent form or the insurance.",
+    "sinJugador": "No linked player.",
+    "tipos": {
+      "reconocimiento": "Medical check-up",
+      "autorizacion": "Consent form",
+      "informe": "Medical report",
+      "seguro": "Insurance",
+      "otro": "Other"
+    },
+    "formato": {
+      "pdf": "PDF",
+      "imagen": "Image"
+    },
+    "tamano": {
+      "KB": "{valor} KB",
+      "MB": "{valor} MB"
+    },
+    "fecha": "Dated {fecha}",
+    "caducidad": {
+      "sin_caducidad": "No expiry",
+      "vigente": "Expires on {fecha}",
+      "hoy": "Expires today",
+      "caduca_pronto": {
+        "one": "Expires in {count} day",
+        "other": "Expires in {count} days"
+      },
+      "caducado": "Expired on {fecha}"
+    },
+    "estadoJugador": {
+      "sin_documentos": "No documents",
+      "al_dia": "Up to date",
+      "caduca_pronto": "Expiring soon",
+      "caducado": "Expired"
+    },
+    "acciones": {
+      "ver": "View",
+      "descargar": "Download",
+      "editar": "Edit",
+      "eliminar": "Delete",
+      "abriendo": "Opening…",
+      "verA11y": "View {nombre}",
+      "descargarA11y": "Download {nombre}",
+      "editarA11y": "Edit {nombre}",
+      "eliminarA11y": "Delete {nombre}"
+    },
+    "eliminar": {
+      "titulo": "Delete document",
+      "cuerpo": "\"{nombre}\" will be deleted from {jugador}'s documents. The file is erased and cannot be recovered.",
+      "hecho": "Document deleted."
+    },
+    "form": {
+      "tituloNuevo": "Upload document",
+      "tituloEditar": "Edit document",
+      "fichero": "File",
+      "camara": "Camera",
+      "galeria": "Gallery",
+      "pdf": "PDF",
+      "ficheroElegido": "{nombre} · {tamano}",
+      "ficheroAyuda": "A photo or a PDF under 10 MB.",
+      "tipo": "Type",
+      "nombre": "Name",
+      "fecha": "Document date",
+      "caducidad": "Expires on",
+      "caducidadOpcional": "Expires on (optional)",
+      "quitarCaducidad": "Remove expiry date",
+      "ayudaCaducidad": "We'll notify the family and the coordinators 30 days before.",
+      "subido": "Document uploaded.",
+      "guardado": "Changes saved.",
+      "fechaFutura": "The date can't be later than today.",
+      "caducidadAnterior": "The expiry date can't be earlier than the document date.",
+      "ficheroObligatorio": "Choose a photo or a PDF.",
+      "formatoNoValido": "Only PDFs or images are allowed.",
+      "demasiadoGrande": "The file must be smaller than 10 MB.",
+      "permisoDenegado": "No permission to use the camera or the gallery. Enable it in the system settings.",
+      "errorEleccion": "The file couldn't be prepared. Try another one."
+    },
+    "equipo": {
+      "titulo": "Team documents",
+      "tituloClub": "Medical documents",
+      "atencion": "Need attention",
+      "filtro": "Show",
+      "todos": "All",
+      "todosEquipos": "All players",
+      "sinEquipo": "Choose an active team to see its documents.",
+      "vacio": "No players.",
+      "vacioAtencion": "No expired or soon-to-expire documents.",
+      "documentos": {
+        "one": "{count} document",
+        "other": "{count} documents"
+      },
+      "sinEquipoJugador": "No team"
+    },
+    "errores": {
+      "descarga": "The document couldn't be downloaded. Check your connection.",
+      "noDisponible": "This device can't open or share the document.",
+      "noEncontrado": "The document no longer exists.",
+      "sinPermiso": "You can't upload or edit documents for this player."
+    }
+  },
+  "offline": {
+    "banner": "Offline mode · Data updated on {fecha}",
+    "bannerSinFecha": "Offline mode · Showing saved data",
+    "pendientes": {
+      "one": "{count} change waiting to sync",
+      "other": "{count} changes waiting to sync"
+    },
+    "sincronizando": "Syncing the changes made offline…",
+    "pendiente": "Waiting to sync",
+    "guardadoSinConexion": "Saved offline. It will be sent as soon as you're back online.",
+    "sincronizadas": {
+      "one": "{count} change made offline has been synced.",
+      "other": "{count} changes made offline have been synced."
+    },
+    "rechazada": "Couldn't sync {operacion}: {motivo}",
+    "rechazadas": {
+      "one": "{count} change made offline couldn't be synced.",
+      "other": "{count} changes made offline couldn't be synced."
+    },
+    "requiereConexion": "Offline: this action needs an internet connection. Try again when you're back online.",
+    "operaciones": {
+      "respuesta_convocatoria": "the call-up reply",
+      "asistencia": "the attendance",
+      "bienestar": "the wellness form",
+      "reporte_salud": "the health report"
+    }
+  },
+  "push": {
+    "comun": {
+      "contraRival": "vs {rival}",
+      "entrenamiento": "Training",
+      "salud": {
+        "lesion": "injury",
+        "molestia": "discomfort",
+        "enfermedad": "illness"
+      }
+    },
+    "convocatoria_publicada": {
+      "titulo": "New call-up · {jugador}",
+      "cuerpo": "{evento}, {fecha}. Let us know if you can make it."
+    },
+    "convocatoria_editada": {
+      "titulo": "Call-up updated · {jugador}",
+      "cuerpo": "{evento}, {fecha}."
+    },
+    "convocatoria_cancelada": {
+      "titulo": "Call-up cancelled · {jugador}",
+      "cuerpo": "{evento}, {fecha}."
+    },
+    "respuesta_convocatoria": {
+      "titulo": "Reply from {jugador}",
+      "confirmada": "Attending: {evento}, {fecha}.",
+      "rechazada": "Can't make it: {evento}, {fecha}."
+    },
+    "cambio_evento": {
+      "titulo": "Last-minute change",
+      "cuerpo": "{evento}: now on {fecha} at {lugar}."
+    },
+    "evento_cancelado": {
+      "titulo": "Event cancelled",
+      "cuerpo": "{evento}, {fecha}.",
+      "tituloSerie": "Sessions cancelled",
+      "serie": "{evento}: {total} sessions cancelled from {fecha}."
+    },
+    "asignacion_equipo": {
+      "titulo": "New team",
+      "cuerpo": "{jugador} is now part of {equipo}."
+    },
+    "baja_equipo": {
+      "titulo": "Team change",
+      "cuerpo": "{jugador} is no longer part of {equipo}."
+    },
+    "lesion": {
+      "titulo": "Health · {jugador}",
+      "cuerpo": "New {tipo_salud} to review."
+    },
+    "solicitud_acceso": {
+      "titulo": "Access request",
+      "cuerpo": "{nombre} wants to join the club."
+    },
+    "inicio_partido": {
+      "titulo": "Kick-off!",
+      "cuerpo": "{equipo} {evento}."
+    },
+    "gol": {
+      "propio": "Goal! {marcador}",
+      "rival": "Opponent goal · {marcador}",
+      "cuerpo": "{equipo} {evento}, minute {minuto}."
+    },
+    "acta_cerrada": {
+      "titulo": "Full time · {marcador}",
+      "cuerpo": "{equipo} {evento}. The match summary is ready."
+    },
+    "recordatorio_convocatoria": {
+      "titulo": "Reply pending · {jugador}",
+      "cuerpo": "{evento}, {fecha}. Are you going?"
+    },
+    "recordatorio_bienestar": {
+      "pre": "Wellness before {evento}",
+      "post": "How did {evento} go?",
+      "cuerpo": "Fill in {jugador}'s form."
+    },
+    "documento_caduca": {
+      "titulo": "Document expiring soon · {jugador}",
+      "cuerpo": "\"{documento}\" expires on {dia}."
+    }
+  },
+  "avisosPush": {
+    "canales": {
+      "normal": "Alerts",
+      "urgente": "Last-minute changes",
+      "urgenteDescripcion": "Date, time or venue changes and cancelled events."
+    },
+    "acciones": {
+      "confirmar": "Confirm",
+      "noPuedo": "Can't make it",
+      "noPuedoMotivo": "Can't make it (reason)",
+      "motivoPlaceholder": "Why can't you make it?",
+      "enviar": "Send",
+      "confirmada": "Response saved: attending.",
+      "rechazada": "Response saved: can't make it.",
+      "errorTitulo": "Your response couldn't be saved",
+      "errorCuerpo": "Open the call-up to respond."
+    },
+    "permiso": {
+      "titulo": "Turn on notifications",
+      "texto": "We'll let you know right away about call-ups, last-minute changes and reminders, and you can confirm without opening the app. Choose what to receive in your profile.",
+      "activar": "Turn on notifications",
+      "ahoraNo": "Not now",
+      "denegado": "Notifications are blocked on this device. You can turn them on in the system settings."
+    },
+    "estado": {
+      "titulo": "Push notifications",
+      "concedido": "On for this device.",
+      "pendiente": "Off for this device.",
+      "denegado": "Blocked in the system settings.",
+      "no_disponible": "Not available in this version of the app (Expo Go). The inbox and in-app alerts still work.",
+      "activar": "Turn on",
+      "ajustes": "Open settings"
+    }
+  },
+  "bandeja": {
+    "titulo": "Notifications",
+    "abrir": {
+      "zero": "Notifications",
+      "one": "Notifications, {count} unread",
+      "other": "Notifications, {count} unread"
+    },
+    "vacia": "You have no notifications.",
+    "marcarTodas": "Mark all as read",
+    "noLeida": "Unread",
+    "urgente": "Urgent"
+  },
+  "bloqueo": {
+    "titulo": "futbolgestor is locked",
+    "texto": {
+      "huella": "Use your fingerprint to pick up where you left off.",
+      "cara": "Use face recognition to pick up where you left off.",
+      "iris": "Use iris recognition to pick up where you left off."
+    },
+    "desbloquear": "Unlock",
+    "prompt": "Unlock futbolgestor",
+    "promptActivar": "Confirm it's you to turn on the lock",
+    "errores": {
+      "noDisponible": "Biometrics is no longer available on this device. Sign out and sign back in with your password.",
+      "fallo": "We couldn't verify your identity. Please try again."
+    }
+  },
+  "seguridad": {
+    "titulo": "Privacy and security",
+    "biometria": {
+      "huella": "Lock with fingerprint",
+      "cara": "Lock with face recognition",
+      "iris": "Lock with iris recognition"
+    },
+    "biometriaAyuda": "When you come back to the app after more than {minutos} minutes in the background, it will ask you to verify it's you. It only applies to this device.",
+    "biometriaNoDisponible": "To lock the app with your fingerprint or face, first set them up in your device settings.",
+    "biometriaActivada": "Biometric lock turned on for this device.",
+    "biometriaDesactivada": "Biometric lock turned off."
+  },
+  "exportacion": {
+    "boton": "Export my data",
+    "ayuda": "Download a JSON file with your personal data and that of the players linked to you: profile, records, wellness, health, documents (without the files) and call-ups.",
+    "compartir": "My futbolgestor data",
+    "lista": "Your data is ready to save or share.",
+    "parcial": {
+      "one": "Your data is ready, but {count} section couldn't be read. Please try again later.",
+      "other": "Your data is ready, but {count} sections couldn't be read. Please try again later."
+    }
+  },
+  "introduccion": {
+    "saltar": "Skip",
+    "siguiente": "Next",
+    "empezar": "Get started",
+    "repetir": "View the introduction",
+    "paso": "Step {n} of {total}",
+    "coordinador": {
+      "1": {
+        "titulo": "Organize your club",
+        "texto": "Create the season, categories and teams, and assign players and coaching staff from Manage."
+      },
+      "2": {
+        "titulo": "Let your people in",
+        "texto": "Approve requests to join the club and link each family to their players."
+      },
+      "3": {
+        "titulo": "Everything at a glance",
+        "texto": "Home shows the club's indicators: attendance, injuries, requests and alerts."
+      }
+    },
+    "entrenador": {
+      "1": {
+        "titulo": "Plan the week",
+        "texto": "Create training sessions and matches in the calendar: the app warns you if they clash with another team, pitch or staff member."
+      },
+      "2": {
+        "titulo": "Call up in a minute",
+        "texto": "Publish the call-up, follow the replies in real time and take attendance on the pitch."
+      },
+      "3": {
+        "titulo": "Live match",
+        "texto": "Line-up, events and official clock. When you close the match report, the stats are calculated automatically."
+      }
+    },
+    "ayudante": {
+      "1": {
+        "titulo": "Your team at hand",
+        "texto": "Check the squad and events of the teams you help with."
+      },
+      "2": {
+        "titulo": "Take attendance",
+        "texto": "Mark attendance at training, even offline: it's sent automatically when you're back online."
+      },
+      "3": {
+        "titulo": "Help during matches",
+        "texto": "Record match events and close the match report with the coach."
+      }
+    },
+    "jugador": {
+      "1": {
+        "titulo": "Confirm in one tap",
+        "texto": "Reply to call-ups from Home or straight from the notification."
+      },
+      "2": {
+        "titulo": "Tell us how you feel",
+        "texto": "Fill in your wellness before and after each event and report any discomfort."
+      },
+      "3": {
+        "titulo": "Track your progress",
+        "texto": "Stats shows your minutes, goals, attendance and form."
+      }
+    },
+    "familiar": {
+      "1": {
+        "titulo": "All about your players",
+        "texto": "See the calendar and call-ups of each player linked to you."
+      },
+      "2": {
+        "titulo": "Reply for them",
+        "texto": "Confirm their attendance and fill in their wellness when needed."
+      },
+      "3": {
+        "titulo": "Their health, protected",
+        "texto": "Their injuries and medical documents can only be seen by their family, their coaching staff and the club's coordinators."
+      }
+    }
+  },
+  "legal": {
+    "provisional": "Provisional text. The club, as the data controller, must replace it with its final version before publishing the app.",
+    "actualizado": "Last updated: December 2026.",
+    "privacidad": {
+      "titulo": "Privacy policy",
+      "1": {
+        "titulo": "Data controller",
+        "texto": "The club you belong to is the controller of the data managed in futbolgestor. You can contact it through its coordinators."
+      },
+      "2": {
+        "titulo": "What data we process",
+        "texto": "Identification and contact details, sports records, attendance, call-ups, wellness forms and, with special protection, health data and medical documents. Minors' data is recorded with the consent of their legal guardian."
+      },
+      "3": {
+        "titulo": "What we use it for",
+        "texto": "To organize the club's activity: teams, training sessions, matches, call-ups, sports and health follow-up, and notifications. It is not used for advertising or shared with third parties."
+      },
+      "4": {
+        "titulo": "Your rights",
+        "texto": "You can access and download your data from Profile (“Export my data”), correct it, ask for it to be deleted (“Delete account”) and object to or restrict its use by writing to the club's coordinators."
+      }
+    },
+    "terminos": {
+      "titulo": "Terms of use",
+      "1": {
+        "titulo": "Purpose",
+        "texto": "futbolgestor is a tool for amateur football clubs to organize their activity with their coaching staff, players and families."
+      },
+      "2": {
+        "titulo": "Your account",
+        "texto": "You are responsible for keeping your password secret and for the data you enter being correct. The club decides which roles you have and which teams you can access."
+      },
+      "3": {
+        "titulo": "Appropriate use",
+        "texto": "Use the app only for the club's activity. Do not share other people's information outside the club, especially health information and information about minors."
+      },
+      "4": {
+        "titulo": "Changes and leaving",
+        "texto": "The club may update these terms and will let you know. You can stop using the app and delete your account at any time from Profile."
+      }
+    }
+  }
+}
